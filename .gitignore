@@ -1,0 +1,7 @@
+node_modules/
+rendered-*.json
+controls-*.json
+validated-create-payloads.json
+.maker-workspace/
+*.log
+preview/bundle.js

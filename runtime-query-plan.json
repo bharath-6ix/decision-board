@@ -1,0 +1,218 @@
+[
+  {
+    "table": "account",
+    "query": {
+      "select": [
+        "accountid",
+        "name",
+        "statecode"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "msdyn_workorder",
+    "query": {
+      "select": [
+        "msdyn_workorderid",
+        "msdyn_name",
+        "msdyn_autonumbering",
+        "msdyn_systemstatus",
+        "statecode",
+        "_msdyn_priority_value",
+        "msdyn_workordersummary",
+        "cr5c8_requiredskill",
+        "_msdyn_serviceaccount_value",
+        "_msdyn_serviceterritory_value",
+        "msdyn_datewindowstart",
+        "msdyn_datewindowend",
+        "msdyn_timewindowstart",
+        "msdyn_timewindowend",
+        "msdyn_timefrompromised",
+        "msdyn_timetopromised",
+        "msdyn_totalestimatedduration"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "bookableresourcebooking",
+    "query": {
+      "select": [
+        "bookableresourcebookingid",
+        "statecode",
+        "_bookingstatus_value",
+        "_msdyn_workorder_value",
+        "_resource_value",
+        "starttime",
+        "endtime"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "bookingstatus",
+    "query": {
+      "select": [
+        "bookingstatusid",
+        "name",
+        "status",
+        "msdyn_fieldservicestatus",
+        "statecode"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "msdyn_resourcerequirement",
+    "query": {
+      "select": [
+        "msdyn_resourcerequirementid",
+        "statecode",
+        "_msdyn_workorder_value",
+        "_msdyn_territory_value"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "cr5c8_partsorder",
+    "query": {
+      "select": [
+        "cr5c8_partsorderid",
+        "cr5c8_partname",
+        "cr5c8_partordernumber",
+        "cr5c8_quantity",
+        "cr5c8_status",
+        "cr5c8_expecteddate",
+        "_cr5c8_account_value",
+        "statecode"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "bookableresource",
+    "query": {
+      "select": [
+        "bookableresourceid",
+        "name",
+        "statecode",
+        "resourcetype",
+        "_contactid_value",
+        "_userid_value"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "msdyn_requirementcharacteristic",
+    "query": {
+      "select": [
+        "msdyn_requirementcharacteristicid",
+        "msdyn_name",
+        "statecode",
+        "_msdyn_workorder_value",
+        "_msdyn_resourcerequirement_value",
+        "_msdyn_characteristic_value",
+        "_msdyn_ratingvalue_value"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "bookableresourcecharacteristic",
+    "query": {
+      "select": [
+        "bookableresourcecharacteristicid",
+        "name",
+        "statecode",
+        "_resource_value",
+        "_characteristic_value",
+        "_ratingvalue_value",
+        "msdyn_expirationdate"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "characteristic",
+    "query": {
+      "select": [
+        "characteristicid",
+        "name",
+        "statecode"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "msdyn_timeoffrequest",
+    "query": {
+      "select": [
+        "msdyn_timeoffrequestid",
+        "statecode",
+        "statuscode",
+        "_msdyn_resource_value",
+        "_msdyn_approvedby_value",
+        "msdyn_starttime",
+        "msdyn_endtime"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "msdyn_resourceterritory",
+    "query": {
+      "select": [
+        "msdyn_resourceterritoryid",
+        "statecode",
+        "_msdyn_resource_value",
+        "_msdyn_territory_value"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "contact",
+    "query": {
+      "select": [
+        "contactid",
+        "fullname",
+        "statecode",
+        "_accountid_value",
+        "_parentcustomerid_value"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "phonecall",
+    "query": {
+      "select": [
+        "activityid",
+        "subject",
+        "description",
+        "statecode",
+        "scheduledstart",
+        "actualstart",
+        "actualend",
+        "createdon",
+        "_regardingobjectid_value"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "msdyn_priority",
+    "query": {
+      "select": [
+        "msdyn_priorityid",
+        "msdyn_name",
+        "msdyn_prioritycolor",
+        "statecode"
+      ],
+      "pageSize": 100
+    }
+  }
+]

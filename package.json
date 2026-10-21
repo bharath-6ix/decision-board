@@ -1,0 +1,22 @@
+{
+  "name": "decision-board",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Decision Board: a Field Service dispatcher page for a model-driven app, with local tests and a screenshot preview.",
+  "scripts": {
+    "test": "node --test rules.test.cjs",
+    "preview:build": "node preview/build.cjs",
+    "preview": "node preview/build.cjs && node preview/serve.cjs preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-test-renderer": "^18.3.1",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@fluentui/react-components": "^9.0.0",
+    "@fluentui/react-icons": "^2.0.0",
+    "esbuild": "^0.28.2"
+  }
+}

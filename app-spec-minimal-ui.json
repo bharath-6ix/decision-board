@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 2,
+  "solution": {
+    "uniqueName": "ConvergenceCommandCenter",
+    "publisherPrefix": "cr5c8",
+    "description": "Additive Field Service demo extensions; preserves existing operational data and managed components."
+  },
+  "app": {
+    "name": "Decision Board",
+    "uniqueName": "cr5c8_convergencecommandcenter",
+    "description": "Ranked, sortable queue of unscheduled Field Service work with customer status and technician cover options in a side panel.",
+    "aiDescription": "For dispatchers and demo presenters to see which unscheduled Field Service work to handle next, sort and filter the queue, review customer status (appointment, parts, latest call) and see which technicians could cover a job based on recorded skills and territory. Read-only: does not replace Field Service, schedule or modify bookings, send messages, connect to ERP, or orchestrate agents.",
+    "newLook": true,
+    "headerNavigationRefresh": true
+  },
+  "entities": [
+    {
+      "schemaName": "msdyn_priority",
+      "displayName": "Priority",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "Account",
+      "displayName": "Account",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Account Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "Contact",
+      "displayName": "Contact",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "fullname",
+        "displayName": "Full Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "BookableResource",
+      "displayName": "Bookable Resource",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "BookableResourceBooking",
+      "displayName": "Bookable Resource Booking",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "BookableResourceCharacteristic",
+      "displayName": "Bookable Resource Characteristic",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "BookingStatus",
+      "displayName": "Booking Status",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "Characteristic",
+      "displayName": "Characteristic",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "cr5c8_PartsOrder",
+      "displayName": "Parts Order",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "cr5c8_partname",
+        "displayName": "Part Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "msdyn_requirementcharacteristic",
+      "displayName": "Requirement Characteristic",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "msdyn_resourcerequirement",
+      "displayName": "Resource Requirement",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "msdyn_resourceterritory",
+      "displayName": "Resource Territory",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "msdyn_timeoffrequest",
+      "displayName": "Time Off Request",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "msdyn_workorder",
+      "displayName": "Work Order",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Work Order Number"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "PhoneCall",
+      "displayName": "Phone Call",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "subject",
+        "displayName": "Subject"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "Territory",
+      "displayName": "Territory",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Territory Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "cr5c8_partdependency",
+      "displayName": "Parts Dependency",
+      "pluralName": "Parts Dependencies",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "cr5c8_name",
+        "displayName": "Dependency Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "cr5c8_customerbriefing",
+      "displayName": "Customer Briefing",
+      "pluralName": "Customer Briefings",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "cr5c8_name",
+        "displayName": "Briefing Title"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "cr5c8_demoscenario",
+      "displayName": "Demo Scenario",
+      "pluralName": "Demo Scenarios",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "cr5c8_name",
+        "displayName": "Scenario Name"
+      },
+      "columns": []
+    }
+  ],
+  "relationships": [],
+  "views": [],
+  "forms": [],
+  "pages": [
+    {
+      "key": "command-center",
+      "name": "Decision Board",
+      "pageId": "4ded1cbb-de53-4990-9416-00e5e8502fa3",
+      "purpose": "Single-screen dispatcher queue in Microsoft Fluent styling. Three filter counts (Unscheduled, High priority, Needs attention) sit above one ranked, sortable table of unscheduled work orders (priority then due time; click a column header to sort ascending, descending, then back to ranked). Selecting a work order opens a side panel with Customer status (appointment, parts, latest call, deterministic editable draft for the showroom customer) and Recover (technicians who could cover, based on recorded skills and territory only). Dispatcher Copilot author-preview and the Field Service Schedule Board open in separate tabs. Read-only: no record writes, embedded chat, automatic agent handoff or permission change.",
+      "dataSources": [
+        "account",
+        "contact",
+        "msdyn_workorder",
+        "msdyn_priority",
+        "bookableresource",
+        "bookableresourcebooking",
+        "bookingstatus",
+        "msdyn_resourcerequirement",
+        "cr5c8_partsorder",
+        "phonecall",
+        "bookableresourcecharacteristic",
+        "msdyn_requirementcharacteristic",
+        "characteristic",
+        "msdyn_timeoffrequest",
+        "msdyn_resourceterritory",
+        "territory",
+        "cr5c8_partdependency",
+        "cr5c8_demoscenario",
+        "cr5c8_customerbriefing"
+      ],
+      "source": {
+        "kind": "tsx",
+        "codeFile": "pages/4ded1cbb-de53-4990-9416-00e5e8502fa3/page.tsx"
+      }
+    }
+  ],
+  "appShell": {
+    "areas": [
+      {
+        "label": "Decision Board",
+        "groups": [
+          {
+            "label": "Decision Board",
+            "subAreas": [
+              {
+                "title": "Decision Board",
+                "vectorIcon": "/_imgs/TableIconsFluentV9/document_one_page_sparkle.svg",
+                "page": "command-center"
+              }
+            ]
+          },
+          {
+            "label": "Dispatch Data",
+            "subAreas": [
+              { "title": "Work Orders", "entity": "msdyn_workorder" },
+              { "title": "Customers", "entity": "account" },
+              { "title": "Resources", "entity": "bookableresource" },
+              { "title": "Territories", "entity": "territory" },
+              { "title": "Priorities", "entity": "msdyn_priority" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "webResources": [
+    {
+      "name": "cr5c8_commandcenter_microsoftlogo.png",
+      "displayName": "Command Center Microsoft logo",
+      "type": "png",
+      "contentBase64": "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"
+    },
+    {
+      "name": "cr5c8_commandcenter_microsoftfluent.xml",
+      "displayName": "Command Center Microsoft Fluent theme",
+      "type": "xml",
+      "contentPath": "microsoft-fluent-theme.xml"
+    }
+  ]
+}

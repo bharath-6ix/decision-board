@@ -1,0 +1,911 @@
+{
+  "cr5c8_partdependency": [],
+  "cr5c8_customerbriefing": [],
+  "bookingstatus": [
+    {
+      "@odata.etag": "W/\"7578967\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": 690970002,
+      "statecode": 0,
+      "name": "On Break",
+      "bookingstatusid": "ef3164b9-0893-4032-9bb2-0f2e58f982af"
+    },
+    {
+      "@odata.etag": "W/\"7578964\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": 690970000,
+      "statecode": 0,
+      "name": "Scheduled",
+      "bookingstatusid": "f16d80d1-fd07-4237-8b69-187a11eb75f9"
+    },
+    {
+      "@odata.etag": "W/\"7584647\"",
+      "status": 3,
+      "msdyn_fieldservicestatus": 690970005,
+      "statecode": 0,
+      "name": "Canceled",
+      "bookingstatusid": "0adbf4e6-86cc-4db0-9dbb-51b7d1ed4020"
+    },
+    {
+      "@odata.etag": "W/\"7584646\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": 690970004,
+      "statecode": 0,
+      "name": "Completed",
+      "bookingstatusid": "c33410b9-1abe-4631-b4e9-6e4a1113af34"
+    },
+    {
+      "@odata.etag": "W/\"7584648\"",
+      "status": 3,
+      "msdyn_fieldservicestatus": null,
+      "statecode": 0,
+      "name": "No Show",
+      "bookingstatusid": "f85ea467-1192-46d3-a300-7dd326127e50"
+    },
+    {
+      "@odata.etag": "W/\"7584643\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": 690970003,
+      "statecode": 0,
+      "name": "In Progress",
+      "bookingstatusid": "53f39908-d08a-4d9c-90e8-907fd7bec07d"
+    },
+    {
+      "@odata.etag": "W/\"7578965\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": 690970001,
+      "statecode": 0,
+      "name": "Traveling",
+      "bookingstatusid": "976869c4-f187-4680-9a5a-a9dade8e9636"
+    },
+    {
+      "@odata.etag": "W/\"7584645\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": null,
+      "statecode": 0,
+      "name": "Arrived",
+      "bookingstatusid": "1fa3fff5-d2f7-4558-acc4-c0eb8d10cbdf"
+    },
+    {
+      "@odata.etag": "W/\"7578938\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": null,
+      "statecode": 0,
+      "name": "Committed",
+      "bookingstatusid": "026bdcef-9257-4c10-9e49-c92539b883d6"
+    },
+    {
+      "@odata.etag": "W/\"7584642\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": null,
+      "statecode": 0,
+      "name": "Reserved",
+      "bookingstatusid": "8b1707dc-f012-4979-a3cc-cc8317b942d5"
+    },
+    {
+      "@odata.etag": "W/\"7584641\"",
+      "status": 2,
+      "msdyn_fieldservicestatus": null,
+      "statecode": 0,
+      "name": "Pending",
+      "bookingstatusid": "10de5842-cf5e-4092-9006-d0aa9f9c1f74"
+    }
+  ],
+  "bookableresourcecharacteristic": [
+    {
+      "@odata.etag": "W/\"10188522\"",
+      "_ratingvalue_value": "144b5d8f-8014-ed11-b83d-000d3a3bb008",
+      "_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "msdyn_expirationdate": null,
+      "_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "bookableresourcecharacteristicid": "659b676e-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188527\"",
+      "_ratingvalue_value": "0b08f97b-8014-ed11-b83d-000d3a3bb008",
+      "_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "msdyn_expirationdate": null,
+      "_characteristic_value": "9f837add-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "bookableresourcecharacteristicid": "56c1a274-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188550\"",
+      "_ratingvalue_value": "0b08f97b-8014-ed11-b83d-000d3a3bb008",
+      "_resource_value": "7a80ca34-43c2-f111-aaad-00224805c62d",
+      "msdyn_expirationdate": null,
+      "_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "bookableresourcecharacteristicid": "1fc724a6-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188555\"",
+      "_ratingvalue_value": "144b5d8f-8014-ed11-b83d-000d3a3bb008",
+      "_resource_value": "7a80ca34-43c2-f111-aaad-00224805c62d",
+      "msdyn_expirationdate": null,
+      "_characteristic_value": "3f0feae3-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "bookableresourcecharacteristicid": "2bc724a6-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188568\"",
+      "_ratingvalue_value": "de83b186-8014-ed11-b83d-000d3a3bb008",
+      "_resource_value": "ca7b3549-43c2-f111-aaad-00224805c62d",
+      "msdyn_expirationdate": null,
+      "_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "bookableresourcecharacteristicid": "cbb81cc0-43c2-f111-aaad-00224805c62d"
+    }
+  ],
+  "msdyn_requirementcharacteristic": [
+    {
+      "@odata.etag": "W/\"10189284\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "14116953-62c2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "564aa292-9389-42b0-a85d-afc2aafd3925",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "7a4a6f2f-62c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189386\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "e3e600c9-63c2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "182c8e83-0307-488d-bd92-2afbd9700bc2",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "3c551bb1-63c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189467\"",
+      "_msdyn_characteristic_value": "9f837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "d6f40e66-64c2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "659013a9-276e-4928-8f54-ca59a79cc219",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "27e9f753-64c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189523\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "d9f94ae2-67c2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "714b2242-5c4e-4394-a51c-44e662a81ca4",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "254d52dc-67c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189602\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "6ede619c-68c2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "3479d0d1-509e-43f1-b988-a9fd94a2ebe1",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "26426996-68c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189657\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "a6813bc6-68c2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "5282be84-22fd-42c9-8ff6-eadf4e8e86c7",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "bcb345ba-68c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189716\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "191f7e6a-6ac2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "923218e5-3e7d-4db6-9dfb-9fb599914f62",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "ef101838-69c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189776\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "f4c39a9a-6ac2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "8f4b2d10-6049-43a4-b5c4-e2eef186b6b6",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "13eca988-6ac2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189832\"",
+      "_msdyn_characteristic_value": "3f0feae3-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "5cf1d0e8-6ac2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "55e044be-1b89-48dc-a13d-f9c952af6d60",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "f2f3dcdc-6ac2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189888\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "3baabb0c-6bc2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "eb3c273f-8851-4ea9-a05d-57f138ac7978",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "8cddc006-6bc2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189958\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "3b889e42-6bc2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "b135879d-1c4c-4336-994f-86f8976cf4a5",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "5fbe9f30-6bc2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10190014\"",
+      "_msdyn_characteristic_value": "93837add-41c2-f111-aaad-00224805c62d",
+      "msdyn_requirementcharacteristicid": "2caaf8c7-6bc2-f111-aaad-7ced8d3bb8e9",
+      "_msdyn_workorder_value": "eec943fd-a478-4b98-9e74-5cb668e33853",
+      "statecode": 0,
+      "_msdyn_ratingvalue_value": null,
+      "_msdyn_resourcerequirement_value": "1dc3fbbb-6bc2-f111-aaad-7ced8d3bb8e9"
+    }
+  ],
+  "msdyn_priority": [
+    {
+      "@odata.etag": "W/\"7578971\"",
+      "statecode": 0,
+      "msdyn_name": "Emergency",
+      "msdyn_priorityid": "d854a64a-dff5-ed11-8e4b-002248a6ca1f"
+    },
+    {
+      "@odata.etag": "W/\"7578972\"",
+      "statecode": 0,
+      "msdyn_name": "High",
+      "msdyn_priorityid": "d954a64a-dff5-ed11-8e4b-002248a6ca1f"
+    },
+    {
+      "@odata.etag": "W/\"7578973\"",
+      "statecode": 0,
+      "msdyn_name": "Medium",
+      "msdyn_priorityid": "da54a64a-dff5-ed11-8e4b-002248a6ca1f"
+    },
+    {
+      "@odata.etag": "W/\"7578974\"",
+      "statecode": 0,
+      "msdyn_name": "Low",
+      "msdyn_priorityid": "db54a64a-dff5-ed11-8e4b-002248a6ca1f"
+    }
+  ],
+  "territory": [
+    {
+      "@odata.etag": "W/\"10188217\"",
+      "territoryid": "7f487d26-41c2-f111-aaad-00224805c62d",
+      "name": "Toronto East"
+    },
+    {
+      "@odata.etag": "W/\"10188223\"",
+      "territoryid": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "name": "Toronto West"
+    },
+    {
+      "@odata.etag": "W/\"10189049\"",
+      "territoryid": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "name": "Toronto Central"
+    }
+  ],
+  "bookableresourcebooking": [
+    {
+      "@odata.etag": "W/\"10190309\"",
+      "_resource_value": "7a80ca34-43c2-f111-aaad-00224805c62d",
+      "bookableresourcebookingid": "7068803d-6dc2-f111-aaad-7ced8d3bb8e9",
+      "starttime": "2026-10-08T14:53:00Z",
+      "_bookingstatus_value": "f16d80d1-fd07-4237-8b69-187a11eb75f9",
+      "statecode": 0,
+      "_msdyn_workorder_value": "923218e5-3e7d-4db6-9dfb-9fb599914f62",
+      "endtime": "2026-10-08T19:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190549\"",
+      "_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "bookableresourcebookingid": "aa0b5091-6dc2-f111-aaad-7ced8d3bb8e9",
+      "starttime": "2026-10-08T12:18:00Z",
+      "_bookingstatus_value": "f16d80d1-fd07-4237-8b69-187a11eb75f9",
+      "statecode": 0,
+      "_msdyn_workorder_value": "564aa292-9389-42b0-a85d-afc2aafd3925",
+      "endtime": "2026-10-08T13:30:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190591\"",
+      "_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "bookableresourcebookingid": "c8c3459d-6dc2-f111-aaad-7ced8d3bb8e9",
+      "starttime": "2026-10-08T13:36:00Z",
+      "_bookingstatus_value": "f16d80d1-fd07-4237-8b69-187a11eb75f9",
+      "statecode": 0,
+      "_msdyn_workorder_value": "182c8e83-0307-488d-bd92-2afbd9700bc2",
+      "endtime": "2026-10-08T15:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190619\"",
+      "_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "bookableresourcebookingid": "56c4459d-6dc2-f111-aaad-7ced8d3bb8e9",
+      "starttime": "2026-10-08T15:14:00Z",
+      "_bookingstatus_value": "f16d80d1-fd07-4237-8b69-187a11eb75f9",
+      "statecode": 0,
+      "_msdyn_workorder_value": "659013a9-276e-4928-8f54-ca59a79cc219",
+      "endtime": "2026-10-08T16:30:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190656\"",
+      "_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "bookableresourcebookingid": "3afb42a3-6dc2-f111-aaad-7ced8d3bb8e9",
+      "starttime": "2026-10-08T16:47:00Z",
+      "_bookingstatus_value": "f16d80d1-fd07-4237-8b69-187a11eb75f9",
+      "statecode": 0,
+      "_msdyn_workorder_value": "714b2242-5c4e-4394-a51c-44e662a81ca4",
+      "endtime": "2026-10-08T18:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190686\"",
+      "_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "bookableresourcebookingid": "eefb42a3-6dc2-f111-aaad-7ced8d3bb8e9",
+      "starttime": "2026-10-08T18:04:00Z",
+      "_bookingstatus_value": "f16d80d1-fd07-4237-8b69-187a11eb75f9",
+      "statecode": 0,
+      "_msdyn_workorder_value": "3479d0d1-509e-43f1-b988-a9fd94a2ebe1",
+      "endtime": "2026-10-08T19:30:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190740\"",
+      "_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "bookableresourcebookingid": "cc714ca9-6dc2-f111-aaad-7ced8d3bb8e9",
+      "starttime": "2026-10-08T19:52:00Z",
+      "_bookingstatus_value": "f16d80d1-fd07-4237-8b69-187a11eb75f9",
+      "statecode": 0,
+      "_msdyn_workorder_value": "5282be84-22fd-42c9-8ff6-eadf4e8e86c7",
+      "endtime": "2026-10-08T21:00:00Z"
+    }
+  ],
+  "contact": [
+    {
+      "@odata.etag": "W/\"10189154\"",
+      "fullname": "Mike Smith",
+      "contactid": "caf5af26-42c2-f111-aaad-00224805c62d",
+      "_parentcustomerid_value": null,
+      "_accountid_value": null,
+      "statecode": 0
+    },
+    {
+      "@odata.etag": "W/\"10189181\"",
+      "fullname": "Sarah Jones",
+      "contactid": "7ada982e-42c2-f111-aaad-00224805c62d",
+      "_parentcustomerid_value": null,
+      "_accountid_value": null,
+      "statecode": 0
+    },
+    {
+      "@odata.etag": "W/\"10189222\"",
+      "fullname": "Jamal Ahmed",
+      "contactid": "70b23538-42c2-f111-aaad-00224805c62d",
+      "_parentcustomerid_value": null,
+      "_accountid_value": null,
+      "statecode": 0
+    },
+    {
+      "@odata.etag": "W/\"10189001\"",
+      "fullname": "Rebecca Lee",
+      "contactid": "9083ecd7-5ec2-f111-aaad-7ced8d3bb8e9",
+      "_parentcustomerid_value": "553a1195-48c2-f111-aaad-00224805c62d",
+      "_accountid_value": null,
+      "statecode": 0
+    }
+  ],
+  "cr5c8_partsorder": [
+    {
+      "@odata.etag": "W/\"10344934\"",
+      "cr5c8_partname": "Sit-Stand Workstation Frames",
+      "statecode": 0,
+      "cr5c8_expecteddate": "2026-10-08T04:00:00Z",
+      "cr5c8_partsorderid": "108805d3-78c2-f111-aaad-002248081bd6",
+      "_cr5c8_account_value": "553a1195-48c2-f111-aaad-00224805c62d",
+      "cr5c8_status": 500340000,
+      "cr5c8_quantity": 24,
+      "cr5c8_partordernumber": "PO-1001"
+    },
+    {
+      "@odata.etag": "W/\"10344942\"",
+      "cr5c8_partname": "Ergonomic Task Chairs",
+      "statecode": 0,
+      "cr5c8_expecteddate": "2026-10-09T04:00:00Z",
+      "cr5c8_partsorderid": "9449adef-78c2-f111-aaaf-6045bd03f08f",
+      "_cr5c8_account_value": "553a1195-48c2-f111-aaad-00224805c62d",
+      "cr5c8_status": 500340001,
+      "cr5c8_quantity": 24,
+      "cr5c8_partordernumber": "PO-1002"
+    }
+  ],
+  "msdyn_resourcerequirement": [
+    {
+      "@odata.etag": "W/\"10190546\"",
+      "_msdyn_workorder_value": "564aa292-9389-42b0-a85d-afc2aafd3925",
+      "_msdyn_territory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "7a4a6f2f-62c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10190588\"",
+      "_msdyn_workorder_value": "182c8e83-0307-488d-bd92-2afbd9700bc2",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "3c551bb1-63c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10190616\"",
+      "_msdyn_workorder_value": "659013a9-276e-4928-8f54-ca59a79cc219",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "27e9f753-64c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10190653\"",
+      "_msdyn_workorder_value": "714b2242-5c4e-4394-a51c-44e662a81ca4",
+      "_msdyn_territory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "254d52dc-67c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10190683\"",
+      "_msdyn_workorder_value": "3479d0d1-509e-43f1-b988-a9fd94a2ebe1",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "26426996-68c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10190737\"",
+      "_msdyn_workorder_value": "5282be84-22fd-42c9-8ff6-eadf4e8e86c7",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "bcb345ba-68c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10190306\"",
+      "_msdyn_workorder_value": "923218e5-3e7d-4db6-9dfb-9fb599914f62",
+      "_msdyn_territory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "ef101838-69c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189783\"",
+      "_msdyn_workorder_value": "8f4b2d10-6049-43a4-b5c4-e2eef186b6b6",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "13eca988-6ac2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189839\"",
+      "_msdyn_workorder_value": "55e044be-1b89-48dc-a13d-f9c952af6d60",
+      "_msdyn_territory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "f2f3dcdc-6ac2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189897\"",
+      "_msdyn_workorder_value": "eb3c273f-8851-4ea9-a05d-57f138ac7978",
+      "_msdyn_territory_value": "7f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "8cddc006-6bc2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189965\"",
+      "_msdyn_workorder_value": "b135879d-1c4c-4336-994f-86f8976cf4a5",
+      "_msdyn_territory_value": "7f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "5fbe9f30-6bc2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10190021\"",
+      "_msdyn_workorder_value": "eec943fd-a478-4b98-9e74-5cb668e33853",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourcerequirementid": "1dc3fbbb-6bc2-f111-aaad-7ced8d3bb8e9"
+    }
+  ],
+  "characteristic": [
+    {
+      "@odata.etag": "W/\"10188287\"",
+      "characteristicid": "93837add-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "name": "Assembly"
+    },
+    {
+      "@odata.etag": "W/\"10188292\"",
+      "characteristicid": "9f837add-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "name": "Electrical"
+    },
+    {
+      "@odata.etag": "W/\"10188295\"",
+      "characteristicid": "3f0feae3-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "name": "Fabric Repair"
+    },
+    {
+      "@odata.etag": "W/\"4311179\"",
+      "characteristicid": "bfb2ce9f-d363-4df0-ba9a-40a04bd55134",
+      "statecode": 0,
+      "name": "HITL"
+    }
+  ],
+  "msdyn_resourceterritory": [
+    {
+      "@odata.etag": "W/\"10188538\"",
+      "_msdyn_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourceterritoryid": "b5dee697-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188560\"",
+      "_msdyn_resource_value": "7a80ca34-43c2-f111-aaad-00224805c62d",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourceterritoryid": "1b454eb3-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188573\"",
+      "_msdyn_resource_value": "ca7b3549-43c2-f111-aaad-00224805c62d",
+      "_msdyn_territory_value": "7f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourceterritoryid": "585262cc-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188575\"",
+      "_msdyn_resource_value": "ca7b3549-43c2-f111-aaad-00224805c62d",
+      "_msdyn_territory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "statecode": 0,
+      "msdyn_resourceterritoryid": "645262cc-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10189164\"",
+      "_msdyn_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "_msdyn_territory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "statecode": 0,
+      "msdyn_resourceterritoryid": "61e4ef99-60c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189187\"",
+      "_msdyn_resource_value": "7a80ca34-43c2-f111-aaad-00224805c62d",
+      "_msdyn_territory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "statecode": 0,
+      "msdyn_resourceterritoryid": "9b4c52be-60c2-f111-aaad-7ced8d3bb8e9"
+    },
+    {
+      "@odata.etag": "W/\"10189208\"",
+      "_msdyn_resource_value": "ca7b3549-43c2-f111-aaad-00224805c62d",
+      "_msdyn_territory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "statecode": 0,
+      "msdyn_resourceterritoryid": "2d8dcdf4-60c2-f111-aaad-7ced8d3bb8e9"
+    }
+  ],
+  "bookableresource": [
+    {
+      "@odata.etag": "W/\"10188399\"",
+      "statecode": 0,
+      "name": "Mike Smith",
+      "resourcetype": 2,
+      "_userid_value": null,
+      "_contactid_value": "caf5af26-42c2-f111-aaad-00224805c62d",
+      "bookableresourceid": "800e183f-42c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188457\"",
+      "statecode": 0,
+      "name": "Sarah Jones",
+      "resourcetype": 2,
+      "_userid_value": null,
+      "_contactid_value": "7ada982e-42c2-f111-aaad-00224805c62d",
+      "bookableresourceid": "7a80ca34-43c2-f111-aaad-00224805c62d"
+    },
+    {
+      "@odata.etag": "W/\"10188491\"",
+      "statecode": 0,
+      "name": "Jamal Ahmed",
+      "resourcetype": 2,
+      "_userid_value": null,
+      "_contactid_value": "70b23538-42c2-f111-aaad-00224805c62d",
+      "bookableresourceid": "ca7b3549-43c2-f111-aaad-00224805c62d"
+    }
+  ],
+  "msdyn_workorder": [
+    {
+      "@odata.etag": "W/\"10190596\"",
+      "_msdyn_priority_value": "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Deliver 6 filing units",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970001,
+      "_msdyn_serviceaccount_value": "94de2694-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "msdyn_workorderid": "182c8e83-0307-488d-bd92-2afbd9700bc2",
+      "msdyn_autonumbering": "00002",
+      "msdyn_name": "00002",
+      "msdyn_timetopromised": "2026-10-09T21:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190660\"",
+      "_msdyn_priority_value": "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Assemble cutting tables",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970001,
+      "_msdyn_serviceaccount_value": "caa82ea7-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "msdyn_workorderid": "714b2242-5c4e-4394-a51c-44e662a81ca4",
+      "msdyn_autonumbering": "00004",
+      "msdyn_name": "00004",
+      "msdyn_timetopromised": "2026-10-09T21:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10189885\"",
+      "_msdyn_priority_value": "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Replace chair mechanisms",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970000,
+      "_msdyn_serviceaccount_value": "756b9d81-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "7f487d26-41c2-f111-aaad-00224805c62d",
+      "msdyn_workorderid": "eb3c273f-8851-4ea9-a05d-57f138ac7978",
+      "msdyn_autonumbering": "00010",
+      "msdyn_name": "00010",
+      "msdyn_timetopromised": "2026-10-09T21:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190011\"",
+      "_msdyn_priority_value": "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Align cubicle panels",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970000,
+      "_msdyn_serviceaccount_value": "e42536ed-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "msdyn_workorderid": "eec943fd-a478-4b98-9e74-5cb668e33853",
+      "msdyn_autonumbering": "00012",
+      "msdyn_name": "00012",
+      "msdyn_timetopromised": "2026-10-13T21:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10189955\"",
+      "_msdyn_priority_value": "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Deliver ottomans",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970000,
+      "_msdyn_serviceaccount_value": "756b9d81-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "7f487d26-41c2-f111-aaad-00224805c62d",
+      "msdyn_workorderid": "b135879d-1c4c-4336-994f-86f8976cf4a5",
+      "msdyn_autonumbering": "00011",
+      "msdyn_name": "00011",
+      "msdyn_timetopromised": "2026-10-13T21:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190313\"",
+      "_msdyn_priority_value": "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "24-workstation showroom install",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970001,
+      "_msdyn_serviceaccount_value": "553a1195-48c2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "msdyn_workorderid": "923218e5-3e7d-4db6-9dfb-9fb599914f62",
+      "msdyn_autonumbering": "00007",
+      "msdyn_name": "00007",
+      "msdyn_timetopromised": "2026-10-08T20:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190693\"",
+      "_msdyn_priority_value": "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Storage wall assembly",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970001,
+      "_msdyn_serviceaccount_value": "bf1737fa-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "msdyn_workorderid": "3479d0d1-509e-43f1-b988-a9fd94a2ebe1",
+      "msdyn_autonumbering": "00005",
+      "msdyn_name": "00005",
+      "msdyn_timetopromised": "2026-10-09T21:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190553\"",
+      "_msdyn_priority_value": "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Assemble display shelving",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970001,
+      "_msdyn_serviceaccount_value": "caa82ea7-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "msdyn_workorderid": "564aa292-9389-42b0-a85d-afc2aafd3925",
+      "msdyn_autonumbering": "00001",
+      "msdyn_name": "00001",
+      "msdyn_timetopromised": "2026-10-08T16:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190623\"",
+      "_msdyn_priority_value": "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Sit-stand desk power hookup",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970001,
+      "_msdyn_serviceaccount_value": "e42536ed-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "msdyn_workorderid": "659013a9-276e-4928-8f54-ca59a79cc219",
+      "msdyn_autonumbering": "00003",
+      "msdyn_name": "00003",
+      "msdyn_timetopromised": "2026-10-09T21:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10189773\"",
+      "_msdyn_priority_value": "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Punch list: missing drawer pulls",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970000,
+      "_msdyn_serviceaccount_value": "bf1737fa-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "msdyn_workorderid": "8f4b2d10-6049-43a4-b5c4-e2eef186b6b6",
+      "msdyn_autonumbering": "00008",
+      "msdyn_name": "00008",
+      "msdyn_timetopromised": "2026-10-08T16:30:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10190747\"",
+      "_msdyn_priority_value": "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Reception desk assembly",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970001,
+      "_msdyn_serviceaccount_value": "94de2694-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "8f487d26-41c2-f111-aaad-00224805c62d",
+      "msdyn_workorderid": "5282be84-22fd-42c9-8ff6-eadf4e8e86c7",
+      "msdyn_autonumbering": "00006",
+      "msdyn_name": "00006",
+      "msdyn_timetopromised": "2026-10-09T21:00:00Z"
+    },
+    {
+      "@odata.etag": "W/\"10189827\"",
+      "_msdyn_priority_value": "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+      "msdyn_timefrompromised": "2026-10-08T12:00:00Z",
+      "msdyn_totalestimatedduration": 30,
+      "msdyn_workordersummary": "Reupholster 4 lounge chairs",
+      "msdyn_datewindowstart": null,
+      "msdyn_timewindowstart": null,
+      "msdyn_timewindowend": null,
+      "msdyn_datewindowend": null,
+      "statecode": 0,
+      "msdyn_systemstatus": 690970000,
+      "_msdyn_serviceaccount_value": "caa82ea7-5dc2-f111-aaad-00224805c62d",
+      "_msdyn_serviceterritory_value": "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+      "msdyn_workorderid": "55e044be-1b89-48dc-a13d-f9c952af6d60",
+      "msdyn_autonumbering": "00009",
+      "msdyn_name": "00009",
+      "msdyn_timetopromised": "2026-10-08T17:00:00Z"
+    }
+  ],
+  "phonecall": [
+    {
+      "@odata.etag": "W/\"10458763\"",
+      "scheduledstart": null,
+      "actualstart": null,
+      "activityid": "cbdf8a94-79c2-f111-aaad-7ced8d3bb8e9",
+      "_regardingobjectid_value": "553a1195-48c2-f111-aaad-00224805c62d",
+      "actualend": "2026-10-07T18:15:23Z",
+      "statecode": 1,
+      "subject": "Opening Day Readiness Check",
+      "createdon": "2026-10-07T18:04:47Z",
+      "description": "Rebecca Lee, Showroom Manager, called to confirm that the remaining furniture shipments will arrive before the showroom opening."
+    }
+  ],
+  "cr5c8_demoscenario": [],
+  "msdyn_timeoffrequest": [
+    {
+      "@odata.etag": "W/\"10463439\"",
+      "_msdyn_resource_value": "800e183f-42c2-f111-aaad-00224805c62d",
+      "msdyn_timeoffrequestid": "37d53787-7ec2-f111-aaad-7ced8d3bb8e9",
+      "msdyn_endtime": "2026-10-08T21:00:00Z",
+      "_msdyn_approvedby_value": null,
+      "statecode": 1,
+      "msdyn_starttime": "2026-10-08T12:00:00Z",
+      "statuscode": 2
+    }
+  ],
+  "account": [
+    {
+      "@odata.etag": "W/\"10344969\"",
+      "accountid": "553a1195-48c2-f111-aaad-00224805c62d",
+      "name": "Toronto Design House",
+      "statecode": 0
+    },
+    {
+      "@odata.etag": "W/\"10189432\"",
+      "accountid": "756b9d81-5dc2-f111-aaad-00224805c62d",
+      "name": "Leslieville Chair Co",
+      "statecode": 0
+    },
+    {
+      "@odata.etag": "W/\"10189439\"",
+      "accountid": "94de2694-5dc2-f111-aaad-00224805c62d",
+      "name": "Junction Workspace Interiors",
+      "statecode": 0
+    },
+    {
+      "@odata.etag": "W/\"10189445\"",
+      "accountid": "caa82ea7-5dc2-f111-aaad-00224805c62d",
+      "name": "Kensington Upholstery Studio",
+      "statecode": 0
+    },
+    {
+      "@odata.etag": "W/\"10189449\"",
+      "accountid": "e42536ed-5dc2-f111-aaad-00224805c62d",
+      "name": "Liberty Village Desk Works",
+      "statecode": 0
+    },
+    {
+      "@odata.etag": "W/\"10189451\"",
+      "accountid": "bf1737fa-5dc2-f111-aaad-00224805c62d",
+      "name": "Bloor West Office Furnishings",
+      "statecode": 0
+    }
+  ]
+}

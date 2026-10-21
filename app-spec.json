@@ -1,0 +1,2856 @@
+{
+  "schemaVersion": 2,
+  "solution": {
+    "uniqueName": "ConvergenceCommandCenter",
+    "publisherPrefix": "cr5c8",
+    "description": "Additive Field Service demo extensions; preserves existing operational data and managed components."
+  },
+  "app": {
+    "name": "Decision Board",
+    "description": "Ranked, sortable queue of unscheduled Field Service work with customer status and technician cover options in a side panel.",
+    "aiDescription": "For dispatchers and demo presenters to see which unscheduled Field Service work to handle next, sort and filter the queue, review customer status (appointment, parts, latest call) and see which technicians could cover a job based on recorded skills and territory. Read-only: does not replace Field Service, schedule or modify bookings, send messages, connect to ERP, or orchestrate agents.",
+    "uniqueName": "cr5c8_convergencecommandcenter",
+    "newLook": true,
+    "headerNavigationRefresh": true,
+    "tables": [
+      "cr5c8_customerbriefing",
+      "cr5c8_demoscenario",
+      "cr5c8_partdependency"
+    ]
+  },
+  "entities": [
+    {
+      "schemaName": "msdyn_workorder",
+      "displayName": "Work Order",
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Work Order Number"
+      },
+      "columns": [
+        {
+          "schemaName": "cr5c8_requiredskill",
+          "displayName": "Required skill",
+          "type": "Text",
+          "description": "Skill(s) required by the work order's resource requirement. Plain-text copy kept for fast lookups."
+        },
+        {
+          "schemaName": "msdyn_address1",
+          "displayName": "Street 1",
+          "type": "Text",
+          "description": "First line of the address recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_address2",
+          "displayName": "Street 2",
+          "type": "Text",
+          "description": "Second line of the address recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_address3",
+          "displayName": "Street 3",
+          "type": "Text",
+          "description": "Third line of the address recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_addressname",
+          "displayName": "Address Name",
+          "type": "Text",
+          "description": "Name used to identify the address recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_autonumbering",
+          "displayName": "Auto-Numbering",
+          "type": "Text",
+          "description": "Internal field used to generate the next name upon entity creation. It is optionally copied to the msdyn_name field."
+        },
+        {
+          "schemaName": "msdyn_bookingsummary",
+          "displayName": "Booked Resources",
+          "type": "Memo",
+          "description": "This column is used internally, and also used to display the bookable resource bookings associated with a work order in the FieldService.WorkOrderList PCF component."
+        },
+        {
+          "schemaName": "msdyn_childindex",
+          "displayName": "Child Index",
+          "type": "Integer",
+          "description": "Sequence number used to identify this work order among the child work orders of its parent."
+        },
+        {
+          "schemaName": "msdyn_city",
+          "displayName": "City",
+          "type": "Text",
+          "description": "City of the address recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_completedon",
+          "displayName": "Completed On",
+          "type": "DateTime",
+          "description": "When Bookings are used on a Work Order, this field is auto-populated based on the latest End Time from the related Bookings. Otherwise, this field is populated based on the change of System Status."
+        },
+        {
+          "schemaName": "msdyn_costntepercent",
+          "displayName": "Cost not-to-exceed",
+          "type": "Integer",
+          "description": "Indicates the percentage proximity or overage of the work order cost based on applied Cost not-to-exceed (rounded up to the nearest whole number)."
+        },
+        {
+          "schemaName": "msdyn_country",
+          "displayName": "Country/Region",
+          "type": "Text",
+          "description": "Country or region of the address recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_datewindowend",
+          "displayName": "Date Window End",
+          "type": "DateTime",
+          "description": "Latest date on which this work order should be performed."
+        },
+        {
+          "schemaName": "msdyn_datewindowstart",
+          "displayName": "Date Window Start",
+          "type": "DateTime",
+          "description": "Earliest date on which this work order should be performed."
+        },
+        {
+          "schemaName": "msdyn_displayaddress",
+          "displayName": "Display Address",
+          "type": "Text",
+          "description": "Combined address field suitable for display"
+        },
+        {
+          "schemaName": "msdyn_estimatesubtotalamount",
+          "displayName": "Estimate Subtotal Amount",
+          "type": "Money",
+          "description": "Enter the summary of total estimated billing amount for this work order"
+        },
+        {
+          "schemaName": "msdyn_firstarrivedon",
+          "displayName": "First Arrived On",
+          "type": "DateTime",
+          "description": "When Bookings are used on a Work Order, this field is auto-populated based on the earliest Actual Arrival Time from the related Bookings."
+        },
+        {
+          "schemaName": "msdyn_followupnote",
+          "displayName": "Follow Up Note (Deprecated)",
+          "type": "Memo",
+          "description": "Indicate the details of the follow up work"
+        },
+        {
+          "schemaName": "msdyn_followuprequired",
+          "displayName": "Follow Up Required (Deprecated)",
+          "type": "Boolean",
+          "description": "Allows indication if follow up work is required for a work order."
+        },
+        {
+          "schemaName": "msdyn_instructions",
+          "displayName": "Instructions",
+          "type": "Memo",
+          "description": "Shows instructions for booked resources. By default, this information is taken from the work order instructions field on the service account."
+        },
+        {
+          "schemaName": "msdyn_internalflags",
+          "displayName": "Internal Flags",
+          "type": "Memo",
+          "description": "For internal use only."
+        },
+        {
+          "schemaName": "msdyn_isfollowup",
+          "displayName": "Is FollowUp (Deprecated)",
+          "type": "Boolean",
+          "description": "(deprecated) Indicated that the work order was created as follow-up work."
+        },
+        {
+          "schemaName": "msdyn_ismobile",
+          "displayName": "Is Mobile",
+          "type": "Boolean",
+          "description": "Indicates that the work order was created from the Field Service mobile app."
+        },
+        {
+          "schemaName": "msdyn_latitude",
+          "displayName": "Latitude",
+          "type": "Double",
+          "description": "Latitude recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_longitude",
+          "displayName": "Longitude",
+          "type": "Double",
+          "description": "Longitude recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_mapcontrol",
+          "displayName": "This field should only be used to load the custom map control",
+          "type": "Text",
+          "description": "For internal use only. Loads the custom map control on the work order form."
+        },
+        {
+          "schemaName": "msdyn_nottoexceedcostamount",
+          "displayName": "Cost not-to-exceed",
+          "type": "Money",
+          "description": "The value of not-to-exceed cost for the work order in base currency."
+        },
+        {
+          "schemaName": "msdyn_nottoexceedpriceamount",
+          "displayName": "Price not-to-exceed",
+          "type": "Money",
+          "description": "The value of not-to-exceed price for the work order in base currency."
+        },
+        {
+          "schemaName": "msdyn_phoneNumber",
+          "displayName": "Customer Phone Number",
+          "type": "Text",
+          "description": "Phone number to use when contacting the customer about this work order."
+        },
+        {
+          "schemaName": "msdyn_postalcode",
+          "displayName": "Postal Code",
+          "type": "Text",
+          "description": "Postal code of the address recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_pricentepercent",
+          "displayName": "Price not-to-exceed",
+          "type": "Integer",
+          "description": "Indicates the percentage proximity or overage of the work order price based on applied Price not-to-exceed (rounded up to the nearest whole number)."
+        },
+        {
+          "schemaName": "msdyn_primaryincidentdescription",
+          "displayName": "Primary Incident Description",
+          "type": "Memo",
+          "description": "Incident description"
+        },
+        {
+          "schemaName": "msdyn_primaryincidentestimatedduration",
+          "displayName": "Primary Incident Estimated Duration",
+          "type": "Integer",
+          "description": "Shows the time estimated to resolve this incident."
+        },
+        {
+          "schemaName": "msdyn_productsservicescost",
+          "displayName": "Total Cost",
+          "type": "Money",
+          "description": "The total actual cost of the products and services"
+        },
+        {
+          "schemaName": "msdyn_productsservicesestimatedcost",
+          "displayName": "Total Estimated Cost",
+          "type": "Money",
+          "description": "The total estimated cost of the products and services"
+        },
+        {
+          "schemaName": "msdyn_stateorprovince",
+          "displayName": "State Or Province",
+          "type": "Text",
+          "description": "State or province of the address recorded on this work order."
+        },
+        {
+          "schemaName": "msdyn_subtotalamount",
+          "displayName": "Subtotal Amount",
+          "type": "Money",
+          "description": "Enter the summary of subtotal billing amount excluding tax for this work order."
+        },
+        {
+          "schemaName": "msdyn_systemstatus",
+          "displayName": "System Status",
+          "type": "Choice",
+          "globalChoice": "msdyn_wosystemstatus",
+          "description": "Tracks the current system status."
+        },
+        {
+          "schemaName": "msdyn_taxable",
+          "displayName": "Taxable",
+          "type": "Boolean",
+          "description": "Shows whether sales tax is to be charged for this work order."
+        },
+        {
+          "schemaName": "msdyn_timeclosed",
+          "displayName": "Closed On",
+          "type": "DateTime",
+          "description": "Enter the time this work order was last closed."
+        },
+        {
+          "schemaName": "msdyn_timefrompromised",
+          "displayName": "Time From Promised",
+          "type": "DateTime",
+          "description": "Enter the starting range of the time promised to the account that incidents will be resolved."
+        },
+        {
+          "schemaName": "msdyn_timetopromised",
+          "displayName": "Time To Promised",
+          "type": "DateTime",
+          "description": "Enter the ending range of the time promised to the account that incidents will be resolved."
+        },
+        {
+          "schemaName": "msdyn_timewindowend",
+          "displayName": "Time Window End",
+          "type": "DateTime",
+          "description": "End of the time window in which a resource should arrive and begin the work."
+        },
+        {
+          "schemaName": "msdyn_timewindowstart",
+          "displayName": "Time Window Start",
+          "type": "DateTime",
+          "description": "Start of the time window in which a resource should arrive and begin the work."
+        },
+        {
+          "schemaName": "msdyn_totalamount",
+          "displayName": "Total Amount",
+          "type": "Money",
+          "description": "Enter the summary of total billing amount for this work order."
+        },
+        {
+          "schemaName": "msdyn_totalestimatedaftertaxprice",
+          "displayName": "Total Estimated After Tax Price",
+          "type": "Money",
+          "description": "The estimated price after adding tax to the subtotal"
+        },
+        {
+          "schemaName": "msdyn_totalestimatedduration",
+          "displayName": "Total Estimated Duration",
+          "type": "Integer",
+          "description": "Calculated from the estimated duration of Work Order Incidents and Work Order Service Tasks not related to a Work Order Incident on the Work Order. Intended to be read-only."
+        },
+        {
+          "schemaName": "msdyn_totalsalestax",
+          "displayName": "Total Sales Tax",
+          "type": "Money",
+          "description": "Enter the summary of total sales tax charged for this work order."
+        },
+        {
+          "schemaName": "msdyn_worklocation",
+          "displayName": "Work Location",
+          "type": "Choice",
+          "globalChoice": "msdyn_worklocation",
+          "description": "Where the work is performed: on site, at a facility, or location agnostic."
+        },
+        {
+          "schemaName": "msdyn_workordersummary",
+          "displayName": "Work Order Summary",
+          "type": "Memo",
+          "description": "Type a summary description of the job."
+        }
+      ],
+      "existing": true,
+      "description": "Work orders store all information about the job performed for an account. Stores incident details, resource, expenses, tasks, communications, billing and more"
+    },
+    {
+      "schemaName": "Account",
+      "displayName": "Account",
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Account Name"
+      },
+      "columns": [
+        {
+          "schemaName": "adx_createdbyipaddress",
+          "displayName": "Created By (IP Address)",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_createdbyusername",
+          "displayName": "Created By (User Name)",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_modifiedbyipaddress",
+          "displayName": "Modified By (IP Address)",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_modifiedbyusername",
+          "displayName": "Modified By (User Name)",
+          "type": "Text"
+        },
+        {
+          "schemaName": "msdyn_gdproptout",
+          "displayName": "GDPR Optout",
+          "type": "Boolean",
+          "description": "Describes whether account is opted out or not"
+        },
+        {
+          "schemaName": "msdyn_primarytimezone",
+          "displayName": "Primary Time Zone",
+          "type": "Integer",
+          "description": "Indicates the primary time zone that the client works on."
+        },
+        {
+          "schemaName": "msdyn_taxexempt",
+          "displayName": "Tax Exempt",
+          "type": "Boolean",
+          "description": "Select whether the account is tax exempt."
+        },
+        {
+          "schemaName": "msdyn_taxexemptnumber",
+          "displayName": "Tax Exempt Number",
+          "type": "Text",
+          "description": "Shows the government tax exempt number."
+        },
+        {
+          "schemaName": "msdyn_travelcharge",
+          "displayName": "Travel Charge",
+          "type": "Money",
+          "description": "Enter the travel charge to include on work orders. This value will be multiplied by the travel charge type."
+        },
+        {
+          "schemaName": "msdyn_travelchargetype",
+          "displayName": "Travel Charge Type",
+          "type": "Choice",
+          "globalChoice": "msdyn_travelchargetype",
+          "description": "Specify how travel is charged for this account."
+        },
+        {
+          "schemaName": "msdyn_workorderinstructions",
+          "displayName": "Work Order Instructions",
+          "type": "Memo",
+          "description": "Shows the default instructions to show on new work orders."
+        }
+      ],
+      "existing": true,
+      "description": "Business that represents a customer or potential customer. The company that is billed in business transactions."
+    },
+    {
+      "schemaName": "BookableResource",
+      "displayName": "Bookable Resource",
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "msdyn_bookingstodrip",
+          "displayName": "(deprecated) Bookings To Drip",
+          "type": "Integer",
+          "description": "(deprecated) The number of bookings to drip on the Mobile. This field is disabled/enabled based on Enable Drip Scheduling field"
+        },
+        {
+          "schemaName": "msdyn_crewstrategy",
+          "displayName": "Crew Strategy",
+          "type": "Choice",
+          "globalChoice": "msdyn_crewstrategy",
+          "description": "Crew Strategy"
+        },
+        {
+          "schemaName": "msdyn_derivecapacity",
+          "displayName": "Derive Capacity From Group Members",
+          "type": "Boolean"
+        },
+        {
+          "schemaName": "msdyn_displayonscheduleassistant",
+          "displayName": "Enable for Availability Search",
+          "type": "Boolean",
+          "description": "Specify if this resource should be enabled for availablity search."
+        },
+        {
+          "schemaName": "msdyn_displayonscheduleboard",
+          "displayName": "Display On Schedule Board",
+          "type": "Boolean",
+          "description": "Specify if this resource should be displayed on the schedule board."
+        },
+        {
+          "schemaName": "msdyn_enableappointments",
+          "displayName": "Include Appointments",
+          "type": "Choice",
+          "globalChoice": "msdyn_enableappointmentsoption",
+          "description": "Enable appointments to display on the new schedule board and be considered in availability search for resources."
+        },
+        {
+          "schemaName": "msdyn_enabledforfieldservicemobile",
+          "displayName": "Enable for Field Service Mobile (legacy Xamarin app)",
+          "type": "Boolean",
+          "description": "Set this field to Yes if this resource requires access to the legacy Field Service Mobile application."
+        },
+        {
+          "schemaName": "msdyn_enabledripscheduling",
+          "displayName": "Enable Drip Scheduling",
+          "type": "Boolean",
+          "description": "Enables drip scheduling on the mobile app."
+        },
+        {
+          "schemaName": "msdyn_enableoutlookschedules",
+          "displayName": "Include Outlook Free/Busy in Search Resource Availability API",
+          "type": "Choice",
+          "globalChoice": "msdyn_enableappointmentsoption",
+          "description": "This only applies when directly calling the API. It does not apply when the Book button is clicked on the Schedule Board or on any schedulable entity."
+        },
+        {
+          "schemaName": "msdyn_endlocation",
+          "displayName": "End Location",
+          "type": "Choice",
+          "globalChoice": "msdyn_workstartlocationtype",
+          "description": "Shows the default ending location type when booking daily schedules for this resource."
+        },
+        {
+          "schemaName": "msdyn_generictype",
+          "displayName": "Generic Type (Deprecated)",
+          "type": "Choice",
+          "globalChoice": "msdyn_generictype"
+        },
+        {
+          "schemaName": "msdyn_hourlyrate",
+          "displayName": "Hourly Rate",
+          "type": "Money"
+        },
+        {
+          "schemaName": "msdyn_internalflags",
+          "displayName": "Internal Flags",
+          "type": "Memo",
+          "description": "For internal use only."
+        },
+        {
+          "schemaName": "msdyn_latitude",
+          "displayName": "Latitude",
+          "type": "Double",
+          "description": "The location latitude."
+        },
+        {
+          "schemaName": "msdyn_locationtimestamp",
+          "displayName": "Location Timestamp",
+          "type": "DateTime",
+          "description": "The location timestamp."
+        },
+        {
+          "schemaName": "msdyn_longitude",
+          "displayName": "Longitude",
+          "type": "Double",
+          "description": "The location longitude."
+        },
+        {
+          "schemaName": "msdyn_optimalcrewsize",
+          "displayName": "Optimal Crew Size",
+          "type": "Integer"
+        },
+        {
+          "schemaName": "msdyn_pooltype",
+          "displayName": "Pool Type",
+          "type": "MultiChoice",
+          "globalChoice": "msdyn_pooltype",
+          "description": "Select whether the pool is an account, contact, user, equipment or a facility of resources."
+        },
+        {
+          "schemaName": "msdyn_primaryemail",
+          "displayName": "Primary Email",
+          "type": "Text"
+        },
+        {
+          "schemaName": "msdyn_startlocation",
+          "displayName": "Start Location",
+          "type": "Choice",
+          "globalChoice": "msdyn_workstartlocationtype",
+          "description": "Shows the default starting location type when booking daily schedules for this resource."
+        },
+        {
+          "schemaName": "msdyn_targetutilization",
+          "displayName": "Target Utilization",
+          "type": "Integer",
+          "description": "Shows the target utilization for the resource."
+        },
+        {
+          "schemaName": "msdyn_timeoffapprovalrequired",
+          "displayName": "Time Off Approval Required",
+          "type": "Boolean",
+          "description": "Specifies if approval required for Time Off Requests."
+        },
+        {
+          "schemaName": "msdyn_travelafterworkinghoursminutes",
+          "displayName": "Travel after work hours (minutes)",
+          "type": "Integer",
+          "description": "Number of minutes this resource can travel after the end of their working hours."
+        },
+        {
+          "schemaName": "msdyn_travelbeforeworkinghoursminutes",
+          "displayName": "Travel before work hours (minutes)",
+          "type": "Integer",
+          "description": "Number of minutes this resource can travel before the start of their working hours."
+        }
+      ],
+      "existing": true,
+      "description": "Resource that has capacity which can be allocated to work."
+    },
+    {
+      "schemaName": "Territory",
+      "displayName": "Territory",
+      "pluralName": "Territories",
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Territory Name"
+      },
+      "columns": [],
+      "existing": true,
+      "description": "Territory represents sales regions."
+    },
+    {
+      "schemaName": "msdyn_priority",
+      "displayName": "Priority",
+      "pluralName": "Priorities",
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "msdyn_levelofimportance",
+          "displayName": "Level of Importance ",
+          "type": "Choice",
+          "globalChoice": "msdyn_levelofimportance",
+          "description": "Enter the importance level of the priority."
+        },
+        {
+          "schemaName": "msdyn_prioritycolor",
+          "displayName": "Priority Color",
+          "type": "Text",
+          "description": "Select the color to be used to visualize the priority on the schedule board."
+        },
+        {
+          "schemaName": "msdyn_priorityvalue",
+          "displayName": "Priority Value",
+          "type": "Integer",
+          "description": "Value of the priority within range 1 to 100."
+        }
+      ],
+      "existing": true,
+      "description": "Priorities to be used on bookings. In addition, a color could be specified for each priority type and the color selected will be shown visually on the schedule board."
+    },
+    {
+      "schemaName": "BookableResourceBooking",
+      "displayName": "Bookable Resource Booking",
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "msdyn_acceptcascadecrewchanges",
+          "displayName": "Accept Cascade Crew Changes",
+          "type": "Boolean",
+          "description": "Defines whether this booking accepts changes propagated as cascading changes"
+        },
+        {
+          "schemaName": "msdyn_actualarrivaltime",
+          "displayName": "Actual Arrival Time",
+          "type": "DateTime",
+          "description": "Shows the time that work started."
+        },
+        {
+          "schemaName": "msdyn_actualtravelduration",
+          "displayName": "Actual Travel Duration",
+          "type": "Integer",
+          "description": "Shows the total travel duration. Calculated based on the difference between the Bookable Resource Booking's start time and actual arrival time."
+        },
+        {
+          "schemaName": "msdyn_allowoverlapping",
+          "displayName": "Allow Overlapping",
+          "type": "Boolean",
+          "description": "Allow the time of this booking to be displayed on the schedule assistant as available."
+        },
+        {
+          "schemaName": "msdyn_basetravelduration",
+          "displayName": "Base Travel Duration",
+          "type": "Integer",
+          "description": "The Base travel duration indicates the travel time without traffic"
+        },
+        {
+          "schemaName": "msdyn_bookingmethod",
+          "displayName": "Booking Method",
+          "type": "Choice",
+          "globalChoice": "msdyn_resourceschedulesource",
+          "description": "Shows the method used to create this booking."
+        },
+        {
+          "schemaName": "msdyn_cascadecrewchanges",
+          "displayName": "Cascade Crew Changes",
+          "type": "Boolean",
+          "description": "Defines whether changing any of the following fields (Start Time, End Time, Status) should cascade the changes to other bookings on this requirement that have the same start and end time."
+        },
+        {
+          "schemaName": "msdyn_crewmembertype",
+          "displayName": "Crew Member Type",
+          "type": "Choice",
+          "globalChoice": "msdyn_crewmembertype",
+          "description": "Crew Member Type"
+        },
+        {
+          "schemaName": "msdyn_effort",
+          "displayName": "Capacity",
+          "type": "Decimal",
+          "description": "Capacity that needs to take from resource capacity"
+        },
+        {
+          "schemaName": "msdyn_estimatedarrivaltime",
+          "displayName": "Estimated Arrival Time",
+          "type": "DateTime",
+          "description": "Estimated Arrival Time"
+        },
+        {
+          "schemaName": "msdyn_estimatedtravelduration",
+          "displayName": "Estimated Travel Duration",
+          "type": "Integer",
+          "description": "Estimated Travel Duration"
+        },
+        {
+          "schemaName": "msdyn_globalobjectid",
+          "displayName": "GlobalObjectId",
+          "type": "Text",
+          "description": "A unique identifier assigned by Exchange to every event created in Exchange can be used to identify the event across different mailboxes"
+        },
+        {
+          "schemaName": "msdyn_internalflags",
+          "displayName": "Internal Flags",
+          "type": "Memo",
+          "description": "For internal use only."
+        },
+        {
+          "schemaName": "msdyn_latitude",
+          "displayName": "Latitude",
+          "type": "Double"
+        },
+        {
+          "schemaName": "msdyn_longitude",
+          "displayName": "Longitude",
+          "type": "Double"
+        },
+        {
+          "schemaName": "msdyn_milestraveled",
+          "displayName": "Miles Traveled",
+          "type": "Double",
+          "description": "In this field you can enter the total miles the resource drove to the job site"
+        },
+        {
+          "schemaName": "msdyn_offlinetimestamp",
+          "displayName": "Offline Timestamp",
+          "type": "DateTime",
+          "description": "Internal Use. This field is used to capture the time when the Booking was updated on mobile offline."
+        },
+        {
+          "schemaName": "msdyn_optimizationrank",
+          "displayName": "Optimization Rank",
+          "type": "Choice",
+          "globalChoice": "msdyn_optimizationrank",
+          "description": "Sets how the scheduling optimizer handles this booking (Ignore, Optimize, Schedule if feasible, or Do not move)."
+        },
+        {
+          "schemaName": "msdyn_preventtimestampcreation",
+          "displayName": "Prevent Timestamp Creation",
+          "type": "Boolean",
+          "description": "Prevents time stamp creation if the time stamp was already created on a mobile device."
+        },
+        {
+          "schemaName": "msdyn_quickNoteAction",
+          "displayName": "Quick note actions",
+          "type": "Choice",
+          "globalChoice": "msdyn_quicknote_type",
+          "description": "Internal For Quick note pcf control actions"
+        },
+        {
+          "schemaName": "msdyn_requirementgroupset",
+          "displayName": "Requirement Group Set",
+          "type": "Text",
+          "description": "Requirement Group Set"
+        },
+        {
+          "schemaName": "msdyn_restrictto",
+          "displayName": "Restrictions",
+          "type": "Choice",
+          "globalChoice": "msdyn_restrictto",
+          "description": "Additional scheduling constraints to apply to this booking during optimization (e.g., lock to arrival time, shift, or resource)."
+        },
+        {
+          "schemaName": "msdyn_signature",
+          "displayName": "Signature",
+          "type": "Memo",
+          "description": "This field is used for capturing signature on Mobile (using the Pen Control)"
+        },
+        {
+          "schemaName": "msdyn_slottext",
+          "displayName": "Slot Text",
+          "type": "Memo",
+          "description": "Shows the automatically generated text of the time slot on the schedule board."
+        },
+        {
+          "schemaName": "msdyn_totalbillableduration",
+          "displayName": "Total Billable Duration",
+          "type": "Integer",
+          "description": "Shows the total billable duration. If you leave this field blank the system automatically determines the billable duration by calculating the resource journal details."
+        },
+        {
+          "schemaName": "msdyn_totalbreakduration",
+          "displayName": "Total Break Duration",
+          "type": "Integer",
+          "description": "Shows the total break duration. If you leave this field blank the system automatically determines the break duration by calculating the resource journal details."
+        },
+        {
+          "schemaName": "msdyn_totalcost",
+          "displayName": "Total Cost",
+          "type": "Money",
+          "description": "Shows the total cost for this booking."
+        },
+        {
+          "schemaName": "msdyn_totaldurationinprogress",
+          "displayName": "Total Duration In Progress",
+          "type": "Integer",
+          "description": "Shows the total duration that this booking was in progress."
+        },
+        {
+          "schemaName": "msdyn_traveltimecalculationtype",
+          "displayName": "Travel Time Calculation",
+          "type": "Choice",
+          "globalChoice": "msdyn_traveltimetype",
+          "description": "Travel Time Calculation"
+        },
+        {
+          "schemaName": "msdyn_traveltimerescheduling",
+          "displayName": "Travel Time Rescheduling (Deprecated)",
+          "type": "Boolean",
+          "description": "(deprecated) Indicated that travel time was recalculated when the booking was rescheduled."
+        },
+        {
+          "schemaName": "msdyn_tzaendtime",
+          "displayName": "End Date Time Zone Independent",
+          "type": "DateTime",
+          "description": "End date and time of the booking in time zone independent format"
+        },
+        {
+          "schemaName": "msdyn_tzastarttime",
+          "displayName": "Start Date Time Zone Independent",
+          "type": "DateTime",
+          "description": "Start date and time of the booking in time zone independent format"
+        },
+        {
+          "schemaName": "msdyn_ursinternalflags",
+          "displayName": "Internal Flags",
+          "type": "Memo",
+          "description": "For internal use only."
+        },
+        {
+          "schemaName": "msdyn_worklocation",
+          "displayName": "Work Location",
+          "type": "Choice",
+          "globalChoice": "msdyn_worklocation"
+        }
+      ],
+      "existing": true,
+      "description": "Represents the line details of a resource booking."
+    },
+    {
+      "schemaName": "BookableResourceCharacteristic",
+      "displayName": "Bookable Resource Characteristic",
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "msdyn_characteristicsupportinginfoid",
+          "displayName": "ID",
+          "type": "Text",
+          "description": "Identifier of the characteristic"
+        },
+        {
+          "schemaName": "msdyn_description",
+          "displayName": "Description",
+          "type": "Memo",
+          "description": "Description of the characteristic"
+        },
+        {
+          "schemaName": "msdyn_expirationdate",
+          "displayName": "Expiration Date",
+          "type": "DateTime",
+          "description": "Expiration date for the characteristic."
+        },
+        {
+          "schemaName": "msdyn_issuedate",
+          "displayName": "Issue Date",
+          "type": "DateTime",
+          "description": "Issue date for the characteristic."
+        }
+      ],
+      "existing": true,
+      "description": "Associates resources with their characteristics and specifies the proficiency level of a resource for that characteristic."
+    },
+    {
+      "schemaName": "BookingStatus",
+      "displayName": "Booking Status",
+      "pluralName": "Booking Statuses",
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "msdyn_fieldservicestatus",
+          "displayName": "Field Service Status",
+          "type": "Choice",
+          "globalChoice": "msdyn_bookingsystemstatus"
+        },
+        {
+          "schemaName": "msdyn_iconname",
+          "displayName": "Icon Name",
+          "type": "Text"
+        },
+        {
+          "schemaName": "msdyn_imageurl",
+          "displayName": "Image Url",
+          "type": "Text",
+          "description": "The URL for a web resource image."
+        },
+        {
+          "schemaName": "msdyn_internalflags",
+          "displayName": "Internal Flags",
+          "type": "Memo",
+          "description": "For internal use only."
+        },
+        {
+          "schemaName": "msdyn_optimizationmethod",
+          "displayName": "Optimization Method",
+          "type": "Choice",
+          "globalChoice": "msdyn_bookingstatusoptimizationmethod",
+          "description": "Whether bookings with this status should be optimized, locked or ignored during optimization."
+        },
+        {
+          "schemaName": "msdyn_serviceappointmentstatus",
+          "displayName": "ServiceAppointment Status",
+          "type": "Choice",
+          "globalChoice": "msdyn_serviceappointmentstatus"
+        },
+        {
+          "schemaName": "msdyn_statuscolor",
+          "displayName": "Status Color",
+          "type": "Text"
+        },
+        {
+          "schemaName": "msdyn_statuscompletesworkorder",
+          "displayName": "Status Completes Work Order",
+          "type": "Boolean",
+          "description": "Booking assigned this booking status will be included in determining if the work order system status should be set to \"completed\""
+        }
+      ],
+      "existing": true,
+      "description": "Allows creation of multiple sub statuses mapped to a booking status option."
+    },
+    {
+      "schemaName": "Characteristic",
+      "displayName": "Characteristic",
+      "primaryAttribute": {
+        "schemaName": "name",
+        "displayName": "Name"
+      },
+      "columns": [],
+      "existing": true,
+      "description": "Skills and Characteristics for front line worker"
+    },
+    {
+      "schemaName": "Contact",
+      "displayName": "Contact",
+      "primaryAttribute": {
+        "schemaName": "fullname",
+        "displayName": "Full Name"
+      },
+      "columns": [
+        {
+          "schemaName": "adx_confirmremovepassword",
+          "displayName": "Confirm Remove Password",
+          "type": "Boolean"
+        },
+        {
+          "schemaName": "adx_createdbyipaddress",
+          "displayName": "Created By IP Address",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_createdbyusername",
+          "displayName": "Created By Username",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_identity_accessfailedcount",
+          "displayName": "Access Failed Count",
+          "type": "Integer",
+          "description": "Shows the current count of failed password attempts for the contact."
+        },
+        {
+          "schemaName": "adx_identity_emailaddress1confirmed",
+          "displayName": "Email Confirmed",
+          "type": "Boolean",
+          "description": "Determines if the email is confirmed by the contact."
+        },
+        {
+          "schemaName": "adx_identity_lastsuccessfullogin",
+          "displayName": "Last Successful Login",
+          "type": "DateTime",
+          "description": "Indicates the last date and time the user successfully signed in to a portal."
+        },
+        {
+          "schemaName": "adx_identity_locallogindisabled",
+          "displayName": "Local Login Disabled",
+          "type": "Boolean",
+          "description": "Indicates that the contact can no longer sign in to the portal using the local account."
+        },
+        {
+          "schemaName": "adx_identity_lockoutenabled",
+          "displayName": "Lockout Enabled",
+          "type": "Boolean",
+          "description": "Determines if this contact will track failed access attempts and become locked after too many failed attempts. To prevent the contact from becoming locked, you can disable this setting."
+        },
+        {
+          "schemaName": "adx_identity_lockoutenddate",
+          "displayName": "Lockout End Date",
+          "type": "DateTime",
+          "description": "Shows the moment in time when the locked contact becomes unlocked again."
+        },
+        {
+          "schemaName": "adx_identity_logonenabled",
+          "displayName": "Login Enabled",
+          "type": "Boolean",
+          "description": "Determines if web authentication is enabled for the contact."
+        },
+        {
+          "schemaName": "adx_identity_mobilephoneconfirmed",
+          "displayName": "Mobile Phone Confirmed",
+          "type": "Boolean",
+          "description": "Determines if the phone number is confirmed by the contact."
+        },
+        {
+          "schemaName": "adx_identity_newpassword",
+          "displayName": "New Password Input",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_identity_passwordhash",
+          "displayName": "Password Hash",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_identity_securitystamp",
+          "displayName": "Security Stamp",
+          "type": "Text",
+          "description": "A token used to manage the web authentication session."
+        },
+        {
+          "schemaName": "adx_identity_twofactorenabled",
+          "displayName": "Two Factor Enabled",
+          "type": "Boolean",
+          "description": "Determines if two-factor authentication is enabled for the contact."
+        },
+        {
+          "schemaName": "adx_identity_username",
+          "displayName": "User Name",
+          "type": "Text",
+          "description": "Shows the user identity for local web authentication."
+        },
+        {
+          "schemaName": "adx_modifiedbyipaddress",
+          "displayName": "Modified By IP Address",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_modifiedbyusername",
+          "displayName": "Modified By Username",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_organizationname",
+          "displayName": "Organization Name",
+          "type": "Text"
+        },
+        {
+          "schemaName": "adx_preferredlcid",
+          "displayName": "Preferred LCID (Deprecated)",
+          "type": "Integer",
+          "description": "User’s preferred portal LCID"
+        },
+        {
+          "schemaName": "adx_profilealert",
+          "displayName": "Profile Alert",
+          "type": "Boolean"
+        },
+        {
+          "schemaName": "adx_profilealertdate",
+          "displayName": "Profile Alert Date",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "adx_profilealertinstructions",
+          "displayName": "Profile Alert Instructions",
+          "type": "Memo"
+        },
+        {
+          "schemaName": "adx_profileisanonymous",
+          "displayName": "Profile Is Anonymous",
+          "type": "Boolean"
+        },
+        {
+          "schemaName": "adx_profilelastactivity",
+          "displayName": "Profile Last Activity",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "adx_profilemodifiedon",
+          "displayName": "Profile Modified On",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "adx_publicprofilecopy",
+          "displayName": "Public Profile Copy",
+          "type": "Memo"
+        },
+        {
+          "schemaName": "adx_timezone",
+          "displayName": "Time Zone",
+          "type": "Integer"
+        },
+        {
+          "schemaName": "msdyn_decisioninfluencetag",
+          "displayName": "Decision influence labels",
+          "type": "Choice",
+          "options": [
+            "Decision maker",
+            "Influencer",
+            "Blocker",
+            "Unknown"
+          ],
+          "description": "Indicate buying influence using labels"
+        },
+        {
+          "schemaName": "msdyn_disablewebtracking",
+          "displayName": "Disable Web Tracking",
+          "type": "Boolean",
+          "description": "Indicates that the contact has opted out of web tracking."
+        },
+        {
+          "schemaName": "msdyn_gdproptout",
+          "displayName": "GDPR Optout",
+          "type": "Boolean",
+          "description": "Describes whether contact is opted out or not"
+        },
+        {
+          "schemaName": "msdyn_isassistantinorgchart",
+          "displayName": "Is Assistant",
+          "type": "Boolean",
+          "description": "Describes if the contact is an assistant in org chart"
+        },
+        {
+          "schemaName": "msdyn_isminor",
+          "displayName": "Is Minor",
+          "type": "Boolean",
+          "description": "Indicates that the contact is considered a minor in their jurisdiction."
+        },
+        {
+          "schemaName": "msdyn_isminorwithparentalconsent",
+          "displayName": "Is Minor with Parental Consent",
+          "type": "Boolean",
+          "description": "Indicates that the contact is considered a minor in their jurisdiction and has parental consent."
+        },
+        {
+          "schemaName": "msdyn_orgchangestatus",
+          "displayName": "Not at Company Flag",
+          "type": "Choice",
+          "options": [
+            "No Feedback",
+            "Not at Company",
+            "Ignore"
+          ],
+          "description": "Whether or not the contact belongs to the associated account"
+        },
+        {
+          "schemaName": "msdyn_portaltermsagreementdate",
+          "displayName": "Portal Terms Agreement Date",
+          "type": "DateTime",
+          "description": "Indicates the date and time that the person agreed to the portal terms and conditions."
+        },
+        {
+          "schemaName": "msdyn_primarytimezone",
+          "displayName": "Primary Time Zone",
+          "type": "Integer",
+          "description": "Indicates the primary time zone that the contact works on."
+        },
+        {
+          "schemaName": "mspp_userpreferredlcid",
+          "displayName": "Preferred Language",
+          "type": "Choice",
+          "globalChoice": "powerpagelanguages",
+          "description": "User’s preferred portal language"
+        }
+      ],
+      "existing": true,
+      "description": "Person with whom a business unit has a relationship, such as customer, supplier, and colleague."
+    },
+    {
+      "schemaName": "cr5c8_customerbriefing",
+      "displayName": "Customer Briefing",
+      "primaryAttribute": {
+        "schemaName": "cr5c8_name",
+        "displayName": "Briefing Title"
+      },
+      "columns": [
+        {
+          "schemaName": "cr5c8_body",
+          "displayName": "Draft Briefing",
+          "type": "Memo",
+          "description": "Editable evidence-based customer update; deterministic draft, not an AI-generated or sent message."
+        },
+        {
+          "schemaName": "cr5c8_generatedon",
+          "displayName": "Generated On",
+          "type": "DateTime",
+          "description": "UTC time when the briefing was generated."
+        },
+        {
+          "schemaName": "cr5c8_sources",
+          "displayName": "Source Evidence",
+          "type": "Memo",
+          "description": "Record links and source timestamps used to generate this draft, including whether it is a simulation."
+        }
+      ],
+      "existing": true,
+      "description": "Human-reviewable customer update draft grounded in current Dataverse records. Never sends an email or changes a customer activity."
+    },
+    {
+      "schemaName": "cr5c8_demoscenario",
+      "displayName": "Demo Scenario",
+      "primaryAttribute": {
+        "schemaName": "cr5c8_name",
+        "displayName": "Scenario Name"
+      },
+      "columns": [
+        {
+          "schemaName": "cr5c8_baseline",
+          "displayName": "Baseline Evidence",
+          "type": "Memo",
+          "description": "Snapshot of source record IDs, modified timestamps and displayed values when the scenario was saved; not a live-data restore payload."
+        },
+        {
+          "schemaName": "cr5c8_capturedon",
+          "displayName": "Captured On",
+          "type": "DateTime",
+          "description": "UTC timestamp at which the scenario baseline was captured."
+        },
+        {
+          "schemaName": "cr5c8_payload",
+          "displayName": "Scenario Inputs",
+          "type": "Memo",
+          "description": "Versioned JSON containing absent resource and delayed parts overlays and UTC interval, never executable instructions."
+        }
+      ],
+      "existing": true,
+      "description": "Saved simulation inputs and baseline evidence only. Applying or resetting a scenario never changes Field Service bookings, resource calendars or parts orders."
+    },
+    {
+      "schemaName": "cr5c8_partdependency",
+      "displayName": "Parts Dependency",
+      "pluralName": "Parts Dependencies",
+      "primaryAttribute": {
+        "schemaName": "cr5c8_name",
+        "displayName": "Dependency Name"
+      },
+      "columns": [
+        {
+          "schemaName": "cr5c8_notes",
+          "displayName": "Notes",
+          "type": "Memo",
+          "description": "Dispatcher explanation of the dependency and any delivery constraints."
+        },
+        {
+          "schemaName": "cr5c8_requiredquantity",
+          "displayName": "Required Quantity",
+          "type": "Integer",
+          "description": "Positive quantity of this parts order required by the linked work order."
+        }
+      ],
+      "existing": true,
+      "description": "Explicit evidence that a work order depends on a particular parts order; missing links mean unknown readiness, not ready."
+    },
+    {
+      "schemaName": "cr5c8_PartsOrder",
+      "displayName": "Parts Order",
+      "primaryAttribute": {
+        "schemaName": "cr5c8_partname",
+        "displayName": "Part Name"
+      },
+      "columns": [
+        {
+          "schemaName": "cr5c8_expecteddate",
+          "displayName": "Expected Date",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "cr5c8_lastupdated",
+          "displayName": "Last Updated",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "cr5c8_partordernumber",
+          "displayName": "Part Order Number",
+          "type": "Text"
+        },
+        {
+          "schemaName": "cr5c8_quantity",
+          "displayName": "Quantity",
+          "type": "Integer"
+        },
+        {
+          "schemaName": "cr5c8_status",
+          "displayName": "Status",
+          "type": "Choice",
+          "options": [
+            "On Truck",
+            "At Warehouse",
+            "Backordered",
+            "Delivered"
+          ]
+        }
+      ],
+      "existing": true,
+      "description": "This table tracks parts being delivered to customer sites for a furniture dealer."
+    },
+    {
+      "schemaName": "msdyn_requirementcharacteristic",
+      "displayName": "Requirement Characteristic",
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": [],
+      "existing": true,
+      "description": "Requirement Characteristic"
+    },
+    {
+      "schemaName": "msdyn_resourcerequirement",
+      "displayName": "Resource Requirement",
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "msdyn_allocationmethod",
+          "displayName": "Allocation Method",
+          "type": "Choice",
+          "options": [
+            "None",
+            "Full capacity",
+            "Percentage capacity",
+            "Distribute evenly",
+            "Front load"
+          ],
+          "description": "Select the allocation method to be used for creating requirement distribution over a time period."
+        },
+        {
+          "schemaName": "msdyn_calendarid",
+          "displayName": "Calendar Id",
+          "type": "Text",
+          "description": "The calendar that will be used for a resource requirement"
+        },
+        {
+          "schemaName": "msdyn_duration",
+          "displayName": "Duration",
+          "type": "Integer",
+          "description": "Duration of total minutes required"
+        },
+        {
+          "schemaName": "msdyn_effort",
+          "displayName": "Effort",
+          "type": "Decimal",
+          "description": "Effort that's required from resource capacity"
+        },
+        {
+          "schemaName": "msdyn_fromdate",
+          "displayName": "From Date",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "msdyn_fulfilledduration",
+          "displayName": "Fulfilled Duration",
+          "type": "Integer",
+          "description": "The fulfilled duration, in minutes."
+        },
+        {
+          "schemaName": "msdyn_internalflags",
+          "displayName": "Internal Flags",
+          "type": "Memo",
+          "description": "For internal use only."
+        },
+        {
+          "schemaName": "msdyn_isprimary",
+          "displayName": "Is Primary",
+          "type": "Boolean"
+        },
+        {
+          "schemaName": "msdyn_istemplate",
+          "displayName": "Is Template",
+          "type": "Boolean",
+          "description": "Is template requirement"
+        },
+        {
+          "schemaName": "msdyn_latitude",
+          "displayName": "Latitude",
+          "type": "Double",
+          "description": "The latitude to use for the location of a requirement."
+        },
+        {
+          "schemaName": "msdyn_longitude",
+          "displayName": "Longitude",
+          "type": "Double",
+          "description": "The longitude to use for the location of a requirement."
+        },
+        {
+          "schemaName": "msdyn_percentage",
+          "displayName": "Percentage",
+          "type": "Decimal",
+          "description": "Enter the percentage of the calendar capacity required."
+        },
+        {
+          "schemaName": "msdyn_pooltype",
+          "displayName": "Pool Type",
+          "type": "MultiChoice",
+          "globalChoice": "msdyn_pooltype"
+        },
+        {
+          "schemaName": "msdyn_proposedduration",
+          "displayName": "Proposed Duration",
+          "type": "Integer"
+        },
+        {
+          "schemaName": "msdyn_remainingduration",
+          "displayName": "Remaining Duration",
+          "type": "Integer"
+        },
+        {
+          "schemaName": "msdyn_requirementgroupcontrolviewid",
+          "displayName": "Requirement Group Control View Id",
+          "type": "Text",
+          "description": "The requirement group control view id of the resource requirement entity. This field will has value only when the entity is inside the requirement group control."
+        },
+        {
+          "schemaName": "msdyn_resourcetype",
+          "displayName": "Resource Type",
+          "type": "MultiChoice",
+          "globalChoice": "msdyn_bookableresourcetype"
+        },
+        {
+          "schemaName": "msdyn_sortoptions",
+          "displayName": "Sort Options",
+          "type": "Text",
+          "description": "Sort option string field of resource requirement"
+        },
+        {
+          "schemaName": "msdyn_templaterequirementid",
+          "displayName": "Template Requirement Id",
+          "type": "Text",
+          "description": "template requirement id if requirement is created from template"
+        },
+        {
+          "schemaName": "msdyn_timefrompromised",
+          "displayName": "Time From Promised",
+          "type": "DateTime",
+          "description": "Enter the starting range of the time promised to the account that incidents will be resolved."
+        },
+        {
+          "schemaName": "msdyn_timetopromised",
+          "displayName": "Time To Promised",
+          "type": "DateTime",
+          "description": "Enter the ending range of the time promised to the account that incidents will be resolved."
+        },
+        {
+          "schemaName": "msdyn_timewindowend",
+          "displayName": "Time Window End",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "msdyn_timewindowstart",
+          "displayName": "Time Window Start",
+          "type": "DateTime"
+        },
+        {
+          "schemaName": "msdyn_timezonefortimewindow",
+          "displayName": "Timezone for time window",
+          "type": "Integer",
+          "description": "The Timezone in which the Time windows are defined by the User"
+        },
+        {
+          "schemaName": "msdyn_todate",
+          "displayName": "To Date",
+          "type": "DateTime",
+          "description": "End date of requirement period"
+        },
+        {
+          "schemaName": "msdyn_tzafromdate",
+          "displayName": "From Date Time Zone Independent",
+          "type": "DateTime",
+          "description": "From date of the resource requirement in time zone independent format"
+        },
+        {
+          "schemaName": "msdyn_tzatodate",
+          "displayName": "To Date Time Zone Independent",
+          "type": "DateTime",
+          "description": "To date of the resource requirement in time zone independent format"
+        },
+        {
+          "schemaName": "msdyn_worklocation",
+          "displayName": "Work Location",
+          "type": "Choice",
+          "globalChoice": "msdyn_worklocation"
+        }
+      ],
+      "existing": true
+    },
+    {
+      "schemaName": "msdyn_resourceterritory",
+      "displayName": "Resource Territory",
+      "pluralName": "Resource Territories",
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": [],
+      "existing": true,
+      "description": "Allows to specify for which territory a resource could provide services for"
+    },
+    {
+      "schemaName": "msdyn_timeoffrequest",
+      "displayName": "Time Off Request",
+      "primaryAttribute": {
+        "schemaName": "msdyn_name",
+        "displayName": "Name"
+      },
+      "columns": [
+        {
+          "schemaName": "msdyn_duration",
+          "displayName": "Duration (Deprecated)",
+          "type": "Integer"
+        },
+        {
+          "schemaName": "msdyn_endtime",
+          "displayName": "End Time",
+          "type": "DateTime",
+          "description": "Enter the end time of the time off request."
+        },
+        {
+          "schemaName": "msdyn_internalflags",
+          "displayName": "Internal Flags",
+          "type": "Memo",
+          "description": "For internal use only."
+        },
+        {
+          "schemaName": "msdyn_starttime",
+          "displayName": "Start Time",
+          "type": "DateTime",
+          "description": "Enter the start time of the time off request"
+        }
+      ],
+      "existing": true,
+      "description": "Specify time resource time off request."
+    },
+    {
+      "schemaName": "PhoneCall",
+      "displayName": "Phone Call",
+      "primaryAttribute": {
+        "schemaName": "subject",
+        "displayName": "Subject"
+      },
+      "columns": [],
+      "existing": true,
+      "description": "Activity to track a telephone call."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "OneToMany",
+      "referenced": "account",
+      "referencing": "account",
+      "lookup": {
+        "schemaName": "msa_managingpartnerid",
+        "displayName": "Managing Partner"
+      },
+      "existing": true,
+      "schemaName": "msa_account_managingpartner"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "account",
+      "referencing": "account",
+      "lookup": {
+        "schemaName": "msdyn_BillingAccount",
+        "displayName": "Billing Account"
+      },
+      "existing": true,
+      "schemaName": "msdyn_account_account_BillingAccount"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "account",
+      "referencing": "contact",
+      "lookup": {
+        "schemaName": "msa_managingpartnerid",
+        "displayName": "Managing Partner"
+      },
+      "existing": true,
+      "schemaName": "msa_contact_managingpartner"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "account",
+      "referencing": "cr5c8_customerbriefing",
+      "lookup": {
+        "schemaName": "cr5c8_AccountId"
+      },
+      "existing": true
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "account",
+      "referencing": "cr5c8_partsorder",
+      "lookup": {
+        "schemaName": "cr5c8_Account"
+      },
+      "existing": true,
+      "schemaName": "cr5c8_PartsOrder_Account_Account"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "account",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_BillingAccount",
+        "displayName": "Billing Account"
+      },
+      "existing": true,
+      "schemaName": "msdyn_account_msdyn_workorder_BillingAccount"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "account",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_ServiceAccount",
+        "displayName": "Service Account"
+      },
+      "existing": true,
+      "schemaName": "msdyn_account_msdyn_workorder_ServiceAccount"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "appointment",
+      "referencing": "bookableresourcebooking",
+      "lookup": {
+        "schemaName": "msdyn_AppointmentBookingId",
+        "displayName": "Appointment Booking"
+      },
+      "existing": true,
+      "schemaName": "msdyn_appointment_bookableresourcebooking"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "appointment",
+      "referencing": "msdyn_resourcerequirement",
+      "lookup": {
+        "schemaName": "msdyn_AppointmentRequirementId",
+        "displayName": "Appointment Requirement"
+      },
+      "existing": true,
+      "schemaName": "msdyn_appointment_msdyn_resourcerequirement"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "bookableresource",
+      "referencing": "account",
+      "lookup": {
+        "schemaName": "msdyn_PreferredResource",
+        "displayName": "Preferred Resource (Deprecated)"
+      },
+      "existing": true,
+      "schemaName": "msdyn_bookableresource_account_PreferredResource"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "bookableresource",
+      "referencing": "bookableresourcebooking",
+      "lookup": {
+        "schemaName": "msdyn_Crew",
+        "displayName": "Crew"
+      },
+      "existing": true,
+      "schemaName": "msdyn_bookableresource_bookableresourcebooking_Crew"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "bookableresource",
+      "referencing": "bookableresourcebooking",
+      "lookup": {
+        "schemaName": "msdyn_ResourceGroup",
+        "displayName": "Resource Group"
+      },
+      "existing": true,
+      "schemaName": "msdyn_bookableresource_bookableresourcebooking_ResourceGroup"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "bookableresource",
+      "referencing": "msdyn_resourceterritory",
+      "lookup": {
+        "schemaName": "msdyn_Resource",
+        "displayName": "Resource"
+      },
+      "existing": true,
+      "schemaName": "msdyn_bookableresource_msdyn_resourceterritory_Resource"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "bookableresource",
+      "referencing": "msdyn_timeoffrequest",
+      "lookup": {
+        "schemaName": "msdyn_Resource",
+        "displayName": "Resource"
+      },
+      "existing": true,
+      "schemaName": "msdyn_bookableresource_msdyn_timeoffrequest_Resource"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "bookableresource",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_PreferredResource",
+        "displayName": "Preferred Resource (Deprecated)"
+      },
+      "existing": true,
+      "schemaName": "msdyn_bookableresource_msdyn_workorder_PreferredResource"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "bookableresource",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_SupportContact",
+        "displayName": "Support Contact"
+      },
+      "existing": true,
+      "schemaName": "msdyn_bookableresource_msdyn_workorder_SupportContact"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "characteristic",
+      "referencing": "msdyn_requirementcharacteristic",
+      "lookup": {
+        "schemaName": "msdyn_Characteristic"
+      },
+      "existing": true,
+      "schemaName": "msdyn_characteristic_msdyn_requirementcharacteristic_characteristic"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "contact",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_ReportedByContact",
+        "displayName": "Reported By Contact"
+      },
+      "existing": true,
+      "schemaName": "msdyn_contact_msdyn_workorder_ReportedByContact"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "cr5c8_partsorder",
+      "referencing": "cr5c8_partdependency",
+      "lookup": {
+        "schemaName": "cr5c8_PartsOrderId"
+      },
+      "existing": true
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "equipment",
+      "referencing": "bookableresource",
+      "lookup": {
+        "schemaName": "msdyn_facilityequipmentid",
+        "displayName": "Facility Equipment"
+      },
+      "existing": true,
+      "schemaName": "msdyn_equipment_bookableresource_FacilityEquipmentId"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "incident",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_ServiceRequest"
+      },
+      "existing": true,
+      "schemaName": "msdyn_incident_msdyn_workorder_ServiceRequest"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_priority",
+      "referencing": "msdyn_resourcerequirement",
+      "lookup": {
+        "schemaName": "msdyn_Priority"
+      },
+      "existing": true,
+      "schemaName": "msdyn_msdyn_priority_msdyn_resourcerequirement_Priority"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_priority",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_Priority"
+      },
+      "existing": true,
+      "schemaName": "msdyn_msdyn_priority_msdyn_workorder_Priority"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_resourcerequirement",
+      "referencing": "bookableresourcebooking",
+      "lookup": {
+        "schemaName": "msdyn_ResourceRequirement"
+      },
+      "existing": true,
+      "schemaName": "msdyn_resourcerequirement_bookableresourcebooking_ResourceRequirement"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_resourcerequirement",
+      "referencing": "msdyn_requirementcharacteristic",
+      "lookup": {
+        "schemaName": "msdyn_RequirementSystemUse",
+        "displayName": "Requirement (System Use)"
+      },
+      "existing": true,
+      "schemaName": "msdyn_msdyn_resourcerequirement_msdyn_requirementcharacteristic_RequirementSystemUse"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_resourcerequirement",
+      "referencing": "msdyn_requirementcharacteristic",
+      "lookup": {
+        "schemaName": "msdyn_ResourceRequirement"
+      },
+      "existing": true,
+      "schemaName": "msdyn_resourcerequirement_requirementcharacteristic_resourcerequirement"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_workorder",
+      "referencing": "bookableresourcebooking",
+      "lookup": {
+        "schemaName": "msdyn_WorkOrder"
+      },
+      "existing": true,
+      "schemaName": "msdyn_msdyn_workorder_bookableresourcebooking_WorkOrder"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_workorder",
+      "referencing": "cr5c8_partdependency",
+      "lookup": {
+        "schemaName": "cr5c8_WorkOrderId"
+      },
+      "existing": true
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_workorder",
+      "referencing": "msdyn_requirementcharacteristic",
+      "lookup": {
+        "schemaName": "msdyn_WorkOrder"
+      },
+      "existing": true,
+      "schemaName": "msdyn_msdyn_workorder_msdyn_requirementcharacteristic_WorkOrder"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_workorder",
+      "referencing": "msdyn_resourcerequirement",
+      "lookup": {
+        "schemaName": "msdyn_WorkOrder"
+      },
+      "existing": true,
+      "schemaName": "msdyn_msdyn_workorder_msdyn_resourcerequirement_WorkOrder"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "msdyn_workorder",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_ParentWorkOrder",
+        "displayName": "Parent Work Order"
+      },
+      "existing": true,
+      "schemaName": "msdyn_msdyn_workorder_msdyn_workorder_ParentWorkOrder"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "opportunity",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_OpportunityId"
+      },
+      "existing": true,
+      "schemaName": "msdyn_opportunity_msdyn_workorder"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "pricelevel",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_PriceList"
+      },
+      "existing": true,
+      "schemaName": "msdyn_pricelevel_msdyn_workorder_PriceList"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "ratingvalue",
+      "referencing": "msdyn_requirementcharacteristic",
+      "lookup": {
+        "schemaName": "msdyn_RatingValue"
+      },
+      "existing": true,
+      "schemaName": "msdyn_ratingvalue_msdyn_requirementcharacteristic_ratingvalue"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "serviceappointment",
+      "referencing": "bookableresourcebooking",
+      "lookup": {
+        "schemaName": "msdyn_serviceappointment"
+      },
+      "existing": true,
+      "schemaName": "msdyn_serviceappointment_bookableresourcebooking_serviceappointment"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "serviceappointment",
+      "referencing": "msdyn_resourcerequirement",
+      "lookup": {
+        "schemaName": "msdyn_serviceappointment"
+      },
+      "existing": true,
+      "schemaName": "msdyn_serviceappointment_msdyn_resourcerequirement_serviceappointment"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "slakpiinstance",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_workorderarrivaltimekpiid",
+        "displayName": "Work Order Arrival Time KPI"
+      },
+      "existing": true,
+      "schemaName": "msdyn_slakpiinstance_msdyn_workorder_arrival_timekpi"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "slakpiinstance",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_workorderresolutionkpiid",
+        "displayName": "Work Order Resolution KPI"
+      },
+      "existing": true,
+      "schemaName": "msdyn_slakpiinstance_msdyn_workorder_resolutionkpiid"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "systemuser",
+      "referencing": "msdyn_timeoffrequest",
+      "lookup": {
+        "schemaName": "msdyn_Approvedby",
+        "displayName": "Approved by"
+      },
+      "existing": true,
+      "schemaName": "msdyn_systemuser_msdyn_timeoffrequest_Approvedby"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "systemuser",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_ClosedBy",
+        "displayName": "Closed By"
+      },
+      "existing": true,
+      "schemaName": "msdyn_systemuser_msdyn_workorder_ClosedBy"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "territory",
+      "referencing": "account",
+      "lookup": {
+        "schemaName": "msdyn_ServiceTerritory",
+        "displayName": "Service Territory"
+      },
+      "existing": true,
+      "schemaName": "msdyn_territory_account_ServiceTerritory"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "territory",
+      "referencing": "msdyn_resourcerequirement",
+      "lookup": {
+        "schemaName": "msdyn_Territory"
+      },
+      "existing": true,
+      "schemaName": "msdyn_territory_msdyn_resourcerequirement_Territory"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "territory",
+      "referencing": "msdyn_resourceterritory",
+      "lookup": {
+        "schemaName": "msdyn_Territory"
+      },
+      "existing": true,
+      "schemaName": "msdyn_territory_msdyn_resourceterritory_Territory"
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "territory",
+      "referencing": "msdyn_workorder",
+      "lookup": {
+        "schemaName": "msdyn_ServiceTerritory",
+        "displayName": "Service Territory"
+      },
+      "existing": true,
+      "schemaName": "msdyn_territory_msdyn_workorder_ServiceTerritory"
+    }
+  ],
+  "globalChoices": [
+    {
+      "name": "msdyn_wosystemstatus",
+      "options": [
+        "Unscheduled",
+        "Scheduled",
+        "In Progress",
+        "Completed",
+        "Posted",
+        "Canceled"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_worklocation",
+      "options": [
+        "Onsite",
+        "Facility",
+        "Location Agnostic"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_travelchargetype",
+      "options": [
+        "Hourly",
+        "Mileage",
+        "Fixed",
+        "None"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_crewstrategy",
+      "options": [
+        "Crew Leader Management",
+        "Crew Member Self-Management",
+        "Cascade and Accept Cascade Completely (Not Recommended)"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_enableappointmentsoption",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_workstartlocationtype",
+      "options": [
+        "Location Agnostic",
+        "Resource Address",
+        "Organizational Unit Address"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_generictype",
+      "options": [
+        "Service Center"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_pooltype",
+      "options": [
+        "Account",
+        "Contact",
+        "User",
+        "Equipment",
+        "Facility"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_levelofimportance",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_resourceschedulesource",
+      "options": [
+        "Optimization",
+        "System - Agreement Schedule",
+        "Schedule Board",
+        "Mobile",
+        "Manual",
+        "Schedule Assistant"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_crewmembertype",
+      "options": [
+        "Leader",
+        "Member",
+        "None"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_optimizationrank",
+      "options": [
+        "Ignore",
+        "Optimize",
+        "Schedule if feasible",
+        "Do not move",
+        "Use booking status (default)"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_quicknote_type",
+      "options": [
+        "none",
+        "text",
+        "photo",
+        "video",
+        "audio",
+        "file"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_restrictto",
+      "options": [
+        "None",
+        "Arrival time",
+        "Shift",
+        "Resource",
+        "Resource + Arrival time"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_traveltimetype",
+      "options": [
+        "Bing Maps without historical traffic",
+        "Bing Maps with historical traffic",
+        "Custom Map Provider",
+        "Approximate"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_bookingsystemstatus",
+      "options": [
+        "Scheduled",
+        "Traveling",
+        "In Progress",
+        "On Break",
+        "Completed",
+        "Canceled"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_bookingstatusoptimizationmethod",
+      "options": [
+        "Optimize",
+        "Do Not Move",
+        "Ignore"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_serviceappointmentstatus",
+      "options": [
+        "Pending",
+        "Reserved",
+        "In Progress",
+        "Arrived",
+        "Completed",
+        "Canceled",
+        "No Show"
+      ],
+      "existing": true
+    },
+    {
+      "name": "powerpagelanguages",
+      "options": [
+        "Arabic",
+        "Basque - Basque",
+        "Bulgarian - Bulgaria",
+        "Catalan - Catalan",
+        "Chinese - China",
+        "Chinese - Hong Kong SAR",
+        "Chinese - Traditional",
+        "Croatian - Croatia",
+        "Czech - Czech Republic",
+        "Danish - Denmark",
+        "Dutch - Netherlands",
+        "English",
+        "Estonian - Estonia",
+        "Finnish - Finland",
+        "French - France",
+        "Galician - Spain",
+        "German - Germany",
+        "Greek - Greece",
+        "Hebrew",
+        "Hindi - India",
+        "Hungarian - Hungary",
+        "Indonesian - Indonesia",
+        "Italian - Italy",
+        "Japanese - Japan",
+        "Kazakh - Kazakhstan",
+        "Korean - Korea",
+        "Latvian - Latvia",
+        "Lithuanian - Lithuania",
+        "Malay - Malaysia",
+        "Norwegian (Bokmål) - Norway",
+        "Polish - Poland",
+        "Portuguese - Brazil",
+        "Portuguese - Portugal",
+        "Romanian - Romania",
+        "Russian - Russia",
+        "Serbian (Cyrillic) - Serbia",
+        "Serbian (Latin) - Serbia",
+        "Slovak - Slovakia",
+        "Slovenian - Slovenia",
+        "Spanish (Traditional Sort) - Spain",
+        "Swedish - Sweden",
+        "Thai - Thailand",
+        "Turkish - Türkiye",
+        "Ukrainian - Ukraine",
+        "Vietnamese - Vietnam"
+      ],
+      "existing": true
+    },
+    {
+      "name": "msdyn_bookableresourcetype",
+      "options": [
+        "Generic",
+        "Contact",
+        "User",
+        "Equipment",
+        "Account",
+        "Crew",
+        "Facility",
+        "Pool"
+      ],
+      "existing": true
+    }
+  ],
+  "webResources": [],
+  "views": [],
+  "charts": [],
+  "forms": [],
+  "commands": [],
+  "dashboards": [],
+  "pages": [
+    {
+      "key": "command-center",
+      "name": "Decision Board",
+      "pageId": "4ded1cbb-de53-4990-9416-00e5e8502fa3",
+      "purpose": "Single-screen dispatcher queue in Microsoft Fluent styling. Three filter counts (Unscheduled, High priority, Needs attention) sit above one ranked, sortable table of unscheduled work orders (priority then due time; click a column header to sort ascending, descending, then back to ranked). Selecting a work order opens a side panel with Customer status (appointment, parts, latest call, deterministic editable draft for the showroom customer) and Recover (technicians who could cover, based on recorded skills and territory only). Dispatcher Copilot author-preview and the Field Service Schedule Board open in separate tabs. Read-only: no record writes, embedded chat, automatic agent handoff or permission change.",
+      "dataSources": [
+        "account",
+        "contact",
+        "msdyn_workorder",
+        "msdyn_priority",
+        "bookableresource",
+        "bookableresourcebooking",
+        "bookingstatus",
+        "msdyn_resourcerequirement",
+        "cr5c8_partsorder",
+        "phonecall",
+        "bookableresourcecharacteristic",
+        "msdyn_requirementcharacteristic",
+        "characteristic",
+        "msdyn_timeoffrequest",
+        "msdyn_resourceterritory",
+        "territory",
+        "cr5c8_partdependency",
+        "cr5c8_demoscenario",
+        "cr5c8_customerbriefing"
+      ],
+      "model": "gpt-41-2025-04-14",
+      "prompt": "Conversation with 22 prompts:\r\n1. Generative page Convergence Command Center\r\n2. Generative page Convergence Command Center\r\n3. Generative page Convergence Command Center\r\n4. Generative page Convergence Command Center\r\n5. Generative page Command Center\r\n6. Fix accessibility violations.\r\n7. Generative page Command Center\r\n8. Generative page Command Center\r\n9. Generative page Decision Board\r\n10. Generative page Decision Board\r\n11. Generative page Decision Board\r\n12. Generative page Decision Board\r\n13. Generative page Decision Board\r\n14. Generative page Decision Board\r\n15. Generative page Decision Board\r\n16. Generative page Decision Board\r\n17. Generative page Decision Board\r\n18. Generative page Decision Board\r\n19. Generative page Decision Board\r\n20. Generative page Decision Board\r\n21. Generative page Decision Board\r\n22. Generative page Decision Board",
+      "source": {
+        "kind": "tsx",
+        "codeFile": "pages/4ded1cbb-de53-4990-9416-00e5e8502fa3/page.tsx"
+      }
+    }
+  ],
+  "appShell": {
+    "areas": [
+      {
+        "label": "Decision Board",
+        "groups": [
+          {
+            "label": "Decision Board",
+            "subAreas": [
+              {
+                "title": "Decision Board",
+                "vectorIcon": "/_imgs/TableIconsFluentV9/document_one_page_sparkle.svg",
+                "page": "command-center"
+              }
+            ]
+          },
+          {
+            "label": "Dispatch Data",
+            "subAreas": [
+              {
+                "title": "Work Orders",
+                "entity": "msdyn_workorder"
+              },
+              {
+                "title": "Customers",
+                "entity": "account"
+              },
+              {
+                "title": "Resources",
+                "entity": "bookableresource"
+              },
+              {
+                "title": "Territories",
+                "entity": "territory"
+              },
+              {
+                "title": "Priorities",
+                "entity": "msdyn_priority"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "descriptionInventory": {
+    "views": [
+      {
+        "id": "61273827-328e-e011-95ae-00155d9cfa03",
+        "name": "Accounts Being Followed",
+        "entity": "account",
+        "description": "Accounts being followed."
+      },
+      {
+        "id": "61273827-328e-e011-95ae-00155d9cfa02",
+        "name": "Accounts I Follow",
+        "entity": "account",
+        "description": "Accounts that you follow."
+      },
+      {
+        "id": "15c63745-0a6e-4322-8416-a62c84d90279",
+        "name": "Accounts: Influenced Deals That We Won",
+        "entity": "account",
+        "description": "Key accounts that influenced deals that have been won in the last 12 months."
+      },
+      {
+        "id": "cfbcd7af-aee5-4e45-8ecc-c040d4020581",
+        "name": "Accounts: No Campaign Activities in Last 3 Months",
+        "entity": "account"
+      },
+      {
+        "id": "c147f1f7-1d78-4d10-85bf-7e03b79f74fa",
+        "name": "Accounts: No Orders in Last 6 Months",
+        "entity": "account"
+      },
+      {
+        "id": "49fb9771-09e1-4e70-b193-198752493577",
+        "name": "Accounts: Responded to Campaigns in Last 6 Months",
+        "entity": "account"
+      },
+      {
+        "id": "00000000-0000-0000-00aa-000010001002",
+        "name": "Active Accounts",
+        "entity": "account"
+      },
+      {
+        "id": "65ffaf9a-e8c5-432d-860b-32f841b00d87",
+        "name": "All Accounts",
+        "entity": "account"
+      },
+      {
+        "id": "7de498c2-508f-49a4-b2e8-d550d5b1b9ee",
+        "name": "Excluded Accounts Campaigns",
+        "entity": "account",
+        "description": "Excluded Accounts for Campaigns and Quick Campaigns."
+      },
+      {
+        "id": "00000000-0000-0000-00aa-000010001031",
+        "name": "Inactive Accounts",
+        "entity": "account"
+      },
+      {
+        "id": "00000000-0000-0000-00aa-000010001001",
+        "name": "My Active Accounts",
+        "entity": "account"
+      },
+      {
+        "id": "4bfea08c-9a4d-e611-80fc-0024e84720c6",
+        "name": "My Active Accounts by Relationship",
+        "entity": "account"
+      },
+      {
+        "id": "d234426e-1f37-4944-9255-50e19b541c4c",
+        "name": "My Connections",
+        "entity": "account",
+        "description": "Shows all active instances of the account that the current user is connected to via an active connection."
+      },
+      {
+        "id": "d15e48f6-e8fe-e811-8165-000d3af92c6e",
+        "name": "Selected Accounts Campaigns",
+        "entity": "account",
+        "description": "Selected Accounts for Campaigns and Quick Campaigns."
+      },
+      {
+        "id": "0f928982-20d3-e811-815b-000d3afd1036",
+        "name": "Service Account",
+        "entity": "account",
+        "description": "Service Account"
+      },
+      {
+        "id": "662706ca-6ec0-4c0e-a281-521161be48fa",
+        "name": "Active Bookable Resources",
+        "entity": "bookableresource"
+      },
+      {
+        "id": "117a31ac-bbc0-e911-a81b-000d3a6dc5b8",
+        "name": "Bookable resources (Only Omnichannel Users)",
+        "entity": "bookableresource"
+      },
+      {
+        "id": "98594812-9561-eb11-a81d-000d3a6da03b",
+        "name": "Frontline workers",
+        "entity": "bookableresource"
+      },
+      {
+        "id": "c99e52b3-9cde-447e-95bf-26284bfb2497",
+        "name": "Inactive Bookable Resources",
+        "entity": "bookableresource"
+      },
+      {
+        "id": "4073baca-cc5f-e611-8109-000d3a146973",
+        "name": "Bookings",
+        "entity": "bookableresourcebooking",
+        "description": "This is a custom Resource Booking view for Field Service."
+      },
+      {
+        "id": "7e7fe0be-277f-4f14-9484-261412680ab4",
+        "name": "Active Bookable Resource Characteristics",
+        "entity": "bookableresourcecharacteristic"
+      },
+      {
+        "id": "d9ae0aba-727c-4e3c-9613-e28628ba5309",
+        "name": "Active Field Service Statuses",
+        "entity": "bookingstatus"
+      },
+      {
+        "id": "3434ddf5-95f1-4807-a923-870c0aa6660c",
+        "name": "Active Characteristics",
+        "entity": "characteristic"
+      },
+      {
+        "id": "00000000-0000-0000-00aa-000010001003",
+        "name": "My Active Contacts",
+        "entity": "contact"
+      },
+      {
+        "id": "a7d60530-ca8d-4fbb-b483-c3091a552af0",
+        "name": "Active Customer Briefings",
+        "entity": "cr5c8_customerbriefing"
+      },
+      {
+        "id": "74c81244-f298-43b1-ad64-467948d24ee6",
+        "name": "Customer Briefing Drafts",
+        "entity": "cr5c8_customerbriefing",
+        "description": "Review generated customer updates and their sources; no send action."
+      },
+      {
+        "id": "d0718167-2899-4515-9afe-f30e578d545c",
+        "name": "Inactive Customer Briefings",
+        "entity": "cr5c8_customerbriefing"
+      },
+      {
+        "id": "3955af9a-8c40-4850-9bc3-3698fa9710a7",
+        "name": "Active Demo Scenarios",
+        "entity": "cr5c8_demoscenario"
+      },
+      {
+        "id": "183c4a1b-d303-4a5e-a7e4-39fb8ca59df2",
+        "name": "Inactive Demo Scenarios",
+        "entity": "cr5c8_demoscenario"
+      },
+      {
+        "id": "3f31b148-6f28-4883-bc95-d8ec711b62d4",
+        "name": "Saved Demo Scenarios",
+        "entity": "cr5c8_demoscenario",
+        "description": "Load saved safe simulation inputs; no live data reset."
+      },
+      {
+        "id": "05bf7f9f-2aae-4e2c-a9e0-d60fa355a8e9",
+        "name": "Active Parts Dependencies",
+        "entity": "cr5c8_partdependency",
+        "description": "Review explicit work-order parts dependencies before claiming readiness."
+      },
+      {
+        "id": "afc2a7d1-7e7e-4304-9226-d4c3803cc3b8",
+        "name": "Inactive Parts Dependencies",
+        "entity": "cr5c8_partdependency"
+      },
+      {
+        "id": "26e7480d-2251-4f0b-8680-7ec7770f54d0",
+        "name": "Active Parts Orders",
+        "entity": "cr5c8_partsorder"
+      },
+      {
+        "id": "1ecc0db1-747c-4ab0-85f5-950de6ac9d46",
+        "name": "Active Requirement Priorities",
+        "entity": "msdyn_priority"
+      },
+      {
+        "id": "a9271384-29d4-4015-8da9-a34d1303da56",
+        "name": "Inactive Requirement Priorities",
+        "entity": "msdyn_priority"
+      },
+      {
+        "id": "b66cddf6-f88b-48aa-b030-c61e86322dc5",
+        "name": "Active Requirement Characteristics",
+        "entity": "msdyn_requirementcharacteristic"
+      },
+      {
+        "id": "887aa16c-c5cd-4447-90b5-113de222d73e",
+        "name": "Active Resource Requirements",
+        "entity": "msdyn_resourcerequirement"
+      },
+      {
+        "id": "30fe1f8b-5bf9-4926-9a76-ff223b8d5117",
+        "name": "Active Resource Territories",
+        "entity": "msdyn_resourceterritory"
+      },
+      {
+        "id": "530a7fe5-7aaa-433e-8efd-a8555a5d62c1",
+        "name": "Active Time Off Requests",
+        "entity": "msdyn_timeoffrequest"
+      },
+      {
+        "id": "fce37246-eba1-4e92-bb9d-f8cb3ec38e3f",
+        "name": "Active Work Orders (Legacy)",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "007bbb57-0955-ef11-bfe2-6045bd04fd30",
+        "name": "Active Work Orders (M365)",
+        "entity": "msdyn_workorder",
+        "description": "A work order view that will be used to display relevant information in M365 apps like Teams and Outlook add-in."
+      },
+      {
+        "id": "7758375b-7016-e411-9c30-00155da8fa1b",
+        "name": "Active Work Orders this fiscal period",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "d928c332-8c65-43fc-95b2-5df41d2fa558",
+        "name": "Inactive Work Orders",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "c4398499-b242-e111-9bb9-00155d28960b",
+        "name": "Unscheduled Work Orders",
+        "entity": "msdyn_workorder",
+        "description": "Please do not delete (required for schedule board)"
+      },
+      {
+        "id": "45feda5a-40fc-eb11-94f0-000d3a1f6a54",
+        "name": "Work Order Welcome Card View",
+        "entity": "msdyn_workorder",
+        "description": "view for the welcome card"
+      },
+      {
+        "id": "d978c540-4718-e211-aea8-000c2959f9b8",
+        "name": "Work Order Without Cancelled View",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "70518e86-6ec4-ed11-b596-0022482d11ed",
+        "name": "Work Orders",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "23a90f98-dc5d-e611-810b-00155dbd6a1d",
+        "name": "Work orders for IoT Alerts",
+        "entity": "msdyn_workorder",
+        "description": "Work orders created for iot alerts"
+      },
+      {
+        "id": "65f927d1-8cf1-4639-97d4-7b6388fb26d2",
+        "name": "My Phone Calls",
+        "entity": "phonecall"
+      },
+      {
+        "id": "00000000-0000-0000-00aa-000010001050",
+        "name": "All Territories",
+        "entity": "territory"
+      }
+    ],
+    "charts": [
+      {
+        "id": "74a622c0-5193-de11-97d4-00155da3b01e",
+        "name": "Accounts by Industry",
+        "entity": "account",
+        "description": "Shows the total number of accounts by industry."
+      },
+      {
+        "id": "a3a9ee47-5093-de11-97d4-00155da3b01e",
+        "name": "Accounts by Owner",
+        "entity": "account",
+        "description": "Shows the total number of accounts by owner."
+      },
+      {
+        "id": "be178262-6142-4b41-85b7-4ccedc62cfd9",
+        "name": "Accounts by Owner - Tag Chart",
+        "entity": "account",
+        "description": "Shows the total number of accounts by owner in a tag chart."
+      },
+      {
+        "id": "88de94cc-8b5e-df11-ae90-00155d2e3002",
+        "name": "Accounts By Territories",
+        "entity": "account",
+        "description": "Shows the number of accounts for each territory."
+      },
+      {
+        "id": "5b290fff-355f-df11-ae90-00155d2e3002",
+        "name": "New Accounts By Month",
+        "entity": "account",
+        "description": "Shows the number of new accounts in a month."
+      },
+      {
+        "id": "8e746648-1a4e-e111-93b3-000c2959f9b8",
+        "name": "Active Work Orders By Type",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "36778e2b-284e-e111-93b3-000c2959f9b8",
+        "name": "Sales Analysis by month",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "52af8b9c-1f4e-e111-93b3-000c2959f9b8",
+        "name": "Top 10 Billing Accounts",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "c5bb56fd-90b0-e111-98ce-00155d28960b",
+        "name": "Work Orders by City",
+        "entity": "msdyn_workorder"
+      }
+    ],
+    "forms": [
+      {
+        "id": "8448b78f-8f42-454e-8e2a-f8196b0419af",
+        "name": "Account",
+        "entity": "account",
+        "description": "Updated default Account form."
+      },
+      {
+        "id": "74da4947-5d1d-4400-9f99-c6ed578211bb",
+        "name": "Account - Mobile",
+        "entity": "account",
+        "description": "This form is used for mobile technicians, with appropriate field layout."
+      },
+      {
+        "id": "a72c7955-442b-4ea4-9499-b10cd18b4256",
+        "name": "Account for Interactive experience",
+        "entity": "account",
+        "description": "Default Interactive experience Account form."
+      },
+      {
+        "id": "ff49442f-8c60-4877-bdae-8fe51e6f4636",
+        "name": "Account for Multisession experience",
+        "entity": "account",
+        "description": "Default Multisession experience Account form."
+      },
+      {
+        "id": "944bd820-76a0-ed11-aad1-6045bd00698c",
+        "name": "Account form for Conversation Customer Card",
+        "entity": "account",
+        "description": "Account form for Conversation Customer Card."
+      },
+      {
+        "id": "f5f9a07e-0f28-ed11-9db1-000d3a8d107a",
+        "name": "Account form for Customer Card",
+        "entity": "account",
+        "description": "Account form for Customer Card."
+      },
+      {
+        "id": "67e6801d-f669-ed11-9561-000d3a36d4e2",
+        "name": "Customer profile cases",
+        "entity": "account",
+        "description": "Shows cases related to the customer (account)"
+      },
+      {
+        "id": "cb430327-bcc1-416d-959d-db7592e685af",
+        "name": "Sales Insights",
+        "entity": "account",
+        "description": "Updated default Account form."
+      },
+      {
+        "id": "6df8e8ce-7655-468c-925e-660d59aa7f4c",
+        "name": "TimelineWallControl - Account- Main",
+        "entity": "account",
+        "description": "Form to display timeline for account"
+      },
+      {
+        "id": "7be43c5d-9556-4f96-a028-6e8d0c2ff940",
+        "name": "Bookable Resource - Mobile",
+        "entity": "bookableresource",
+        "description": "This form is used for mobile technicians, with appropriate field layout."
+      },
+      {
+        "id": "3e8942a7-ff8e-4634-84ec-8ce174ab807c",
+        "name": "Information",
+        "entity": "bookableresource",
+        "description": "A form for this entity."
+      },
+      {
+        "id": "2199e471-c35f-44c9-be96-54fb4e70968b",
+        "name": "Customer Briefing",
+        "entity": "cr5c8_customerbriefing",
+        "description": "Review and edit a customer update draft and inspect its source evidence."
+      },
+      {
+        "id": "81446bcf-c14b-49c7-8eb4-da69118f3fe0",
+        "name": "Information",
+        "entity": "cr5c8_customerbriefing",
+        "description": "A form for this entity."
+      },
+      {
+        "id": "2996d86f-2afe-4101-a3c4-89c9eef6554f",
+        "name": "Demo Scenario",
+        "entity": "cr5c8_demoscenario",
+        "description": "Inspect saved simulation inputs and the captured baseline without editing live operational data."
+      },
+      {
+        "id": "52116cb7-3245-44fb-a0a0-b72a7a7c0b37",
+        "name": "Information",
+        "entity": "cr5c8_demoscenario",
+        "description": "A form for this entity."
+      },
+      {
+        "id": "8b0a1a40-83d3-403d-9080-b988209f5a1c",
+        "name": "Information",
+        "entity": "cr5c8_partdependency",
+        "description": "A form for this entity."
+      },
+      {
+        "id": "e1bbc997-768c-4265-ae31-a1b51c1c2b43",
+        "name": "Parts Dependency",
+        "entity": "cr5c8_partdependency",
+        "description": "Link a work order to actual parts evidence and required quantity."
+      },
+      {
+        "id": "6e4fcf91-2257-4c71-bd01-260426d6d5ec",
+        "name": "Information",
+        "entity": "msdyn_priority",
+        "description": "A form for this entity."
+      },
+      {
+        "id": "602b0ed9-aba9-ed11-aad1-000d3a3239eb",
+        "name": "FSM Workorder",
+        "entity": "msdyn_workorder",
+        "description": "Mobile native form"
+      },
+      {
+        "id": "eded7d77-6dc4-ed11-b596-6045bdf00fa1",
+        "name": "Work Order",
+        "entity": "msdyn_workorder",
+        "description": "A form for this entity."
+      },
+      {
+        "id": "6bfd1f9f-759e-459a-b752-3536e6513d25",
+        "name": "Work Order (Legacy)",
+        "entity": "msdyn_workorder",
+        "description": "A form for this entity."
+      },
+      {
+        "id": "3f8e9b1e-0155-ef11-bfe2-6045bd04fd30",
+        "name": "Work Order (M365)",
+        "entity": "msdyn_workorder",
+        "description": "A work order form that will be used to display relevant information in M365 apps like Teams and Outlook add-in."
+      },
+      {
+        "id": "c0ebdf20-f27f-4acc-8c9f-a9a202a5e917",
+        "name": "Work Order - Customer",
+        "entity": "msdyn_workorder",
+        "description": "This form is used for form component."
+      },
+      {
+        "id": "f25cecf6-2f00-4eab-aeef-d773af32e027",
+        "name": "Work Order - Mobile",
+        "entity": "msdyn_workorder",
+        "description": "This form is used for mobile technicians, with appropriate field layout."
+      },
+      {
+        "id": "7fac7159-31a5-4869-8f2f-ee88dd6c0f3a",
+        "name": "Work Order - Notes",
+        "entity": "msdyn_workorder",
+        "description": "This form is used for form component."
+      },
+      {
+        "id": "613513a1-322d-4ecc-81bd-bd65640d834c",
+        "name": "Work Order - Service",
+        "entity": "msdyn_workorder",
+        "description": "This form is used for form component."
+      },
+      {
+        "id": "ccf0b34e-a265-4005-bd73-be6f4fe30dd7",
+        "name": "Work Order Create",
+        "entity": "msdyn_workorder"
+      },
+      {
+        "id": "d7f3f090-1ab4-4f5a-a2fa-d2ee3b05c82c",
+        "name": "Work Order Light",
+        "entity": "msdyn_workorder",
+        "description": "A form for this entity."
+      },
+      {
+        "id": "2474525c-aaae-43ce-97e2-7adb3ed7efa5",
+        "name": "Information",
+        "entity": "territory",
+        "description": "A form for this entity."
+      }
+    ]
+  },
+  "minimumPluginVersion": "2.13.0"
+}
