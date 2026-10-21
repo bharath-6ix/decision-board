@@ -3,6 +3,11 @@
 All notable changes to Decision Board are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/): patch for fixes, minor for features, major for breaking changes.
 
+## [2.3.0] - 2026-10-21
+
+### Added
+- `docs/DEMO.md`: Convergence 2026 demo guide with run of show, boundaries, pre-show checklist and slide outline.
+
 ## [2.2.0] - 2026-10-21
 
 ### Added
