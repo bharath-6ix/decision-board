@@ -325,9 +325,19 @@ function demoFixtures() {
 for (const fixtureMode of ['empty', 'live']) {
 test(`queue home renders, sorts, filters and opens details against ${fixtureMode} data without any writes`, async () => {
   const keyListeners = new Set();
+  const store = new Map();
+  const shell = { classes: new Set(), styles: new Map() };
   global.window = {
     addEventListener: (type, listener) => { if (type === 'keydown') keyListeners.add(listener); },
     removeEventListener: (type, listener) => { if (type === 'keydown') keyListeners.delete(listener); },
+    localStorage: { getItem: key => (store.has(key) ? store.get(key) : null), setItem: (key, value) => store.set(key, value), removeItem: key => store.delete(key) },
+  };
+  // Minimal stand-in for the Dynamics document so the shell dark-mode override can be observed and its cleanup checked.
+  global.document = {
+    documentElement: { classList: { add: name => shell.classes.add(name), remove: name => shell.classes.delete(name) } },
+    head: { appendChild: node => shell.styles.set(node.id, node) },
+    createElement: () => ({ remove() { shell.styles.delete(this.id); } }),
+    getElementById: id => shell.styles.get(id) || null,
   };
   const React = require('react');
   const renderer = require('react-test-renderer');
@@ -353,7 +363,7 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     const wrap = tag => function Stub({ children, ...props }) { return React.createElement(tag, props, children); };
     return {
       Button: wrap('button'), Input: wrap('input'), Text: wrap('span'),
-      FluentProvider: wrap('div'), webLightTheme: {},
+      FluentProvider: wrap('div'), webLightTheme: {}, webDarkTheme: {},
       Textarea: wrap('textarea'), Spinner: wrap('progress'),
       tokens: new Proxy({}, { get: () => '#000' }),
       makeStyles: styles => () => Object.fromEntries(Object.keys(styles).map(key => [key, key]))
@@ -411,6 +421,21 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
   assert.match(scheduleBoard.props.href, /appid=3604f4a2-18bc-f111-aaad-000d3a5badcc&pagetype=entitylist&etn=msdyn_scheduleboardsetting$/);
   assert.equal(scheduleBoard.props.target, '_blank');
   assert.equal(scheduleBoard.props.rel, 'noopener noreferrer');
+  const themeSwitch = () => view.root.findAll(node => node.type === 'button' && node.props.role === 'switch')[0];
+  assert.ok(themeSwitch(), 'Dark mode switch is in the top bar');
+  assert.equal(flat(themeSwitch()), 'Dark mode');
+  assert.equal(themeSwitch().props['aria-checked'], false, 'Default is the light theme');
+  assert.equal(shell.classes.size + shell.styles.size, 0, 'No shell override in the default theme');
+  await click(themeSwitch());
+  assert.equal(themeSwitch().props['aria-checked'], true);
+  assert.ok(shell.classes.has('decision-board-dark') && shell.styles.has('decision-board-dark-shell'), 'Shell is darkened');
+  assert.equal(shell.styles.get('decision-board-dark-shell').textContent, rules.shellDarkCss);
+  assert.equal(store.get('decisionBoardTheme'), 'dark', 'Choice is remembered');
+  assert.ok(view.root.findAll(node => node.props && node.props['data-decision-board-root'] !== undefined).length > 0, 'Page root is marked for the counter-inversion');
+  await click(themeSwitch());
+  assert.equal(themeSwitch().props['aria-checked'], false);
+  assert.equal(shell.classes.size + shell.styles.size, 0, 'Switching back removes every shell override');
+  assert.equal(store.has('decisionBoardTheme'), false, 'Default theme is not stored');
   assert.equal(scheduleBoard.props.className, 'linkFieldService');
   const fieldServiceLogo = scheduleBoard.findAllByType('svg');
   assert.equal(fieldServiceLogo.length, 1, 'Schedule Board button shows the Field Service logo');
@@ -520,9 +545,41 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
   }
   const uniqueQueries = [...new Map(queryCalls.filter(call => !call.query.filter).map(call => [JSON.stringify(call), call])).values()];
   fs.writeFileSync(path.join(__dirname, 'runtime-query-plan.json'), JSON.stringify(uniqueQueries, null, 2));
+  await click(themeSwitch());
+  assert.ok(shell.classes.has('decision-board-dark'));
   await renderer.act(async () => view.unmount());
+  assert.equal(shell.classes.size + shell.styles.size, 0, 'Leaving the page removes the shell override');
+  delete global.document;
 });
 }
+
+test('dark mode helpers survive blocked storage and the AMOLED theme keeps text readable', () => {
+  global.window = { localStorage: { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() { throw new Error('blocked'); } } };
+  assert.equal(rules.readStoredTheme(), false);
+  assert.doesNotThrow(() => rules.storeTheme(true));
+  assert.doesNotThrow(() => rules.applyShellDark(true), 'No document: nothing to darken');
+  assert.match(rules.shellDarkCss, /html\.decision-board-dark \{ filter: invert\(1\) hue-rotate\(180deg\)/);
+  const theme = rules.amoledTheme;
+  assert.equal(theme.colorNeutralBackground1, '#000000');
+  assert.equal(theme.colorNeutralBackground2, '#000000');
+  const luminance = hex => hex.slice(1).match(/../g).map(channel => parseInt(channel, 16) / 255)
+    .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+  const ratio = (a, b) => { const values = [luminance(a), luminance(b)].sort((x, y) => x - y); return (values[1] + 0.05) / (values[0] + 0.05); };
+  for (const [background, foreground] of [
+    ['colorNeutralBackground1', 'colorNeutralForeground1'], ['colorNeutralBackground1', 'colorNeutralForeground2'],
+    ['colorNeutralBackground1Hover', 'colorNeutralForeground1'], ['colorNeutralBackground1Pressed', 'colorNeutralForeground1'],
+    ['colorNeutralBackground3', 'colorNeutralForeground2'], ['colorBrandBackground2', 'colorBrandForeground2'],
+    ['colorStatusWarningBackground1', 'colorStatusWarningForeground1'], ['colorStatusDangerBackground1', 'colorStatusDangerForeground1'],
+    ['colorStatusSuccessBackground1', 'colorStatusSuccessForeground1'], ['colorBrandBackground', 'colorNeutralForegroundOnBrand'],
+  ]) assert.ok(ratio(theme[background], theme[foreground]) >= 4.5, `${background}/${foreground} contrast in dark mode`);
+  for (const stored of ['A4262C', 'EAA300', '0078D4', '69797E']) {
+    const tinted = '#' + stored.match(/../g).map(channel => Math.round(parseInt(channel, 16) * 0x80 / 255).toString(16).padStart(2, '0')).join('');
+    assert.ok(ratio(tinted, theme.colorNeutralForeground1) >= 4.5, `Priority colour ${stored} keeps readable text on black`);
+  }
+  assert.equal(rules.priorityPillStyle('#A4262C', true).backgroundColor, '#A4262C80');
+  assert.equal(rules.priorityPillStyle('#A4262C').backgroundColor, '#A4262C4D');
+});
 
 test('page scrolls itself so long queues stay reachable inside the host', () => {
   const styles = source.slice(source.indexOf('function stylesForPage()'), source.indexOf('const useStyles'));
@@ -534,7 +591,7 @@ test('page scrolls itself so long queues stay reachable inside the host', () => 
 
 test('Microsoft Fluent theme uses semantic colors and accessible action text', () => {
   const { webLightTheme: theme } = require('@fluentui/react-components');
-  assert.match(source, /theme=\{webLightTheme\}/);
+  assert.match(source, /theme=\{dark \? amoledTheme : webLightTheme\}/);
   assert.match(source, /alt="Microsoft"/);
   assert.match(source, /imageFileData\/RE1Mu3b/);
   assert.match(source, /referrerPolicy="no-referrer"/);

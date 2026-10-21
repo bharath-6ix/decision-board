@@ -92,6 +92,13 @@ The left pane has **Decision Board** (the page) and **Dispatch Data** (Work Orde
 - The Microsoft logo loads from Microsoft's CDN with `referrerPolicy="no-referrer"`. The Copilot and Field Service logos are inline SVG. The Field Service logo is the icon the Field Service app itself uses, minus its drop-shadow filters.
 - An optional shell theme (`microsoft-fluent-theme.xml`) is packaged as web resources and takes effect only when an app-scoped **Custom theme definition** is saved and the app is republished.
 
+### Dark mode (AMOLED)
+
+- **Page theme:** `FluentProvider` uses `amoledTheme` (Fluent `webDarkTheme` with true-black surfaces `#000000`, raised and hover surfaces `#121212` to `#1f1f1f`) when dark mode is on, otherwise `webLightTheme`. Priority pills use a stronger 50% tint on black (`priorityPillStyle(color, true)`).
+- **Whole-app darkening:** the page runs in the same document as the Dynamics shell. While dark mode is on it adds the class `decision-board-dark` to `<html>` and one `<style id="decision-board-dark-shell">` that applies `filter: invert(1) hue-rotate(180deg)` to `html` and the same filter again to the page root (`data-decision-board-root`, set on the `FluentProvider`). The two inversions cancel inside the page, so it renders exactly its own dark theme, while the shell (header, left navigation, menus) turns black. Images outside the page root are re-inverted. It needs no knowledge of the shell's markup, so it does not depend on generated class names.
+- **Reversible:** switching off, leaving the page or unmounting removes the style tag and class (`applyShellDark(false)`), so other pages are unaffected. Storage key `decisionBoardTheme` (`dark`, or absent for the default); blocked storage is tolerated.
+- **Limits:** this is not a supported Dynamics theming API. Shell colors are derived by inversion, so brand colors become their inverted equivalents rather than an exact brand dark theme, and popups drawn by the operating system (such as a native select list) stay light. Verified live in the Dynamics app: on, persists when returning to the page, off, and leaving the page restores the normal shell.
+
 ## 7. Integrations
 
 | Integration | Behavior |

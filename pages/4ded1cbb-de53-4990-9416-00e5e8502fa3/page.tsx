@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { DataTable, GeneratedComponentProps } from './RuntimeTypes';
 import {
     Button,
@@ -8,6 +8,7 @@ import {
     Textarea,
     makeStyles,
     tokens,
+    webDarkTheme,
     webLightTheme,
 } from '@fluentui/react-components';
 
@@ -84,10 +85,65 @@ const FieldServiceLogo = () => (
 );
 
 // Priority pills use the colour stored on each Field Service priority (msdyn_prioritycolor), tinted the way the Field Service grid does.
-export function priorityPillStyle(color: string): { backgroundColor?: string; color?: string } {
+// On the black AMOLED surface the tint is stronger so the colour stays recognisable.
+export function priorityPillStyle(color: string, dark = false): { backgroundColor?: string; color?: string } {
     const hex = color.trim().replace(/^#/, '');
     if (!/^[0-9a-f]{6}$/i.test(hex)) return {};
-    return { backgroundColor: `#${hex}4D`, color: tokens.colorNeutralForeground1 };
+    return { backgroundColor: `#${hex}${dark ? '80' : '4D'}`, color: tokens.colorNeutralForeground1 };
+}
+
+// AMOLED dark theme: Fluent's dark theme with true-black surfaces.
+export const amoledTheme = {
+    ...webDarkTheme,
+    colorNeutralBackground1: '#000000',
+    colorNeutralBackground1Hover: '#141414',
+    colorNeutralBackground1Pressed: '#1f1f1f',
+    colorNeutralBackground2: '#000000',
+    colorNeutralBackground3: '#121212',
+    colorNeutralStroke1: '#3d3d3d',
+    colorNeutralStroke2: '#262626',
+    colorNeutralForeground2: '#c8c8c8',
+};
+
+const THEME_KEY = 'decisionBoardTheme';
+const SHELL_STYLE_ID = 'decision-board-dark-shell';
+const DARK_CLASS = 'decision-board-dark';
+const ROOT_ATTRIBUTE = 'data-decision-board-root';
+
+export function readStoredTheme(): boolean {
+    try { return window.localStorage.getItem(THEME_KEY) === 'dark'; } catch { return false; }
+}
+export function storeTheme(dark: boolean): void {
+    try {
+        if (dark) window.localStorage.setItem(THEME_KEY, 'dark'); else window.localStorage.removeItem(THEME_KEY);
+    } catch { /* storage may be blocked; the switch still works for this session */ }
+}
+
+// The whole Dynamics shell is darkened by inverting the document (white becomes black) and inverting the page's own root back,
+// so the page renders exactly its own AMOLED theme. It needs no knowledge of the shell's markup; removing the style tag and
+// class restores the default look completely.
+export const shellDarkCss = [
+    `html.${DARK_CLASS} { filter: invert(1) hue-rotate(180deg); background: #fff; }`,
+    `html.${DARK_CLASS} [${ROOT_ATTRIBUTE}] { filter: invert(1) hue-rotate(180deg); }`,
+    `html.${DARK_CLASS} img:not([${ROOT_ATTRIBUTE}] img) { filter: invert(1) hue-rotate(180deg); }`,
+    `html.${DARK_CLASS} video:not([${ROOT_ATTRIBUTE}] video) { filter: invert(1) hue-rotate(180deg); }`,
+].join('\n');
+
+export function applyShellDark(dark: boolean): void {
+    if (typeof document === 'undefined') return;
+    const existing = document.getElementById(SHELL_STYLE_ID);
+    if (!dark) {
+        if (existing) existing.remove();
+        document.documentElement.classList.remove(DARK_CLASS);
+        return;
+    }
+    if (!existing) {
+        const style = document.createElement('style');
+        style.id = SHELL_STYLE_ID;
+        style.textContent = shellDarkCss;
+        document.head.appendChild(style);
+    }
+    document.documentElement.classList.add(DARK_CLASS);
 }
 
 // Rows needed to show the whole draft in the side panel (about 36 characters per line), so no text is hidden behind a scrollbar.
@@ -784,6 +840,27 @@ function stylesForPage() {
             ':hover': { backgroundColor: tokens.colorBrandBackgroundHover },
             ':active': { backgroundColor: tokens.colorBrandBackgroundPressed },
         },
+        themeSwitch: {
+            display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer', font: 'inherit',
+            backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorNeutralForeground1,
+            border: `1px solid ${tokens.colorNeutralStroke1}`, padding: '5px 12px',
+            borderRadius: tokens.borderRadiusMedium, fontWeight: 600,
+            ':hover': { backgroundColor: tokens.colorNeutralBackground1Hover },
+            ':active': { backgroundColor: tokens.colorNeutralBackground1Pressed },
+            ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px' },
+        },
+        switchTrack: {
+            position: 'relative', display: 'inline-block', width: '2rem', height: '1rem', flexShrink: 0,
+            borderRadius: tokens.borderRadiusCircular, border: `1px solid ${tokens.colorNeutralStroke1}`,
+            backgroundColor: tokens.colorNeutralBackground3,
+        },
+        switchThumb: {
+            position: 'absolute', top: '1px', left: '1px', width: '0.7rem', height: '0.7rem',
+            borderRadius: tokens.borderRadiusCircular,
+            transitionProperty: 'transform', transitionDuration: '0.15s',
+        },
+        switchThumbOff: { backgroundColor: tokens.colorNeutralForeground2 },
+        switchThumbOn: { transform: 'translateX(1rem)', backgroundColor: tokens.colorBrandBackground },
         linkFieldService: {
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
             color: tokens.colorNeutralForeground1, padding: '4px 11px', fontWeight: 600,
@@ -978,6 +1055,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     const [drawerTab, setDrawerTab] = useState<DrawerTab>('status');
     const [absentId, setAbsentId] = useState('');
     const [draft, setDraft] = useState<{ workOrderId: string; body: string } | null>(null);
+    const [dark, setDark] = useState<boolean>(() => readStoredTheme());
     const [skillInfo, setSkillInfo] = useState<Record<string, SkillState>>({});
 
     useEffect(() => {
@@ -1117,7 +1195,12 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
             : current.direction === 'asc' ? { key, direction: 'desc' } : null);
     };
     const openRow = (id: string) => { setSelectedId(id); setDrawerTab('status'); setDraft(null); };
-    const priorityStyle = (color: string) => priorityPillStyle(color);
+    const priorityStyle = (color: string) => priorityPillStyle(color, dark);
+    useLayoutEffect(() => {
+        applyShellDark(dark);
+        return () => applyShellDark(false);
+    }, [dark]);
+    useEffect(() => { storeTheme(dark); }, [dark]);
 
     const customerStatusPanel = () => {
         if (!snapshot || !selected) return null;
@@ -1209,7 +1292,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     };
 
     return (
-        <FluentProvider theme={webLightTheme}>
+        <FluentProvider theme={dark ? amoledTheme : webLightTheme} data-decision-board-root="">
         <main className={styles.root}>
             <header className={styles.masthead}>
                 <div className={styles.brand}>
@@ -1218,6 +1301,11 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                     <Text as="h1" className={styles.heading} size={500} weight="semibold">Decision Board</Text>
                 </div>
                 <span className={styles.spacer} />
+                <button type="button" role="switch" aria-checked={dark} className={styles.themeSwitch} onClick={() => setDark((value) => !value)}
+                    title="Switch the whole app between the default light look and AMOLED dark mode">
+                    <span className={styles.switchTrack} aria-hidden="true"><span className={`${styles.switchThumb} ${dark ? styles.switchThumbOn : styles.switchThumbOff}`} /></span>
+                    Dark mode
+                </button>
                 <Button appearance="subtle" onClick={invalidateAndRefresh} disabled={data.loading}>{data.loading ? 'Refreshing…' : 'Refresh'}</Button>
                 <a className={styles.linkCopilot} href={copilotPreviewUrl} target="_blank" rel="noopener noreferrer" title="Opens the Copilot Studio authoring preview; requires author access"><CopilotLogo />Ask Dispatcher Copilot ↗</a>
                 <a className={styles.linkFieldService} href={scheduleBoardUrl} target="_blank" rel="noopener noreferrer" title="Opens the Field Service Schedule Board in a new tab"><FieldServiceLogo />Open Schedule Board ↗</a>

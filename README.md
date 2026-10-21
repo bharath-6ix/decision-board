@@ -14,6 +14,7 @@ The app **informs**; the dispatcher stays in control. It is read-only: it never 
 | **Ranked, sortable queue** | Unscheduled work ranked by priority then due time. Click a column header to sort ascending, descending, then back to ranked. Priority pills use the colors stored on the Field Service priorities. |
 | **Customer status** | Customer and contact, skill needed, how many technicians are eligible, appointment, parts and latest call, with an editable, bulleted, evidence-based draft update for the showroom job |
 | **Recover** | If a technician is unavailable, who could cover: skill match, territory and time off. Never claims availability. |
+| **Dark mode** | A top-bar switch turns the whole app AMOLED black and back to the default light look |
 | **Hand-offs** | **Open Schedule Board** and **Open in Field Service** (Field Service icon), and **Ask Dispatcher Copilot** (Copilot Studio preview) |
 
 See the [feature list](docs/FEATURES.md), the [technical specification](docs/TECH_SPEC.md) and the [demo data model](docs/DATA_MODEL.md).
@@ -25,6 +26,7 @@ Rendered from the real page source against a snapshot of the live demo data (`np
 | | |
 |---|---|
 | ![Ranked queue](docs/screenshots/01-queue.png) **Ranked queue** with filter counts and Field Service priority colors | ![Recover](docs/screenshots/03-recover.png) **Recover**: skill and territory cover for a work order |
+| ![Dark queue](docs/screenshots/06-dark-queue.png) **Dark mode** (AMOLED) across the whole app | ![Dark Recover](docs/screenshots/07-dark-recover.png) **Recover** in dark mode |
 | ![Draft update](docs/screenshots/04-customer-draft.png) **Customer status** with parts pending and a draft update | ![Needs attention](docs/screenshots/05-needs-attention.png) **Needs attention** filter: parts pending and past due |
 
 ## Repository layout
@@ -36,7 +38,7 @@ Rendered from the real page source against a snapshot of the live demo data (`np
 | `pages/<page-id>/config.json`, `prompt.txt` | Page data-source list and generation history |
 | `app-spec.json` | App metadata downloaded from the environment; tests use it to find the page |
 | `app-spec-minimal-ui.json` | Reuse-only deployment spec: names, navigation, web resources |
-| `rules.test.cjs` | 19 headless regression tests |
+| `rules.test.cjs` | 20 headless regression tests |
 | `runtime-fixtures.json`, `runtime-query-plan.json` | Demo-data fixtures and the page's read-query plan used by tests |
 | `preview/` | Local preview harness that renders the page against `fixtures-live.json` (used for the screenshots) |
 | `microsoft-fluent-theme.xml`, `microsoft-header-logo.png` | Optional app-shell theme and header logo |

@@ -9,9 +9,18 @@ One screen: a ranked, sortable queue of unscheduled work with a side panel for t
 | Element | Purpose |
 |---|---|
 | Microsoft logo and **Decision Board** | Branding in the Microsoft Fluent look |
+| **Dark mode** switch | Turns the whole app AMOLED black (Dynamics header and left pane included) and back to the default light look. Remembered per browser. |
 | **Refresh** | Reloads live data |
 | **Ask Dispatcher Copilot ↗** | Copilot logo, gradient border in the Copilot brand colors. Opens the Copilot Studio authoring preview in a new tab (author access required). |
 | **Open Schedule Board ↗** | Field Service icon, border in the icon's gold-to-orange palette. Opens the Field Service Schedule Board in a new tab. |
+
+## Dark mode
+
+A **Dark mode** switch in the top bar turns the whole app true-black (AMOLED); switching it off returns every surface to the default light look. The choice is remembered in the browser, the app starts light by default, and leaving the page restores the normal Dynamics look for other pages.
+
+![Dark mode queue](screenshots/06-dark-queue.png)
+
+![Dark mode Recover](screenshots/07-dark-recover.png)
 
 ## Filter counts
 

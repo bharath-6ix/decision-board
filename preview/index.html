@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Decision Board preview</title>
-<style>html,body,#root{margin:0;height:100%;background:#f5f5f5}</style></head>
-<body><div id="root"></div><script src="bundle.js"></script></body>
+<style>
+  html,body{margin:0;height:100%;background:#fff;font-family:'Segoe UI',sans-serif}
+  /* Stand-in for the Dynamics shell (light header and navigation) so the whole-app dark mode can be previewed. */
+  .shell-header{height:48px;background:#0f6cbd;color:#fff;display:flex;align-items:center;padding:0 16px;gap:16px;box-sizing:border-box}
+  .shell-body{display:flex;height:calc(100% - 48px)}
+  .shell-nav{width:200px;background:#f5f5f5;border-right:1px solid #e0e0e0;padding:12px 0;box-sizing:border-box;flex-shrink:0}
+  .shell-nav div{padding:10px 16px;color:#242424;font-size:14px}
+  .shell-nav .sel{background:#e5eefa;font-weight:600}
+  .shell-nav h4{margin:12px 16px 4px;font-size:13px;color:#242424}
+  #root{flex:1;min-width:0;background:#f5f5f5}
+</style></head>
+<body>
+<div class="shell-header"><strong>Dynamics 365</strong><span>Decision Board</span><span style="flex:1"></span><span>Search</span></div>
+<div class="shell-body">
+  <nav class="shell-nav"><div>Home</div><h4>Decision Board</h4><div class="sel">Decision Board</div><h4>Dispatch Data</h4><div>Work Orders</div><div>Customers</div><div>Resources</div><div>Territories</div><div>Priorities</div></nav>
+  <div id="root"></div>
+</div>
+<script src="bundle.js"></script></body>
 </html>
