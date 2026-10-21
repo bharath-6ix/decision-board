@@ -260,6 +260,13 @@ test('VIP status combines live appointment, account parts and dated call without
     ({ ...call, actualstart: null, actualend: null, scheduledstart: null })) });
   assert.match(creationFallback.body, /record-created time/);
   assert.ok(result.body.length <= 2000, result.body);
+  assert.match(result.body, /^Customer update: Toronto Design House\nWO 00007 — 24-workstation/, 'Heading names the customer and work order');
+  for (const title of ['Appointment', 'Parts', 'Latest readiness call', 'Risks', 'Next step']) {
+    assert.match(result.body, new RegExp(`\\n\\n${title}\\n• `), `${title} section with bullets`);
+  }
+  assert.match(result.body, /• PO-1001: 24 × Sit-Stand Workstation Frames — On Truck/);
+  assert.match(result.body, /Bharath reviews and communicates/);
+  assert.doesNotMatch(result.body, /Priya|\.\./, 'Reviewer is Bharath and sentences end cleanly');
   for (const table of ['msdyn_workorder', 'bookableresourcebooking', 'bookableresource', 'cr5c8_partsorder', 'phonecall', 'contact']) {
     assert.ok(result.sources.some(source => source.startsWith(`${table}:`)), table);
   }
@@ -477,7 +484,8 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     assert.match(draft.props.value, /PO-1002/);
     assert.match(draft.props.value, /follow-up delivery risk/);
     assert.ok(draft.props.rows >= rules.draftRows(draft.props.value), 'Draft box is tall enough to show the whole draft');
-    assert.ok(rules.draftRows('x'.repeat(840)) >= 20 && rules.draftRows('') === 6 && rules.draftRows('x'.repeat(5000)) === 30);
+    assert.ok(rules.draftRows('x'.repeat(840)) >= 20 && rules.draftRows('') === 6 && rules.draftRows('x'.repeat(5000)) === 60);
+    assert.doesNotMatch(draft.props.value, /\(date\)/, 'Expected dates read cleanly');
     assert.match(drawerText(), /not AI-generated/);
     const link = view.root.findAllByType('a').find(node => flat(node.props.children) === 'Open in Field Service ↗');
     assert.match(link.props.href, /etn=msdyn_workorder&id=[0-9a-f-]{36}$/);

@@ -90,10 +90,10 @@ export function priorityPillStyle(color: string): { backgroundColor?: string; co
     return { backgroundColor: `#${hex}4D`, color: tokens.colorNeutralForeground1 };
 }
 
-// Rows needed to show the whole draft in the side panel (about 42 characters per line), so no text is hidden behind a scrollbar.
+// Rows needed to show the whole draft in the side panel (about 36 characters per line), so no text is hidden behind a scrollbar.
 export function draftRows(body: string): number {
-    const lines = body.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 42)), 0);
-    return Math.min(30, Math.max(6, lines + 1));
+    const lines = body.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 36)), 0);
+    return Math.min(60, Math.max(6, lines + 1));
 }
 
 type SkillState = { status: 'loading' } | { status: 'ready'; skills: RequiredSkills };
@@ -446,28 +446,29 @@ export function buildCustomerStatus(input: {
     const statusMap = new Map(input.statuses.filter(isActive).map(row => [lookupId(row.bookingstatusid), row]));
     const orders = input.orders.filter(row => isActive(row) && lookupId(row._msdyn_serviceaccount_value) === input.customerId);
     const showroom = orders.find(isProtectedWorkOrder);
-    const facts = [`${input.customerName}:`];
+    const appointment: string[] = [];
+    let heading = `Customer update: ${input.customerName}`;
     if (showroom) {
         sources.push(`msdyn_workorder:${lookupId(showroom.msdyn_workorderid)}`);
-        facts.push(`WO ${workOrderLabel(showroom)} — ${text(showroom.msdyn_workordersummary, 'description unavailable')}.`);
+        heading += `\nWO ${workOrderLabel(showroom)} — ${text(showroom.msdyn_workordersummary, 'description unavailable')}`;
         const appointments = input.bookings.filter(row => lookupId(row._msdyn_workorder_value) === lookupId(showroom.msdyn_workorderid)
             && !bookingIsCanceled(row, statusMap) && bookingStatusKnown(row, statusMap) && bookingIntervalValid(row))
             .sort((a, b) => (toMillis(a.starttime) ?? 0) - (toMillis(b.starttime) ?? 0));
-        if (!appointments.length) facts.push('No confirmed showroom appointment could be established from the loaded records.');
+        if (!appointments.length) appointment.push('No confirmed showroom appointment could be established from the loaded records.');
         appointments.forEach(booking => {
             const resource = input.resources.find(row => lookupId(row.bookableresourceid) === lookupId(booking._resource_value));
-            facts.push(`${text(resource?.name, 'Resource unknown')} is booked ${easternDateTime(booking.starttime)} to ${easternDateTime(booking.endtime)}.`);
+            appointment.push(`${text(resource?.name, 'Resource unknown')} is booked ${easternDateTime(booking.starttime)} to ${easternDateTime(booking.endtime)}.`);
             sources.push(`bookableresourcebooking:${lookupId(booking.bookableresourcebookingid)}`);
             if (resource) sources.push(`bookableresource:${lookupId(resource.bookableresourceid)}`);
         });
-    } else facts.push('WO 00007 showroom-installation evidence was not found for this customer.');
+    } else appointment.push('WO 00007 showroom-installation evidence was not found for this customer.');
     const parts = input.parts.filter(row => isActive(row) && lookupId(row._cr5c8_account_value) === input.customerId)
         .sort((a, b) => text(a.cr5c8_partordernumber).localeCompare(text(b.cr5c8_partordernumber)));
-    parts.forEach(part => {
-        facts.push(`${text(part.cr5c8_partordernumber, 'Parts order')}: ${numberOrNull(part.cr5c8_quantity) ?? 'quantity unknown'} ${text(part.cr5c8_partname, 'part name unknown')}, ${statusLabel(part.cr5c8_status)}; expected ${part.cr5c8_expecteddate ? dateOnly(part.cr5c8_expecteddate) : 'date unknown'}.`);
+    const partLines = parts.map(part => {
         sources.push(`cr5c8_partsorder:${lookupId(part.cr5c8_partsorderid)}`);
+        return `${text(part.cr5c8_partordernumber, 'Parts order')}: ${numberOrNull(part.cr5c8_quantity) ?? 'quantity unknown'} × ${text(part.cr5c8_partname, 'part name unknown')} — ${statusLabel(part.cr5c8_status)}, expected ${part.cr5c8_expecteddate ? dateOnly(part.cr5c8_expecteddate).replace(/ \(date\)$/, '') : 'date unknown'}`;
     });
-    if (!parts.length) facts.push('No customer parts-order evidence was found.');
+    if (!parts.length) partLines.push('No customer parts-order evidence was found.');
     const contacts = input.contacts.filter(row => isActive(row)
         && (lookupId(row._parentcustomerid_value) === input.customerId || lookupId(row._accountid_value) === input.customerId));
     const rebecca = contacts.find(row => text(row.fullname).toLowerCase() === 'rebecca lee');
@@ -479,17 +480,30 @@ export function buildCustomerStatus(input: {
         && /readiness|opening/i.test(`${text(row.subject)} ${text(row.description)}`));
     calls.sort((a, b) => (callTime(b) ?? -Infinity) - (callTime(a) ?? -Infinity));
     const call = calls[0];
+    const callLines: string[] = [];
     if (call) {
-        facts.push(`${callTime(call) === null ? 'Related opening/readiness call (latest timing unknown)' : 'Latest dated opening/readiness call in loaded records'}: "${text(call.subject)}" (${easternDateTime(callTime(call))}${call.createdon && !call.actualstart && !call.actualend && !call.scheduledstart ? '; record-created time, call time not recorded' : ''}); ${text(call.description, 'no note recorded').slice(0, 240)}.`);
+        const recordCreatedOnly = call.createdon && !call.actualstart && !call.actualend && !call.scheduledstart;
+        callLines.push(`"${text(call.subject)}" — ${callTime(call) === null ? 'timing unknown' : easternDateTime(callTime(call))}${recordCreatedOnly ? ' (record-created time; call time not recorded)' : ''}`);
+        const note = text(call.description, 'no note recorded').slice(0, 240).trim().replace(/[.\s]+$/, '');
+        callLines.push(`${note}.`);
         sources.push(`phonecall:${lookupId(call.activityid)}`);
-        if (calls.some(row => callTime(row) === null)) facts.push('Some related calls have no usable date; latest-call order is uncertain.');
-    } else facts.push('No related opening/readiness phone call was found.');
+        if (calls.some(row => callTime(row) === null)) callLines.push('Some related calls have no usable date; latest-call order is uncertain.');
+    } else callLines.push('No related opening/readiness phone call was found.');
+    const risks: string[] = [];
     if (parts.some(row => row.cr5c8_status !== DELIVERED_STATUS)) {
-        facts.push('Potential follow-up delivery risk: not all customer parts are recorded Delivered; confirm shipment timing and whether a separate delivery is needed. Account-level parts evidence does not establish a work-order dependency.');
+        risks.push('Potential follow-up delivery risk: not all customer parts are recorded Delivered. Confirm shipment timing and whether a separate delivery is needed.');
+        risks.push('Account-level parts evidence does not establish a work-order dependency.');
     }
-    if (input.incomplete) facts.push('Source data is incomplete; this summary may omit relevant records.');
-    facts.push('Arrival is not guaranteed and showroom readiness is not confirmed. Priya reviews and communicates.');
-    return { body: facts.join(' '), sources: [...new Set(sources)] };
+    if (input.incomplete) risks.push('Source data is incomplete; this summary may omit relevant records.');
+    risks.push('Arrival is not guaranteed and showroom readiness is not confirmed.');
+    const section = (title: string, lines: string[]) => `${title}\n${lines.map(line => `• ${line}`).join('\n')}`;
+    const body = [heading,
+        section('Appointment', appointment),
+        section('Parts', partLines),
+        section('Latest readiness call', callLines),
+        section('Risks', risks),
+        section('Next step', ['Bharath reviews and communicates.'])].join('\n\n');
+    return { body, sources: [...new Set(sources)] };
 }
 
 export function intervalsOverlap(

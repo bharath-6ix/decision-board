@@ -43,7 +43,7 @@ One screen: a ranked, sortable queue of unscheduled work with a side panel for t
 - **Eligible technicians**: how many technicians have the skill and are linked to the work order's service territory. It turns red below 3.
 - Appointment evidence, the customer's parts orders with status, and the latest related call.
 - A warning when parts are not Delivered ("On Truck" is not "Delivered") or the promise is past due; otherwise "No blockers recorded in the loaded data."
-- **Draft customer update** (offered for the Toronto Design House showroom job, WO 00007): an editable, evidence-based paragraph with sources. It is not AI-generated and nothing is sent.
+- **Draft customer update** (offered for the Toronto Design House showroom job, WO 00007): an editable, evidence-based update laid out as a heading plus Appointment, Parts, Latest readiness call, Risks and Next step sections with bullets, reviewed by Bharath. It is not AI-generated and nothing is sent.
 
 ![Draft update](screenshots/04-customer-draft.png)
 

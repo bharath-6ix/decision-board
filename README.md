@@ -12,7 +12,7 @@ The app **informs**; the dispatcher stays in control. It is read-only: it never 
 |---|---|
 | **Filter counts** | Unscheduled, High priority, and Needs attention (parts pending or past due) |
 | **Ranked, sortable queue** | Unscheduled work ranked by priority then due time. Click a column header to sort ascending, descending, then back to ranked. Priority pills use the colors stored on the Field Service priorities. |
-| **Customer status** | Customer and contact, skill needed, how many technicians are eligible, appointment, parts and latest call, with an editable, evidence-based draft update for the showroom job |
+| **Customer status** | Customer and contact, skill needed, how many technicians are eligible, appointment, parts and latest call, with an editable, bulleted, evidence-based draft update for the showroom job |
 | **Recover** | If a technician is unavailable, who could cover: skill match, territory and time off. Never claims availability. |
 | **Hand-offs** | **Open Schedule Board** and **Open in Field Service** (Field Service icon), and **Ask Dispatcher Copilot** (Copilot Studio preview) |
 
