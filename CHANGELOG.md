@@ -3,6 +3,11 @@
 All notable changes to Decision Board are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/): patch for fixes, minor for features, major for breaking changes.
 
+## [2.3.2] - 2026-10-21
+
+### Fixed
+- Dark mode now shows the original Quisitive logo colors (blue Q, white wordmark) instead of an inverted logo.
+
 ## [2.3.1] - 2026-10-21
 
 ### Changed
