@@ -1,5 +1,7 @@
 # Decision Board
 
+**Version 2.2.0** · see the [changelog](CHANGELOG.md)
+
 A dispatcher workspace for a **Dynamics 365 Field Service** demo, built as one generative React page inside a model-driven app. It reads live Field Service data from Dataverse and answers one question quickly: **which unscheduled work do I handle next, and who could cover it?**
 
 ![Decision Board queue with the Customer status panel](docs/screenshots/02-customer-status.png)
@@ -76,6 +78,10 @@ npm run preview      # then open http://127.0.0.1:5199/
 4. Optional shell theme: set the app-level **Custom theme definition** to `cr5c8_commandcenter_microsoftfluent.xml`, then republish only this app. Never set an environment-level value.
 
 The deployment uses the Power Platform skills `model-apps` plugin (`build-model-app.js`, `download-model-app.js`).
+
+## Releasing
+
+For every change: add an entry under a new version in `CHANGELOG.md`, set the same version in `package.json` and the README, commit, tag `vX.Y.Z` and push with tags (`git push --follow-tags`). Use a patch bump for fixes, minor for features and major for breaking changes.
 
 ## Notes
 

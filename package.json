@@ -1,7 +1,7 @@
 {
   "name": "decision-board",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.2.0",
   "description": "Decision Board: a Field Service dispatcher page for a model-driven app, with local tests and a screenshot preview.",
   "scripts": {
     "test": "node --test rules.test.cjs",

@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to Decision Board are recorded here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/): patch for fixes, minor for features, major for breaking changes.
+
+## [2.2.0] - 2026-10-21
+
+### Added
+- **Dark mode** switch in the top bar. Turns the whole app (Dynamics header, left navigation and page) AMOLED black and back to the default light look. The default is light and the choice is remembered in the browser.
+- Stronger priority pill tints on black, with contrast tests.
+- Dark mode screenshots and documentation.
+
+## [2.1.0] - 2026-10-21
+
+### Changed
+- The customer update draft is now organized into sections (Appointment, Parts, Latest readiness call, Risks, Next step) with bullets.
+- The reviewer is now Bharath ("Bharath reviews and communicates.").
+
+## [2.0.1] - 2026-10-21
+
+### Fixed
+- The customer update draft text was cut off; the text area now grows to fit the draft.
+
+## [2.0.0] - 2026-10-21
+
+### Added
+- Initial Decision Board: Field Service dispatcher page with ranked queue, Customer status and Recover (technician cover) side panel.
+- Headless regression tests, local preview harness, demo-data scripts and documentation (FEATURES, TECH_SPEC, DATA_MODEL).
