@@ -476,6 +476,8 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     assert.match(draft.props.value, /PO-1001/);
     assert.match(draft.props.value, /PO-1002/);
     assert.match(draft.props.value, /follow-up delivery risk/);
+    assert.ok(draft.props.rows >= rules.draftRows(draft.props.value), 'Draft box is tall enough to show the whole draft');
+    assert.ok(rules.draftRows('x'.repeat(840)) >= 20 && rules.draftRows('') === 6 && rules.draftRows('x'.repeat(5000)) === 30);
     assert.match(drawerText(), /not AI-generated/);
     const link = view.root.findAllByType('a').find(node => flat(node.props.children) === 'Open in Field Service ↗');
     assert.match(link.props.href, /etn=msdyn_workorder&id=[0-9a-f-]{36}$/);

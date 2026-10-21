@@ -86,6 +86,7 @@ The left pane has **Decision Board** (the page) and **Dispatch Data** (Work Orde
 - State: filter (`all` / `high` / `attention`), sort (`null` = ranked, or key + direction), selected work order, panel tab, unavailable technician, draft.
 - Sort cycle per column: ascending → descending → ranked.
 - The side panel is docked beside the table on wide screens and stacks below on narrow ones (sticky positioning; no fixed overlay). The page root scrolls (`overflowY: auto`, max height `calc(100vh - 48px)` for the Dynamics header), which a test guards.
+- The draft box grows to fit its text (draftRows), so nothing is hidden behind an inner scrollbar; the panel body scrolls instead.
 - Esc closes the panel (the listener is registered only while a work order is selected).
 - Styling uses Fluent semantic tokens; no Griffel shorthands that `makeStyles` drops. Brand gradients (Copilot, Field Service) are constants outside `stylesForPage`; priority tints are inline styles computed from data.
 - The Microsoft logo loads from Microsoft's CDN with `referrerPolicy="no-referrer"`. The Copilot and Field Service logos are inline SVG. The Field Service logo is the icon the Field Service app itself uses, minus its drop-shadow filters.

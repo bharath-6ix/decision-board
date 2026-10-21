@@ -90,6 +90,12 @@ export function priorityPillStyle(color: string): { backgroundColor?: string; co
     return { backgroundColor: `#${hex}4D`, color: tokens.colorNeutralForeground1 };
 }
 
+// Rows needed to show the whole draft in the side panel (about 42 characters per line), so no text is hidden behind a scrollbar.
+export function draftRows(body: string): number {
+    const lines = body.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 42)), 0);
+    return Math.min(30, Math.max(6, lines + 1));
+}
+
 type SkillState = { status: 'loading' } | { status: 'ready'; skills: RequiredSkills };
 
 export type QueueSortKey = 'wo' | 'customer' | 'priority' | 'due' | 'status';
@@ -911,7 +917,8 @@ function stylesForPage() {
             padding: `${tokens.spacingVerticalS} 0`, borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
         },
         candidateName: { flexGrow: 1, fontWeight: 600 },
-        textArea: { width: '100%', minHeight: '9rem', fontFamily: 'inherit' },
+        textArea: { width: '100%', fontFamily: 'inherit' },
+        textAreaInner: { maxHeight: 'none', minHeight: '9rem', overflowY: 'auto' },
         error: {
             padding: tokens.spacingHorizontalM, borderRadius: tokens.borderRadiusMedium,
             backgroundColor: tokens.colorStatusDangerBackground1, color: tokens.colorStatusDangerForeground1,
@@ -1150,7 +1157,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
             {isProtectedWorkOrder(selected.order) && <>
                 <div><Button appearance="primary" onClick={generateDraft}>Draft customer update</Button></div>
                 {draft?.workOrderId === selected.id && <>
-                    <Textarea className={styles.textArea} value={draft.body} onChange={(_, value) => setDraft({ workOrderId: selected.id, body: value.value })} aria-label="Editable customer update draft" />
+                    <Textarea className={styles.textArea} textarea={{ className: styles.textAreaInner }} rows={draftRows(draft.body)} value={draft.body} onChange={(_, value) => setDraft({ workOrderId: selected.id, body: value.value })} aria-label="Editable customer update draft" />
                     <Text className={styles.small}>Evidence-based draft, not AI-generated. Review before sending; nothing is sent from this page.</Text>
                 </>}
             </>}
