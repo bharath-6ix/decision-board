@@ -365,6 +365,7 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
       Button: wrap('button'), Input: wrap('input'), Text: wrap('span'),
       FluentProvider: wrap('div'), webLightTheme: {}, webDarkTheme: {},
       Textarea: wrap('textarea'), Spinner: wrap('progress'),
+      Checkbox: function Checkbox({ label, checked, onChange }) { return React.createElement('input', { type: 'checkbox', 'aria-label': label, checked, onChange: event => onChange(event, { checked: !checked }) }); },
       tokens: new Proxy({}, { get: () => '#000' }),
       makeStyles: styles => () => Object.fromEntries(Object.keys(styles).map(key => [key, key]))
     };
@@ -512,6 +513,17 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     assert.ok(rules.draftRows('x'.repeat(840)) >= 20 && rules.draftRows('') === 6 && rules.draftRows('x'.repeat(5000)) === 60);
     assert.doesNotMatch(draft.props.value, /\(date\)/, 'Expected dates read cleanly');
     assert.match(drawerText(), /not AI-generated/);
+    const box = view.root.findAllByType('input').find(node => node.props['aria-label'] === 'I have reviewed this update');
+    const copyButton = () => view.root.findAllByType('button').find(node => flat(node.props.children) === 'Copy update');
+    const outlook = () => view.root.findAllByType('a').find(node => flat(node.props.children) === 'Open in Outlook ↗');
+    assert.equal(copyButton().props.disabled, true, 'Copy waits for review');
+    assert.equal(outlook().props.href, undefined, 'Outlook link waits for review');
+    await renderer.act(async () => { box.props.onChange({}, { checked: true }); });
+    assert.equal(copyButton().props.disabled, false);
+    assert.match(outlook().props.href, /^mailto:\?subject=Update%20on%20WO%2000007&body=/);
+    assert.equal(decodeURIComponent(outlook().props.href.split('&body=')[1]), draft.props.value);
+    await renderer.act(async () => { draft.props.onChange({}, { value: draft.props.value + ' edited' }); });
+    assert.equal(copyButton().props.disabled, true, 'Editing the text requires a new review');
     const link = view.root.findAllByType('a').find(node => flat(node.props.children) === 'Open in Field Service ↗');
     assert.match(link.props.href, /etn=msdyn_workorder&id=[0-9a-f-]{36}$/);
     assert.equal(link.props.className, 'linkFieldService');
@@ -667,4 +679,9 @@ test('accessibility polish: skip link, live count, keyboard rows, reduced motion
   assert.match(source, /forced-colors: active/);
   assert.match(source, /Show all work orders/);
   assert.match(source, /not AI-generated\. Based on: appointment, parts, latest call and risks/);
+});
+
+test('mailto link is built for short drafts and skipped for long ones', () => {
+  assert.equal(rules.mailtoLink('A b', 'x & y'), 'mailto:?subject=A%20b&body=x%20%26%20y');
+  assert.equal(rules.mailtoLink('s', 'x'.repeat(rules.MAILTO_BODY_LIMIT + 1)), null);
 });

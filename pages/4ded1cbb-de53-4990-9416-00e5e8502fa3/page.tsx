@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { DataTable, GeneratedComponentProps } from './RuntimeTypes';
 import {
     Button,
+    Checkbox,
     FluentProvider,
     Spinner,
     Text,
@@ -146,6 +147,13 @@ export function applyShellDark(dark: boolean): void {
         document.head.appendChild(style);
     }
     document.documentElement.classList.add(DARK_CLASS);
+}
+
+// Browsers truncate long mailto links, so longer drafts are copied instead of placed in the link.
+export const MAILTO_BODY_LIMIT = 1800;
+export function mailtoLink(subject: string, body: string): string | null {
+    if (body.length > MAILTO_BODY_LIMIT) return null;
+    return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 // Rows needed to show the whole draft in the side panel (about 36 characters per line), so no text is hidden behind a scrollbar.
@@ -827,6 +835,8 @@ function stylesForPage() {
         divider: { color: tokens.colorNeutralStroke1 },
         heading: { margin: 0, color: tokens.colorNeutralForeground1 },
         spacer: { flexGrow: 1 },
+        actionRow: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: tokens.spacingHorizontalS },
+        linkDisabled: { opacity: 0.5, cursor: 'not-allowed', pointerEvents: 'none' },
         srOnly: { position: 'absolute', width: '1px', height: '1px', overflowX: 'hidden', overflowY: 'hidden', whiteSpace: 'nowrap', clip: 'rect(0, 0, 0, 0)' },
         skipLink: {
             position: 'absolute', left: '-9999px', top: '8px', zIndex: 10, padding: '6px 12px', cursor: 'pointer',
@@ -1068,6 +1078,8 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     const [drawerTab, setDrawerTab] = useState<DrawerTab>('status');
     const [absentId, setAbsentId] = useState('');
     const [draft, setDraft] = useState<{ workOrderId: string; body: string } | null>(null);
+    const [reviewed, setReviewed] = useState(false);
+    const [copied, setCopied] = useState('');
     const [dark, setDark] = useState<boolean>(() => readStoredTheme());
     const [skillInfo, setSkillInfo] = useState<Record<string, SkillState>>({});
 
@@ -1213,7 +1225,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         else if (event.key === 'ArrowUp') { event.preventDefault(); focusRow(event.currentTarget.previousElementSibling); }
         else if ((event.key === 'Enter' || event.key === ' ') && event.target === event.currentTarget) { event.preventDefault(); openRow(id); }
     };
-    const openRow = (id: string) => { setSelectedId(id); setDrawerTab('status'); setDraft(null); };
+    const openRow = (id: string) => { setSelectedId(id); setDrawerTab('status'); setDraft(null); setReviewed(false); setCopied(''); };
     const priorityStyle = (color: string) => priorityPillStyle(color, dark);
     useLayoutEffect(() => {
         applyShellDark(dark);
@@ -1235,7 +1247,15 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
             .sort((a, b) => (callTime(b) ?? -Infinity) - (callTime(a) ?? -Infinity))[0];
         const partsPending = customerParts.some((part) => part.cr5c8_status !== DELIVERED_STATUS);
         const incomplete = data.errors.length > 0 || data.partial.length > 0;
-        const generateDraft = () => {
+        const copyDraft = async (body: string, note: string) => {
+        try {
+            await navigator.clipboard.writeText(body);
+            setCopied(note);
+        } catch {
+            setCopied('Copy was blocked by the browser. Select the text and copy it manually.');
+        }
+    };
+    const generateDraft = () => {
             const result = buildCustomerStatus({
                 customerId: selected.customerId, customerName: selected.customer,
                 orders: snapshot.workOrders.rows, bookings: snapshot.bookings.rows, statuses: snapshot.bookingStatuses.rows,
@@ -1273,7 +1293,19 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
             {isProtectedWorkOrder(selected.order) && <>
                 <div><Button appearance="primary" onClick={generateDraft}>Draft customer update</Button></div>
                 {draft?.workOrderId === selected.id && <>
-                    <Textarea className={styles.textArea} textarea={{ className: styles.textAreaInner }} rows={draftRows(draft.body)} value={draft.body} onChange={(_, value) => setDraft({ workOrderId: selected.id, body: value.value })} aria-label="Editable customer update draft" />
+                    <Textarea className={styles.textArea} textarea={{ className: styles.textAreaInner }} rows={draftRows(draft.body)} value={draft.body} onChange={(_, value) => { setDraft({ workOrderId: selected.id, body: value.value }); setReviewed(false); setCopied(''); }} aria-label="Editable customer update draft" />
+                    <Checkbox checked={reviewed} onChange={(_, value) => { setReviewed(!!value.checked); setCopied(''); }} label="I have reviewed this update" />
+                    <div className={styles.actionRow}>
+                        <Button appearance="primary" disabled={!reviewed} onClick={() => copyDraft(draft.body, 'Copied to the clipboard.')}>Copy update</Button>
+                        {(() => {
+                            const link = mailtoLink(`Update on WO ${selected.label}`, draft.body);
+                            return link
+                                ? <a className={`${styles.linkButton} ${reviewed ? '' : styles.linkDisabled}`} href={reviewed ? link : undefined} aria-disabled={!reviewed}>Open in Outlook ↗</a>
+                                : <Button appearance="secondary" disabled={!reviewed} onClick={() => copyDraft(draft.body, 'Draft is too long for an email link, so it was copied. Paste it into a new email.')}>Copy for email</Button>;
+                        })()}
+                        <Button appearance="subtle" onClick={() => setDrawerTab('recover')}>Check cover in Recover</Button>
+                    </div>
+                    <div role="status" className={styles.small}>{copied || (reviewed ? '' : 'Tick “reviewed” to copy or email the update.')}</div>
                     <Text className={styles.small}>Draft built from recorded data, not AI-generated. Based on: appointment, parts, latest call and risks. Review and edit before sending; nothing is sent from this page.</Text>
                 </>}
             </>}
