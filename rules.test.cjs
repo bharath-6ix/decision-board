@@ -520,7 +520,8 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     assert.equal(outlook().props.href, undefined, 'Outlook link waits for review');
     await renderer.act(async () => { box.props.onChange({}, { checked: true }); });
     assert.equal(copyButton().props.disabled, false);
-    assert.match(outlook().props.href, /^mailto:\?subject=Update%20on%20WO%2000007&body=/);
+    assert.ok(rules.emailFormLink('https://x/main.aspx?appid=a', 'id', '00007', 's', draft.props.value), 'The real WO 00007 draft fits in the email link');
+  assert.match(outlook().props.href, /^mailto:\?subject=Update%20on%20WO%2000007&body=/);
     assert.equal(decodeURIComponent(outlook().props.href.split('&body=')[1]), draft.props.value);
     await renderer.act(async () => { draft.props.onChange({}, { value: draft.props.value + ' edited' }); });
     assert.equal(copyButton().props.disabled, true, 'Editing the text requires a new review');
@@ -684,4 +685,16 @@ test('accessibility polish: skip link, live count, keyboard rows, reduced motion
 test('mailto link is built for short drafts and skipped for long ones', () => {
   assert.equal(rules.mailtoLink('A b', 'x & y'), 'mailto:?subject=A%20b&body=x%20%26%20y');
   assert.equal(rules.mailtoLink('s', 'x'.repeat(rules.MAILTO_BODY_LIMIT + 1)), null);
+});
+
+test('email form link pre-fills subject, body and regarding work order, and is skipped when too long', () => {
+  const base = 'https://org.crm.dynamics.com/main.aspx?appid=abc';
+  const link = rules.emailFormLink(base, '923218e5-3e7d-4db6-9dfb-9fb599914f62', '00007', 'Update on WO 00007', 'Line 1\nLine 2');
+  assert.ok(link.startsWith(base + '&pagetype=entityrecord&etn=email&extraqs='));
+  const params = new URLSearchParams(decodeURIComponent(link.split('extraqs=')[1]));
+  assert.equal(params.get('subject'), 'Update on WO 00007');
+  assert.equal(params.get('description'), 'Line 1<br>Line 2');
+  assert.equal(params.get('regardingobjectid'), '923218e5-3e7d-4db6-9dfb-9fb599914f62');
+  assert.equal(params.get('regardingobjecttype'), 'msdyn_workorder');
+  assert.equal(rules.emailFormLink(base, 'id', '1', 's', 'x'.repeat(8000)), null);
 });

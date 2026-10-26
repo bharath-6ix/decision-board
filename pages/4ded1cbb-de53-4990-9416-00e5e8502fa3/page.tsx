@@ -156,6 +156,21 @@ export function mailtoLink(subject: string, body: string): string | null {
     return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+// New Email form linked to the work order, pre-filled through the documented extraqs defaults. Null when the link would be too long.
+export const EMAIL_LINK_LIMIT = 7500;
+export function emailFormLink(baseUrl: string, workOrderId: string, workOrderLabel: string, subject: string, body: string): string | null {
+    const html = body.replace(/\r?\n/g, '<br>');
+    const defaults = [
+        `subject=${encodeURIComponent(subject)}`,
+        `description=${encodeURIComponent(html)}`,
+        `regardingobjectid=${workOrderId}`,
+        `regardingobjectidname=${encodeURIComponent(`WO ${workOrderLabel}`)}`,
+        'regardingobjecttype=msdyn_workorder',
+    ].join('&');
+    const link = `${baseUrl}&pagetype=entityrecord&etn=email&extraqs=${encodeURIComponent(defaults)}`;
+    return link.length > EMAIL_LINK_LIMIT ? null : link;
+}
+
 // Rows needed to show the whole draft in the side panel (about 36 characters per line), so no text is hidden behind a scrollbar.
 export function draftRows(body: string): number {
     const lines = body.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 36)), 0);
@@ -1296,7 +1311,16 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                     <Textarea className={styles.textArea} textarea={{ className: styles.textAreaInner }} rows={draftRows(draft.body)} value={draft.body} onChange={(_, value) => { setDraft({ workOrderId: selected.id, body: value.value }); setReviewed(false); setCopied(''); }} aria-label="Editable customer update draft" />
                     <Checkbox checked={reviewed} onChange={(_, value) => { setReviewed(!!value.checked); setCopied(''); }} label="I have reviewed this update" />
                     <div className={styles.actionRow}>
-                        <Button appearance="primary" disabled={!reviewed} onClick={() => copyDraft(draft.body, 'Copied to the clipboard.')}>Copy update</Button>
+                        <Button appearance="primary" disabled={!reviewed} onClick={() => {
+                            const form = emailFormLink(fieldServiceUrl, selected.id, selected.label, `Update on WO ${selected.label}`, draft.body);
+                            if (form) {
+                                copyDraft(draft.body, 'Copied. A new email linked to this work order opened in Field Service; save it to add it to the Timeline.');
+                                window.open?.(form, '_blank', 'noopener');
+                            } else {
+                                copyDraft(draft.body, 'Copied. The draft is too long to pre-fill, so the work order opened: paste it into the Timeline email.');
+                                window.open?.(`${fieldServiceUrl}&pagetype=entityrecord&etn=msdyn_workorder&id=${selected.id}`, '_blank', 'noopener');
+                            }
+                        }}>Copy update</Button>
                         {(() => {
                             const link = mailtoLink(`Update on WO ${selected.label}`, draft.body);
                             return link
