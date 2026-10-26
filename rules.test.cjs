@@ -656,3 +656,15 @@ test('app shell theme packages the correct logo and accessible header states', (
     assert.ok((values[1] + 0.05) / (values[0] + 0.05) >= 4.5, `Header ${state || 'rest'} contrast`);
   }
 });
+
+test('accessibility polish: skip link, live count, keyboard rows, reduced motion, forced colors, empty-state action', () => {
+  assert.match(source, /Skip to work queue/);
+  assert.match(source, /aria-live="polite"[^>]*>\{visibleRows\.length\} of \{queue\.length\} work orders shown/);
+  assert.match(source, /ArrowDown/);
+  assert.match(source, /ArrowUp/);
+  assert.match(source, /tabIndex=\{0\} onClick=\{\(\) => openRow/);
+  assert.match(source, /prefers-reduced-motion: reduce/);
+  assert.match(source, /forced-colors: active/);
+  assert.match(source, /Show all work orders/);
+  assert.match(source, /not AI-generated\. Based on: appointment, parts, latest call and risks/);
+});

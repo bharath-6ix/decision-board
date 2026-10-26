@@ -827,6 +827,13 @@ function stylesForPage() {
         divider: { color: tokens.colorNeutralStroke1 },
         heading: { margin: 0, color: tokens.colorNeutralForeground1 },
         spacer: { flexGrow: 1 },
+        srOnly: { position: 'absolute', width: '1px', height: '1px', overflowX: 'hidden', overflowY: 'hidden', whiteSpace: 'nowrap', clip: 'rect(0, 0, 0, 0)' },
+        skipLink: {
+            position: 'absolute', left: '-9999px', top: '8px', zIndex: 10, padding: '6px 12px', cursor: 'pointer',
+            backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorNeutralForeground1,
+            border: `2px solid ${tokens.colorStrokeFocus2}`, borderRadius: tokens.borderRadiusMedium, font: 'inherit',
+            ':focus': { left: '8px' },
+        },
         linkButton: {
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorNeutralForeground1,
@@ -860,6 +867,7 @@ function stylesForPage() {
             position: 'absolute', top: '1px', left: '1px', width: '0.7rem', height: '0.7rem',
             borderRadius: tokens.borderRadiusCircular,
             transitionProperty: 'transform', transitionDuration: '0.15s',
+            '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0s' },
         },
         switchThumbOff: { backgroundColor: tokens.colorNeutralForeground2 },
         switchThumbOn: { transform: 'translateX(1rem)', backgroundColor: tokens.colorBrandBackground },
@@ -936,9 +944,11 @@ function stylesForPage() {
         sortActive: { color: tokens.colorBrandForeground1 },
         tr: {
             cursor: 'pointer',
+            ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '-2px' },
             ':hover': { backgroundColor: tokens.colorNeutralBackground1Hover },
         },
         trSelected: {
+            '@media (forced-colors: active)': { outline: '2px solid Highlight', outlineOffset: '-2px' },
             backgroundColor: tokens.colorBrandBackground2,
             boxShadow: `inset 3px 0 0 ${tokens.colorBrandStroke1}`,
             ':hover': { backgroundColor: tokens.colorBrandBackground2Hover },
@@ -953,6 +963,7 @@ function stylesForPage() {
         pill: {
             display: 'inline-flex', alignItems: 'center', borderRadius: tokens.borderRadiusCircular,
             padding: '1px 8px', fontWeight: 600, fontSize: '0.78rem', whiteSpace: 'nowrap',
+            '@media (forced-colors: active)': { border: '1px solid CanvasText' },
             backgroundColor: tokens.colorNeutralBackground3, color: tokens.colorNeutralForeground2,
         },
         pillHigh: { backgroundColor: tokens.colorStatusDangerBackground1, color: tokens.colorStatusDangerForeground1 },
@@ -1196,6 +1207,12 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         setSort((current) => !current || current.key !== key ? { key, direction: 'asc' }
             : current.direction === 'asc' ? { key, direction: 'desc' } : null);
     };
+    const rowKeyDown = (id: string) => (event: { key: string; target: unknown; currentTarget: { nextElementSibling: unknown; previousElementSibling: unknown }; preventDefault: () => void }) => {
+        const focusRow = (row: unknown) => { (row as { focus?: () => void } | null)?.focus?.(); };
+        if (event.key === 'ArrowDown') { event.preventDefault(); focusRow(event.currentTarget.nextElementSibling); }
+        else if (event.key === 'ArrowUp') { event.preventDefault(); focusRow(event.currentTarget.previousElementSibling); }
+        else if ((event.key === 'Enter' || event.key === ' ') && event.target === event.currentTarget) { event.preventDefault(); openRow(id); }
+    };
     const openRow = (id: string) => { setSelectedId(id); setDrawerTab('status'); setDraft(null); };
     const priorityStyle = (color: string) => priorityPillStyle(color, dark);
     useLayoutEffect(() => {
@@ -1257,7 +1274,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                 <div><Button appearance="primary" onClick={generateDraft}>Draft customer update</Button></div>
                 {draft?.workOrderId === selected.id && <>
                     <Textarea className={styles.textArea} textarea={{ className: styles.textAreaInner }} rows={draftRows(draft.body)} value={draft.body} onChange={(_, value) => setDraft({ workOrderId: selected.id, body: value.value })} aria-label="Editable customer update draft" />
-                    <Text className={styles.small}>Evidence-based draft, not AI-generated. Review before sending; nothing is sent from this page.</Text>
+                    <Text className={styles.small}>Draft built from recorded data, not AI-generated. Based on: appointment, parts, latest call and risks. Review and edit before sending; nothing is sent from this page.</Text>
                 </>}
             </>}
         </>;
@@ -1296,6 +1313,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     return (
         <FluentProvider theme={dark ? amoledTheme : webLightTheme} data-decision-board-root="">
         <main className={styles.root}>
+            <button type="button" className={styles.skipLink} onClick={() => document.getElementById?.('decision-board-queue')?.focus()}>Skip to work queue</button>
             <header className={styles.masthead}>
                 <div className={styles.brand}>
                     <img className={styles.logo} src={dark ? quisitiveLogoDark : quisitiveLogo} alt="Quisitive" />
@@ -1315,9 +1333,9 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
             <div className={styles.body}>
                 <div className={styles.main}>
                     {data.errors.length > 0 && <div role="alert" className={styles.error}>
-                        <Text weight="semibold">Some source datasets could not be read.</Text>
+                        <Text weight="semibold">Some data could not be loaded.</Text>
                         <ul>{data.errors.map((error) => <li key={error}>{error}</li>)}</ul>
-                        <Button appearance="secondary" onClick={invalidateAndRefresh}>Retry source reads</Button>
+                        <Button appearance="secondary" onClick={invalidateAndRefresh}>Try again</Button>
                     </div>}
                     {data.partial.length > 0 && <div role="status" className={styles.warning}>Partial results: pagination could not be completed for {data.partial.join(', ')}. Do not treat totals as complete.</div>}
                     {data.loading && !snapshot && <div className={styles.empty}><Spinner label="Loading work orders…" /></div>}
@@ -1341,7 +1359,8 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                             <Text className={styles.small}>{visibleRows.length} of {queue.length} · {sort ? `sorted by ${SORT_COLUMNS.find((column) => column.key === sort.key)?.label} (${sort.direction === 'asc' ? 'ascending' : 'descending'})` : 'ranked by priority, then due time'}</Text>
                             {sort && <Button appearance="transparent" size="small" onClick={() => setSort(null)}>Reset to ranked</Button>}
                         </div>
-                        <div className={styles.card}>
+                        <div className={styles.card} id="decision-board-queue" tabIndex={-1}>
+                            <div role="status" aria-live="polite" className={styles.srOnly}>{visibleRows.length} of {queue.length} work orders shown</div>
                             <table className={styles.table}>
                                 <thead>
                                     <tr>
@@ -1360,7 +1379,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                 </thead>
                                 <tbody>
                                     {visibleRows.map((row, index) => <tr key={row.id} className={`${styles.tr} ${selectedId === row.id ? styles.trSelected : ''}`}
-                                        aria-selected={selectedId === row.id} onClick={() => openRow(row.id)}>
+                                        aria-selected={selectedId === row.id} tabIndex={0} onClick={() => openRow(row.id)} onKeyDown={rowKeyDown(row.id)}>
                                         <td className={`${styles.td} ${styles.rank}`}>{index + 1}</td>
                                         <td className={styles.td}>
                                             <button type="button" className={styles.woButton} onClick={(event) => { event.stopPropagation(); openRow(row.id); }}>WO {row.label}</button>
@@ -1373,7 +1392,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                     </tr>)}
                                 </tbody>
                             </table>
-                            {visibleRows.length === 0 && <div className={styles.empty}>{queue.length === 0 ? 'No unscheduled work orders were found.' : 'No work orders match this filter.'}</div>}
+                            {visibleRows.length === 0 && <div className={styles.empty}>{queue.length === 0 ? 'No unscheduled work orders were found.' : 'No work orders match this filter.'}{queue.length > 0 && <div><Button appearance="secondary" onClick={() => setFilter('all')}>Show all work orders</Button></div>}</div>}
                         </div>
                         <Text className={styles.small}>Select a work order for customer status and cover options. Press Esc to close.</Text>
                     </>}
