@@ -479,7 +479,7 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     assert.doesNotMatch(flat(view.toJSON()), /Simulation on/);
     await click(boardTab('Territories'));
     assert.match(flat(view.toJSON()), /Where the work is/);
-    assert.match(flat(view.toJSON()), /Schematic only, no street map|No job locations are recorded/);
+    assert.match(flat(view.toJSON()), /OpenStreetMap contributors|No job locations are recorded/);
     await click(boardTab('Queue'));
     assert.equal(rowLabels().length, 12);
 
@@ -778,6 +778,12 @@ test('map dots merge same-address jobs, use the top priority colour and skip job
   for (const dot of result.dots) assert.ok(dot.x >= 0 && dot.x <= 600 && dot.y >= 0 && dot.y <= 300, 'Dots stay inside the map');
   const single = rules.mapDots([job('1', 43.65, -79.40, 0, 'A4262C')], 600, 300);
   assert.deepEqual([single.dots[0].x, single.dots[0].y], [300, 150], 'A lone job is centred');
+  assert.ok(result.zoom >= 1 && result.zoom <= 13, 'Zoom is a valid street-map level');
+  assert.ok(result.tiles.length > 0, 'Street-map tiles are laid out behind the jobs');
+  for (const tile of result.tiles) assert.match(tile.url, /^https:\/\/tile\.openstreetmap\.org\/\d+\/\d+\/\d+\.png$/);
+  for (const dot of result.dots) {
+    assert.ok(result.tiles.some(tile => dot.x >= tile.x && dot.x < tile.x + 256 && dot.y >= tile.y && dot.y < tile.y + 256), 'Every job sits on a map tile');
+  }
 });
 
 test('customer timeline orders calls, parts and the promise, with undated parts last', () => {

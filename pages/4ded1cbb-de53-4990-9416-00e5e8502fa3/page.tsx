@@ -879,9 +879,17 @@ export function groupByTerritory(
 }
 
 export type MapDot = { key: string; x: number; y: number; count: number; color: string; labels: string[] };
+export type MapTile = { key: string; url: string; x: number; y: number };
 
-// Schematic map: places jobs by latitude and longitude on a flat canvas, with no street map behind it.
-export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priorityColor: string; priorityRank: number }>, width: number, height: number): { dots: MapDot[]; missing: number } {
+const TILE_SIZE = 256;
+function mercator(lat: number, lon: number, zoom: number): { x: number; y: number } {
+    const scale = TILE_SIZE * Math.pow(2, zoom);
+    const sin = Math.sin((Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI) / 180);
+    return { x: ((lon + 180) / 360) * scale, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale };
+}
+
+// Places jobs on a street map: picks a zoom that fits them all, lays out OpenStreetMap tiles behind them and projects each job with the same maths.
+export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priorityColor: string; priorityRank: number }>, width: number, height: number): { dots: MapDot[]; missing: number; zoom: number; tiles: MapTile[] } {
     const points = new Map<string, { lat: number; lon: number; rows: typeof rows }>();
     let missing = 0;
     for (const row of rows) {
@@ -894,27 +902,39 @@ export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priori
         points.set(key, entry);
     }
     const list = Array.from(points.entries());
-    if (list.length === 0) return { dots: [], missing };
+    if (list.length === 0) return { dots: [], missing, zoom: 0, tiles: [] };
     const pad = 40;
     const lats = list.map(([, entry]) => entry.lat);
     const lons = list.map(([, entry]) => entry.lon);
-    const meanLat = lats.reduce((sum, value) => sum + value, 0) / lats.length;
-    const flatten = Math.cos((meanLat * Math.PI) / 180);
-    const spanX = (Math.max(...lons) - Math.min(...lons)) * flatten;
-    const spanY = Math.max(...lats) - Math.min(...lats);
-    const scale = Math.min(spanX > 0 ? (width - 2 * pad) / spanX : Infinity, spanY > 0 ? (height - 2 * pad) / spanY : Infinity);
-    const unit = Number.isFinite(scale) ? scale : 0;
-    const offsetX = (width - spanX * unit) / 2;
-    const offsetY = (height - spanY * unit) / 2;
+    const minLat = Math.min(...lats);
+    const maxLat = Math.max(...lats);
+    const minLon = Math.min(...lons);
+    const maxLon = Math.max(...lons);
+    let zoom = 1;
+    for (let candidate = 13; candidate >= 1; candidate -= 1) {
+        const topLeft = mercator(maxLat, minLon, candidate);
+        const bottomRight = mercator(minLat, maxLon, candidate);
+        if (bottomRight.x - topLeft.x <= width - 2 * pad && bottomRight.y - topLeft.y <= height - 2 * pad) { zoom = candidate; break; }
+    }
+    const topLeft = mercator(maxLat, minLon, zoom);
+    const bottomRight = mercator(minLat, maxLon, zoom);
+    const originX = (topLeft.x + bottomRight.x) / 2 - width / 2;
+    const originY = (topLeft.y + bottomRight.y) / 2 - height / 2;
     const dots = list.map(([key, entry]): MapDot => {
         const top = [...entry.rows].sort((a, b) => a.priorityRank - b.priorityRank)[0];
-        return {
-            key, count: entry.rows.length, color: top.priorityColor, labels: entry.rows.map((row) => `WO ${row.label}`),
-            x: offsetX + (entry.lon - Math.min(...lons)) * flatten * unit,
-            y: offsetY + (Math.max(...lats) - entry.lat) * unit,
-        };
+        const point = mercator(entry.lat, entry.lon, zoom);
+        return { key, count: entry.rows.length, color: top.priorityColor, labels: entry.rows.map((row) => `WO ${row.label}`), x: point.x - originX, y: point.y - originY };
     });
-    return { dots, missing };
+    const tiles: MapTile[] = [];
+    const count = Math.pow(2, zoom);
+    for (let tileX = Math.floor(originX / TILE_SIZE); tileX <= Math.floor((originX + width) / TILE_SIZE); tileX += 1) {
+        for (let tileY = Math.floor(originY / TILE_SIZE); tileY <= Math.floor((originY + height) / TILE_SIZE); tileY += 1) {
+            if (tileY < 0 || tileY >= count) continue;
+            const wrapped = ((tileX % count) + count) % count;
+            tiles.push({ key: `${zoom}/${tileX}/${tileY}`, url: `https://tile.openstreetmap.org/${zoom}/${wrapped}/${tileY}.png`, x: tileX * TILE_SIZE - originX, y: tileY * TILE_SIZE - originY });
+        }
+    }
+    return { dots, missing, zoom, tiles };
 }
 
 export type TimelineEvent = { when: number | null; whenLabel: string; kind: 'call' | 'parts' | 'due'; title: string; detail: string };
@@ -1691,8 +1711,9 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                             <div className={`${styles.card} ${styles.panel}`}>
                                 <Text as="h2" size={400} weight="semibold">Where the work is</Text>
                                 {mapView.dots.length === 0 ? <Text className={styles.small}>No job locations are recorded.</Text>
-                                    : <svg viewBox="0 0 600 300" className={styles.map} role="img" aria-label={`Schematic map of ${queue.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
+                                    : <svg viewBox="0 0 600 300" className={styles.map} role="img" aria-label={`Map of ${queue.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
                                         <rect x="0" y="0" width="600" height="300" rx="8" className={styles.mapBase} />
+                                        {mapView.tiles.map((tile) => <image key={tile.key} href={tile.url} x={tile.x} y={tile.y} width="256" height="256" />)}
                                         {mapView.dots.map((dot) => {
                                             const color = /^[0-9a-f]{6}$/i.test(dot.color) ? `#${dot.color}` : 'gray';
                                             return <g key={dot.key}>
@@ -1703,7 +1724,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                         })}
                                     </svg>}
                                 <Text className={styles.small}>Data check: {queue.length} jobs loaded, {queue.length - mapView.missing} with coordinates, {snapshot.territories?.rows.length ?? 0} territories loaded.</Text>
-                                <Text className={styles.small}>Schematic only, no street map. Dot size is the number of jobs at the same address; colour is the highest priority there.{mapView.missing > 0 ? ` ${mapView.missing} jobs have no coordinates and are not drawn.` : ''}</Text>
+                                <Text className={styles.small}>Map tiles © OpenStreetMap contributors. Dot size is the number of jobs at the same address; colour is the highest priority there.{mapView.missing > 0 ? ` ${mapView.missing} jobs have no coordinates and are not drawn.` : ''}</Text>
                             </div>
                             <div className={styles.territoryGrid}>
                                 {territoryGroups.map((group) => <div key={group.id || 'none'} className={styles.territoryCard}>
