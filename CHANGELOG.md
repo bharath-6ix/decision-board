@@ -3,6 +3,11 @@
 All notable changes to Decision Board are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/): patch for fixes, minor for features, major for breaking changes.
 
+## [Unreleased]
+
+### Added
+- Press a map dot to expand it: the jobs at that address fan out as small pins and a list card shows each job. Works with mouse, touch and keyboard (Enter or Space); Esc, the close button, panning, zooming or choosing another tile collapse it.
+
 ## [3.0.0] - 2026-10-30
 
 ### Added

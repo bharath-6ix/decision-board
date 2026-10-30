@@ -878,7 +878,7 @@ export function groupByTerritory(
     return groups.filter((group) => group.jobs > 0 || group.id).sort((a, b) => b.jobs - a.jobs || a.name.localeCompare(b.name));
 }
 
-export type MapDot = { key: string; x: number; y: number; count: number; color: string; labels: string[] };
+export type MapDot = { key: string; x: number; y: number; count: number; color: string; labels: string[]; ids: string[] };
 export type MapTile = { key: string; url: string; x: number; y: number };
 export type MapView = { zoom: number; lat: number; lon: number };
 export type MapSource = 'azure' | 'osm';
@@ -962,7 +962,7 @@ export function mapScene(
     const dots = list.map(([pointKey, entry]): MapDot => {
         const top = [...entry.rows].sort((a, b) => a.priorityRank - b.priorityRank)[0];
         const point = mercator(entry.lat, entry.lon, view.zoom);
-        return { key: pointKey, count: entry.rows.length, color: top.priorityColor, labels: entry.rows.map((row) => `WO ${row.label}`), x: point.x - originX, y: point.y - originY };
+        return { key: pointKey, count: entry.rows.length, color: top.priorityColor, labels: entry.rows.map((row) => `WO ${row.label}`), ids: entry.rows.map((row) => lookupId(row.order.msdyn_workorderid)), x: point.x - originX, y: point.y - originY };
     });
     const tiles: MapTile[] = [];
     const count = Math.pow(2, view.zoom);
@@ -974,6 +974,21 @@ export function mapScene(
         }
     }
     return { dots, missing, zoom: view.zoom, tiles, view, fit };
+}
+
+// Positions for the small pins that a pressed dot fans out into: evenly spaced on a ring, starting at the top and going clockwise, kept inside the map.
+export function fanOut(centre: { x: number; y: number }, count: number, width: number, height: number): Array<{ x: number; y: number }> {
+    const radius = Math.max(34, 18 + count * 5);
+    const margin = 14;
+    const points: Array<{ x: number; y: number }> = [];
+    for (let index = 0; index < count; index += 1) {
+        const angle = -Math.PI / 2 + (2 * Math.PI * index) / count;
+        points.push({
+            x: Math.max(margin, Math.min(width - margin, centre.x + radius * Math.cos(angle))),
+            y: Math.max(margin, Math.min(height - margin, centre.y + radius * Math.sin(angle))),
+        });
+    }
+    return points;
 }
 
 export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priorityColor: string; priorityRank: number }>, width: number, height: number) {
@@ -1050,6 +1065,16 @@ function stylesForPage() {
             ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px' },
         },
         mapBase: { fill: tokens.colorNeutralBackground3 },
+        mapBox: { position: 'relative', width: '100%', maxWidth: '44rem', marginLeft: 'auto', marginRight: 'auto' },
+        mapDot: { cursor: 'pointer', ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px' } },
+        mapPinText: { fill: tokens.colorNeutralForegroundOnBrand, fontWeight: 700, fontSize: '8px', pointerEvents: 'none' },
+        mapCard: {
+            position: 'absolute', zIndex: 2, width: '17rem', maxWidth: '60%', maxHeight: '90%', overflowY: 'auto', boxSizing: 'border-box',
+            display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXS, padding: tokens.spacingHorizontalM,
+            backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorNeutralForeground1,
+            border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge, boxShadow: tokens.shadow16,
+        },
+        mapCardRow: { display: 'flex', flexDirection: 'column', gap: '2px', paddingTop: tokens.spacingVerticalXS, borderTop: `1px solid ${tokens.colorNeutralStroke2}` },
         mapText: { fill: tokens.colorNeutralForegroundOnBrand, fontWeight: 700, fontSize: '12px' },
         territoryGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))', gap: tokens.spacingHorizontalM },
         territoryCard: {
@@ -1314,6 +1339,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     const [simOutId, setSimOutId] = useState('');
     const [mapCamera, setMapCamera] = useState<MapView | null>(null);
     const mapDrag = useRef<{ x: number; y: number } | null>(null);
+    const [openDot, setOpenDot] = useState('');
     const [reviewed, setReviewed] = useState(false);
     const [copied, setCopied] = useState('');
     const [dark, setDark] = useState<boolean>(() => readStoredTheme());
@@ -1400,8 +1426,8 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     }, [queue, filter, sort]);
     const territoryGroups = useMemo(() => snapshot ? groupByTerritory(visibleRows, snapshot.territories?.rows ?? [], snapshot.resourceTerritories.rows) : [], [snapshot, visibleRows]);
     const mapView = useMemo(() => mapScene(visibleRows, 600, 300, mapCamera, MAP_SOURCE, AZURE_MAPS_KEY), [visibleRows, mapCamera]);
-    const moveMap = (moveX: number, moveY: number) => { if (mapView.view) setMapCamera(panView(mapView.view, moveX, moveY)); };
-    const zoomMap = (delta: number) => { if (mapView.view) setMapCamera(zoomView(mapView.view, delta)); };
+    const moveMap = (moveX: number, moveY: number) => { if (mapView.view) { setOpenDot(''); setMapCamera(panView(mapView.view, moveX, moveY)); } };
+    const zoomMap = (delta: number) => { if (mapView.view) { setOpenDot(''); setMapCamera(zoomView(mapView.view, delta)); } };
     const mapPointerDown = (event: { clientX: number; clientY: number; pointerId: number; currentTarget: SVGSVGElement }) => {
         mapDrag.current = { x: event.clientX, y: event.clientY };
         event.currentTarget.setPointerCapture?.(event.pointerId);
@@ -1421,7 +1447,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         if (moves[event.key]) { event.preventDefault(); moveMap(moves[event.key][0], moves[event.key][1]); }
         else if (event.key === '+' || event.key === '=') { event.preventDefault(); zoomMap(1); }
         else if (event.key === '-') { event.preventDefault(); zoomMap(-1); }
-        else if (event.key === '0') { event.preventDefault(); setMapCamera(null); }
+        else if (event.key === '0') { event.preventDefault(); setOpenDot(''); setMapCamera(null); }
     };
     const selected = useMemo(() => queue.find((row) => row.id === selectedId) ?? null, [queue, selectedId]);
     const queueById = useMemo(() => new Map(queue.map((row) => [row.id, row] as const)), [queue]);
@@ -1466,6 +1492,13 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         return coverageFor({ order: selected.order, absentResourceId: '', snapshot, required: requiredState.skills })
             .candidates.filter((candidate) => candidate.classification !== 'excluded').length;
     }, [snapshot, selected, requiredState]);
+
+    useEffect(() => {
+        if (!openDot) return undefined;
+        const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpenDot(''); };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [openDot]);
 
     useEffect(() => {
         if (!selectedId) return undefined;
@@ -1678,7 +1711,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                 { key: 'high', label: 'High priority', note: 'handle first', value: counts.high },
                                 { key: 'attention', label: 'Needs attention', note: 'parts pending or past due', value: counts.attention },
                             ] as const).map((item) => <button type="button" key={item.key} aria-pressed={filter === item.key}
-                                className={`${styles.kpi} ${filter === item.key ? styles.kpiActive : ''}`} onClick={() => { setFilter(item.key); setMapCamera(null); if (view === 'whatif') setView('queue'); }}>
+                                className={`${styles.kpi} ${filter === item.key ? styles.kpiActive : ''}`} onClick={() => { setFilter(item.key); setMapCamera(null); setOpenDot(''); if (view === 'whatif') setView('queue'); }}>
                                 <span className={styles.kpiValue}>{item.value}</span>
                                 <span className={styles.kpiLabel}>{item.label}</span>
                                 <span className={styles.small}>{item.note}</span>
@@ -1785,22 +1818,69 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                 {mapView.dots.length > 0 && <div className={styles.actionRow} role="group" aria-label="Map controls">
                                     <Button size="small" aria-label="Zoom in" onClick={() => zoomMap(1)}>+</Button>
                                     <Button size="small" aria-label="Zoom out" onClick={() => zoomMap(-1)}>−</Button>
-                                    <Button size="small" appearance="secondary" onClick={() => setMapCamera(null)}>Fit all jobs</Button>
-                                    <Text className={styles.small}>Drag to pan. Click the map and use the arrow keys, + and −.</Text>
+                                    <Button size="small" appearance="secondary" onClick={() => { setOpenDot(''); setMapCamera(null); }}>Fit all jobs</Button>
+                                    <Text className={styles.small}>Drag to pan. Press a dot to see its jobs. Click the map and use the arrow keys, + and −.</Text>
                                 </div>}
                                 {mapView.dots.length === 0 ? <Text className={styles.small}>{visibleRows.length === 0 ? 'No work orders match this filter.' : 'No job locations are recorded.'}</Text>
-                                    : <svg viewBox="0 0 600 300" className={styles.map} role="img" tabIndex={0} onKeyDown={mapKeyDown} onPointerDown={mapPointerDown} onPointerMove={mapPointerMove} onPointerUp={mapPointerEnd} onPointerCancel={mapPointerEnd} onDoubleClick={() => zoomMap(1)} aria-label={`Map of ${visibleRows.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
+                                    : <div className={styles.mapBox}>
+                                    <svg viewBox="0 0 600 300" className={styles.map} role="img" tabIndex={0} onKeyDown={mapKeyDown} onPointerDown={mapPointerDown} onPointerMove={mapPointerMove} onPointerUp={mapPointerEnd} onPointerCancel={mapPointerEnd} onDoubleClick={() => zoomMap(1)} onClick={() => setOpenDot('')} aria-label={`Map of ${visibleRows.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
                                         <rect x="0" y="0" width="600" height="300" rx="8" className={styles.mapBase} />
                                         {mapView.tiles.map((tile) => <image key={tile.key} href={tile.url} x={tile.x} y={tile.y} width="256" height="256" />)}
                                         {mapView.dots.map((dot) => {
                                             const color = /^[0-9a-f]{6}$/i.test(dot.color) ? `#${dot.color}` : 'gray';
+                                            const open = openDot === dot.key;
+                                            const toggle = () => setOpenDot(open ? '' : dot.key);
+                                            const fan = open && dot.count > 1 ? fanOut(dot, dot.count, 600, 300) : [];
                                             return <g key={dot.key}>
-                                                <title>{`${dot.count} ${dot.count === 1 ? 'job' : 'jobs'}: ${dot.labels.join(', ')}`}</title>
-                                                <circle cx={dot.x} cy={dot.y} r={Math.min(26, 10 + dot.count * 3)} style={{ fill: color, stroke: 'white', strokeWidth: 2 }} />
-                                                <text x={dot.x} y={dot.y + 4} textAnchor="middle" className={styles.mapText}>{dot.count}</text>
+                                                <g role="button" tabIndex={0} aria-expanded={open} className={styles.mapDot}
+                                                    aria-label={`${dot.count} ${dot.count === 1 ? 'job' : 'jobs'} at this location, press to ${open ? 'collapse' : 'expand'}`}
+                                                    onPointerDown={(event) => event.stopPropagation()} onDoubleClick={(event) => event.stopPropagation()}
+                                                    onClick={(event) => { event.stopPropagation(); toggle(); }}
+                                                    onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); toggle(); } }}>
+                                                    <title>{`${dot.count} ${dot.count === 1 ? 'job' : 'jobs'}: ${dot.labels.join(', ')}`}</title>
+                                                    <circle cx={dot.x} cy={dot.y} r={Math.min(26, 10 + dot.count * 3)} style={{ fill: color, stroke: 'white', strokeWidth: 2, opacity: fan.length > 0 ? 0.35 : 1 }} />
+                                                    <text x={dot.x} y={dot.y + 4} textAnchor="middle" className={styles.mapText}>{dot.count}</text>
+                                                </g>
+                                                {fan.map((point, index) => {
+                                                    const job = queueById.get(dot.ids[index]);
+                                                    if (!job) return null;
+                                                    const pinColor = /^[0-9a-f]{6}$/i.test(job.priorityColor) ? `#${job.priorityColor}` : 'gray';
+                                                    return <g key={job.id} role="button" tabIndex={0} className={styles.mapDot} aria-label={`WO ${job.label}, open details`}
+                                                        onPointerDown={(event) => event.stopPropagation()} onDoubleClick={(event) => event.stopPropagation()}
+                                                        onClick={(event) => { event.stopPropagation(); openRow(job.id); }}
+                                                        onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); openRow(job.id); } }}>
+                                                        <title>{`WO ${job.label} · ${job.customer}`}</title>
+                                                        <circle cx={point.x} cy={point.y} r={12} style={{ fill: pinColor, stroke: 'white', strokeWidth: 2 }} />
+                                                        <text x={point.x} y={point.y + 3} textAnchor="middle" className={styles.mapPinText}>{job.label.slice(-3)}</text>
+                                                    </g>;
+                                                })}
                                             </g>;
                                         })}
-                                    </svg>}
+                                    </svg>
+                                    {(() => {
+                                        const dot = mapView.dots.find((entry) => entry.key === openDot);
+                                        if (!dot) return null;
+                                        const jobs = dot.ids.map((id) => queueById.get(id)).filter((job): job is NonNullable<typeof job> => !!job);
+                                        if (jobs.length === 0) return null;
+                                        const top = Math.min(Math.max((dot.y / 300) * 100 - 10, 2), 40);
+                                        const place = dot.x < 300
+                                            ? { left: `calc(${(dot.x / 600) * 100}% + 70px)`, top: `${top}%`, maxHeight: `${98 - top}%` }
+                                            : { right: `calc(${((600 - dot.x) / 600) * 100}% + 70px)`, top: `${top}%`, maxHeight: `${98 - top}%` };
+                                        return <div className={styles.mapCard} role="dialog" aria-label={`${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'} at this address`} style={place}>
+                                            <div className={styles.actionRow}>
+                                                <Text weight="semibold">{jobs.length} {jobs.length === 1 ? 'job' : 'jobs'} at this address</Text>
+                                                <button type="button" className={styles.close} onClick={() => setOpenDot('')} aria-label="Close job list">✕</button>
+                                            </div>
+                                            {jobs.map((job) => <div key={job.id} className={styles.mapCardRow}>
+                                                <div className={styles.actionRow}>
+                                                    <button type="button" className={styles.woButton} onClick={() => openRow(job.id)}>WO {job.label}</button>
+                                                    <span className={styles.pill} style={priorityStyle(job.priorityColor)}>{job.priority}</span>
+                                                </div>
+                                                <div className={styles.small}>{job.customer} · Due {dueLabel(job.deadline)}</div>
+                                            </div>)}
+                                        </div>;
+                                    })()}
+                                    </div>}
                                 <Text className={styles.small}>Map tiles {MAP_CREDIT}. Dot size is the number of jobs at the same address; colour is the highest priority there.{mapView.missing > 0 ? ` ${mapView.missing} jobs have no coordinates and are not drawn.` : ''}</Text>
                             </div>
                             <div className={styles.territoryGrid}>

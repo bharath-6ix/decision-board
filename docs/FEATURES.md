@@ -106,6 +106,10 @@ The **Territories** tab shows a street map with jobs plotted from the work order
 
 ![Territories](screenshots/09-territories.png)
 
+Press a dot on the map to expand it: the jobs at that address fan out as small pins and a list card shows each job (work order, customer, priority, due). Pressing a row or pin opens that job. Press the dot again, Esc, click the map, pan, zoom or choose another tile to collapse.
+
+![Expanded map dot](screenshots/11-map-expanded.png)
+
 ## VIP customer timeline
 
 For the Toronto Design House showroom job, Customer status adds a timeline of the readiness call, each parts order with its expected date and status, and the promise to the customer.

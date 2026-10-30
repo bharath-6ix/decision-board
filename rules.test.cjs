@@ -292,8 +292,10 @@ function demoFixtures() {
   const names = new Map(fixtures.characteristic.map(row => [row.characteristicid, row.name]));
   const skillByOrder = new Map();
   for (const row of fixtures.msdyn_requirementcharacteristic) skillByOrder.set(row._msdyn_workorder_value, names.get(row._msdyn_characteristic_value));
-  fixtures.msdyn_workorder = fixtures.msdyn_workorder.map(row => ({ ...row,
-    cr5c8_requiredskill: row.msdyn_name === '00009' ? '' : skillByOrder.get(row.msdyn_workorderid) ?? '' }));
+  fixtures.msdyn_workorder = fixtures.msdyn_workorder.map((row, index) => ({ ...row,
+    cr5c8_requiredskill: row.msdyn_name === '00009' ? '' : skillByOrder.get(row.msdyn_workorderid) ?? '',
+    // Three jobs share one address so a map dot can hold several jobs.
+    msdyn_latitude: index < 3 ? 43.65 : 43.6 + index * 0.01, msdyn_longitude: index < 3 ? -79.4 : -79.5 + index * 0.01 }));
   const canceled = fixtures.bookingstatus.find(row => row.name === 'Canceled').bookingstatusid;
   fixtures.bookableresourcebooking = fixtures.bookableresourcebooking.map(row => ({ ...row, _bookingstatus_value: canceled }));
   const offsets = { 8: 2, 9: 3, 13: 4 };
@@ -480,7 +482,25 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     await click(boardTab('Territories'));
     assert.match(flat(view.toJSON()), /Where the work is/);
     assert.match(flat(view.toJSON()), /OpenStreetMap contributors|Azure Maps|No job locations are recorded/);
+    const dotButtons = () => view.root.findAll(node => node.props && node.props.role === 'button' && /at this location, press to/.test(String(node.props['aria-label'] || '')));
+    const pinButtons = () => view.root.findAll(node => node.props && node.props.role === 'button' && /, open details$/.test(String(node.props['aria-label'] || '')));
+    const cardText = () => flat(view.root.findAll(node => node.props && node.props.role === 'dialog'));
+    const crowded = () => dotButtons().find(node => /^3 jobs at this location/.test(node.props['aria-label']));
+    assert.ok(crowded(), 'A dot holding three jobs can be pressed');
+    assert.equal(pinButtons().length, 0, 'Nothing is expanded at first');
+    await click(crowded());
+    assert.match(cardText(), /3 jobs at this address/);
+    assert.equal(pinButtons().length, 3, 'The dot fans out into one pin per job');
+    assert.equal(view.root.findAll(node => node.props && node.props.className === 'mapCardRow').length, 3, 'The list card has one row per job');
+    await click(crowded());
+    assert.equal(pinButtons().length, 0, 'Pressing the dot again collapses it');
+    assert.equal(cardText(), '');
+    await renderer.act(async () => { crowded().props.onKeyDown({ key: 'Enter', preventDefault() {}, stopPropagation() {} }); });
+    assert.equal(pinButtons().length, 3, 'Enter expands the dot');
+    await click(pinButtons()[0]);
+    assert.equal(view.root.findAllByType('aside').length, 1, 'Pressing a pin opens that job');
     await click(byText(kpi('High priority')));
+    assert.equal(pinButtons().length, 0, 'Choosing a tile collapses the dot');
     assert.match(flat(view.toJSON()), /Showing 4 of 12 jobs for the selected tile/, 'Territories follows the selected tile');
     const cardJobs = () => view.root.findAll(node => node.props && node.props.className === 'territoryCard').map(node => Number((flat(node).match(/(\d+) jobs? ·/) || [0, 0])[1]));
     assert.equal(cardJobs().reduce((sum, count) => sum + count, 0), 4, 'Territory cards count only the filtered jobs');
@@ -861,4 +881,18 @@ test('map camera: pan and zoom keep pins on the right spots, Azure tiles are bui
   const azure = rules.mapScene(rows, 600, 300, null, 'azure', 'abc 123');
   assert.match(azure.tiles[0].url, /^https:\/\/atlas\.microsoft\.com\/map\/tile\?api-version=2024-04-01&tilesetId=microsoft\.base\.road&zoom=\d+&x=\d+&y=\d+&tileSize=256&subscription-key=abc%20123$/);
   assert.match(source, /AZURE_MAPS_KEY: string = '__AZURE_MAPS_KEY__'/, 'The repository copy holds only a placeholder, never a key');
+});
+
+test('fan out places one pin per job on a ring around the dot and keeps pins inside the map', () => {
+  const pins = rules.fanOut({ x: 300, y: 150 }, 5, 600, 300);
+  assert.equal(pins.length, 5);
+  assert.ok(Math.abs(pins[0].x - 300) < 0.001 && pins[0].y < 150, 'The first pin sits straight above the dot');
+  const radius = Math.hypot(pins[0].x - 300, pins[0].y - 150);
+  for (const pin of pins) assert.ok(Math.abs(Math.hypot(pin.x - 300, pin.y - 150) - radius) < 0.001, 'Pins are evenly spaced on one ring');
+  assert.ok(pins[1].x > 300, 'Pins go clockwise');
+  for (const pin of rules.fanOut({ x: 5, y: 5 }, 8, 600, 300)) assert.ok(pin.x >= 14 && pin.x <= 586 && pin.y >= 14 && pin.y <= 286, 'Pins near an edge are kept on the map');
+  const job = (id, lat, lon) => ({ order: { msdyn_workorderid: id, msdyn_latitude: lat, msdyn_longitude: lon }, label: id, priorityColor: 'EAA300', priorityRank: 1 });
+  const scene = rules.mapScene([job('a', 43.65, -79.4), job('b', 43.65, -79.4), job('c', 43.7, -79.3)], 600, 300, null, 'osm', '');
+  const crowded = scene.dots.find(dot => dot.count === 2);
+  assert.deepEqual(crowded.ids.slice().sort(), ['a', 'b'], 'A dot knows which jobs it holds');
 });
