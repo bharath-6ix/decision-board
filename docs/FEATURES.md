@@ -102,7 +102,7 @@ Four tiles filter the queue: Unscheduled, Emergency, High priority and Needs att
 
 ## Territories
 
-The **Territories** tab shows a street map (OpenStreetMap tiles, no key needed) with jobs plotted from the work order latitude and longitude and a card per territory with jobs, urgent jobs, jobs needing attention and technicians.
+The **Territories** tab shows a street map with jobs plotted from the work order latitude and longitude, with zoom and pan (see [Azure Maps](AZURE_MAPS.md)) and a card per territory with jobs, urgent jobs, jobs needing attention and technicians.
 
 ![Territories](screenshots/09-territories.png)
 

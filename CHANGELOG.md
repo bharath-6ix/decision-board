@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - What if simulator: remove a technician and see which jobs lose cover.
 - Emergency tile.
-- Territories tab with a street map (OpenStreetMap tiles) with jobs plotted, and territory cards. Bing Maps was not used: Microsoft no longer issues new Bing Maps for Enterprise keys; Azure Maps would need a key.
+- Territories tab with a street map (OpenStreetMap tiles) with jobs plotted, and territory cards. Zoom and pan, and optional Azure Maps tiles (see docs/AZURE_MAPS.md). Bing Maps was not used: Microsoft no longer issues new Bing Maps for Enterprise keys; Azure Maps would need a key.
 - VIP customer timeline in Customer status.
 - Keyboard and screen reader support, forced-colors support, draft actions and email form link (from earlier experiments on branches).
 

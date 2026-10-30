@@ -479,7 +479,7 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     assert.doesNotMatch(flat(view.toJSON()), /Simulation on/);
     await click(boardTab('Territories'));
     assert.match(flat(view.toJSON()), /Where the work is/);
-    assert.match(flat(view.toJSON()), /OpenStreetMap contributors|No job locations are recorded/);
+    assert.match(flat(view.toJSON()), /OpenStreetMap contributors|Azure Maps|No job locations are recorded/);
     await click(boardTab('Queue'));
     assert.equal(rowLabels().length, 12);
 
@@ -835,4 +835,24 @@ test('map dots, territory groups and customer ids still work when the page is tr
   } finally {
     if (!hadWindow) delete globalThis.window;
   }
+});
+
+test('map camera: pan and zoom keep pins on the right spots, Azure tiles are built with the key, OpenStreetMap is the fallback', () => {
+  const job = (label, lat, lon) => ({ order: { msdyn_latitude: lat, msdyn_longitude: lon }, label, priorityColor: 'EAA300', priorityRank: 1 });
+  const rows = [job('1', 43.65, -79.40), job('2', 43.66, -79.33)];
+  const fit = rules.mapScene(rows, 600, 300, null, 'osm', '');
+  assert.deepEqual(fit.view, fit.fit, 'Without a camera the map fits all jobs');
+  const zoomed = rules.mapScene(rows, 600, 300, rules.zoomView(fit.view, 1), 'osm', '');
+  assert.equal(zoomed.zoom, fit.zoom + 1);
+  const gap = scene => Math.abs(scene.dots[0].x - scene.dots[1].x);
+  assert.ok(Math.abs(gap(zoomed) - 2 * gap(fit)) < 1, 'One zoom level doubles the distance between pins');
+  const panned = rules.mapScene(rows, 600, 300, rules.panView(fit.view, 100, 0), 'osm', '');
+  assert.ok(Math.abs(panned.dots[0].x - (fit.dots[0].x - 100)) < 1, 'Moving the view right moves pins left by the same distance');
+  assert.ok(Math.abs(panned.dots[0].y - fit.dots[0].y) < 1);
+  assert.equal(rules.zoomView({ zoom: 17, lat: 0, lon: 0 }, 1).zoom, 17, 'Zoom stops at the maximum');
+  assert.equal(rules.zoomView({ zoom: 1, lat: 0, lon: 0 }, -1).zoom, 1, 'Zoom stops at the minimum');
+  for (const tile of panned.tiles) assert.match(tile.url, /^https:\/\/tile\.openstreetmap\.org\//);
+  const azure = rules.mapScene(rows, 600, 300, null, 'azure', 'abc 123');
+  assert.match(azure.tiles[0].url, /^https:\/\/atlas\.microsoft\.com\/map\/tile\?api-version=2024-04-01&tilesetId=microsoft\.base\.road&zoom=\d+&x=\d+&y=\d+&tileSize=256&subscription-key=abc%20123$/);
+  assert.match(source, /AZURE_MAPS_KEY: string = '__AZURE_MAPS_KEY__'/, 'The repository copy holds only a placeholder, never a key');
 });

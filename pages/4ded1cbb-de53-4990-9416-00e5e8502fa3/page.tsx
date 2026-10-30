@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { DataTable, GeneratedComponentProps } from './RuntimeTypes';
 import {
     Button,
@@ -880,29 +880,64 @@ export function groupByTerritory(
 
 export type MapDot = { key: string; x: number; y: number; count: number; color: string; labels: string[] };
 export type MapTile = { key: string; url: string; x: number; y: number };
+export type MapView = { zoom: number; lat: number; lon: number };
+export type MapSource = 'azure' | 'osm';
 
 const TILE_SIZE = 256;
+const MAP_MIN_ZOOM = 1;
+const MAP_MAX_ZOOM = 17;
+// Placeholder only. The real Azure Maps key is added when the page is deployed and is never committed.
+const AZURE_MAPS_KEY: string = '__AZURE_MAPS_KEY__';
+const MAP_SOURCE: MapSource = AZURE_MAPS_KEY !== '' && AZURE_MAPS_KEY.indexOf('__') !== 0 ? 'azure' : 'osm';
+const MAP_CREDIT = MAP_SOURCE === 'azure' ? '© Microsoft Azure Maps' : '© OpenStreetMap contributors';
+
 function mercator(lat: number, lon: number, zoom: number): { x: number; y: number } {
     const scale = TILE_SIZE * Math.pow(2, zoom);
     const sin = Math.sin((Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI) / 180);
     return { x: ((lon + 180) / 360) * scale, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale };
 }
 
-// Places jobs on a street map: picks a zoom that fits them all, lays out OpenStreetMap tiles behind them and projects each job with the same maths.
-export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priorityColor: string; priorityRank: number }>, width: number, height: number): { dots: MapDot[]; missing: number; zoom: number; tiles: MapTile[] } {
+function unmercator(x: number, y: number, zoom: number): { lat: number; lon: number } {
+    const scale = TILE_SIZE * Math.pow(2, zoom);
+    const n = Math.PI - (2 * Math.PI * y) / scale;
+    return { lat: (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), lon: (x / scale) * 360 - 180 };
+}
+
+export function tileUrl(source: MapSource, key: string, zoom: number, x: number, y: number): string {
+    return source === 'azure'
+        ? `https://atlas.microsoft.com/map/tile?api-version=2024-04-01&tilesetId=microsoft.base.road&zoom=${zoom}&x=${x}&y=${y}&tileSize=256&subscription-key=${encodeURIComponent(key)}`
+        : `https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`;
+}
+
+// Moves the map centre by a number of screen pixels (positive x moves the view right, positive y moves it down).
+export function panView(view: MapView, moveX: number, moveY: number): MapView {
+    const centre = mercator(view.lat, view.lon, view.zoom);
+    const next = unmercator(centre.x + moveX, centre.y + moveY, view.zoom);
+    return { zoom: view.zoom, lat: Math.max(-85, Math.min(85, next.lat)), lon: next.lon };
+}
+
+export function zoomView(view: MapView, delta: number): MapView {
+    return { zoom: Math.max(MAP_MIN_ZOOM, Math.min(MAP_MAX_ZOOM, view.zoom + delta)), lat: view.lat, lon: view.lon };
+}
+
+// Lays out map tiles and job pins for a camera. With no camera it picks the zoom and centre that fit every job.
+export function mapScene(
+    rows: Array<{ order: WorkOrderRow; label: string; priorityColor: string; priorityRank: number }>, width: number, height: number,
+    camera: MapView | null, source: MapSource, key: string,
+): { dots: MapDot[]; missing: number; zoom: number; tiles: MapTile[]; view: MapView | null; fit: MapView | null } {
     const points = new Map<string, { lat: number; lon: number; rows: typeof rows }>();
     let missing = 0;
     for (const row of rows) {
         const lat = Number(row.order.msdyn_latitude);
         const lon = Number(row.order.msdyn_longitude);
         if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) { missing += 1; continue; }
-        const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-        const entry = points.get(key) ?? { lat, lon, rows: [] };
+        const pointKey = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+        const entry = points.get(pointKey) ?? { lat, lon, rows: [] };
         entry.rows.push(row);
-        points.set(key, entry);
+        points.set(pointKey, entry);
     }
     const list = Array.from(points.entries());
-    if (list.length === 0) return { dots: [], missing, zoom: 0, tiles: [] };
+    if (list.length === 0) return { dots: [], missing, zoom: 0, tiles: [], view: null, fit: null };
     const pad = 40;
     const lats = list.map(([, entry]) => entry.lat);
     const lons = list.map(([, entry]) => entry.lon);
@@ -910,31 +945,39 @@ export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priori
     const maxLat = Math.max(...lats);
     const minLon = Math.min(...lons);
     const maxLon = Math.max(...lons);
-    let zoom = 1;
+    let fitZoom = 1;
     for (let candidate = 13; candidate >= 1; candidate -= 1) {
         const topLeft = mercator(maxLat, minLon, candidate);
         const bottomRight = mercator(minLat, maxLon, candidate);
-        if (bottomRight.x - topLeft.x <= width - 2 * pad && bottomRight.y - topLeft.y <= height - 2 * pad) { zoom = candidate; break; }
+        if (bottomRight.x - topLeft.x <= width - 2 * pad && bottomRight.y - topLeft.y <= height - 2 * pad) { fitZoom = candidate; break; }
     }
-    const topLeft = mercator(maxLat, minLon, zoom);
-    const bottomRight = mercator(minLat, maxLon, zoom);
-    const originX = (topLeft.x + bottomRight.x) / 2 - width / 2;
-    const originY = (topLeft.y + bottomRight.y) / 2 - height / 2;
-    const dots = list.map(([key, entry]): MapDot => {
+    const fitA = mercator(maxLat, minLon, fitZoom);
+    const fitB = mercator(minLat, maxLon, fitZoom);
+    const fitCentre = unmercator((fitA.x + fitB.x) / 2, (fitA.y + fitB.y) / 2, fitZoom);
+    const fit: MapView = { zoom: fitZoom, lat: fitCentre.lat, lon: fitCentre.lon };
+    const view = camera ?? fit;
+    const centre = mercator(view.lat, view.lon, view.zoom);
+    const originX = centre.x - width / 2;
+    const originY = centre.y - height / 2;
+    const dots = list.map(([pointKey, entry]): MapDot => {
         const top = [...entry.rows].sort((a, b) => a.priorityRank - b.priorityRank)[0];
-        const point = mercator(entry.lat, entry.lon, zoom);
-        return { key, count: entry.rows.length, color: top.priorityColor, labels: entry.rows.map((row) => `WO ${row.label}`), x: point.x - originX, y: point.y - originY };
+        const point = mercator(entry.lat, entry.lon, view.zoom);
+        return { key: pointKey, count: entry.rows.length, color: top.priorityColor, labels: entry.rows.map((row) => `WO ${row.label}`), x: point.x - originX, y: point.y - originY };
     });
     const tiles: MapTile[] = [];
-    const count = Math.pow(2, zoom);
+    const count = Math.pow(2, view.zoom);
     for (let tileX = Math.floor(originX / TILE_SIZE); tileX <= Math.floor((originX + width) / TILE_SIZE); tileX += 1) {
         for (let tileY = Math.floor(originY / TILE_SIZE); tileY <= Math.floor((originY + height) / TILE_SIZE); tileY += 1) {
             if (tileY < 0 || tileY >= count) continue;
             const wrapped = ((tileX % count) + count) % count;
-            tiles.push({ key: `${zoom}/${tileX}/${tileY}`, url: `https://tile.openstreetmap.org/${zoom}/${wrapped}/${tileY}.png`, x: tileX * TILE_SIZE - originX, y: tileY * TILE_SIZE - originY });
+            tiles.push({ key: `${view.zoom}/${tileX}/${tileY}`, url: tileUrl(source, key, view.zoom, wrapped, tileY), x: tileX * TILE_SIZE - originX, y: tileY * TILE_SIZE - originY });
         }
     }
-    return { dots, missing, zoom, tiles };
+    return { dots, missing, zoom: view.zoom, tiles, view, fit };
+}
+
+export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priorityColor: string; priorityRank: number }>, width: number, height: number) {
+    return mapScene(rows, width, height, null, 'osm', '');
 }
 
 export type TimelineEvent = { when: number | null; whenLabel: string; kind: 'call' | 'parts' | 'due'; title: string; detail: string };
@@ -1002,7 +1045,10 @@ function stylesForPage() {
         spacer: { flexGrow: 1 },
         panel: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalS, padding: tokens.spacingHorizontalL },
         viewTabs: { display: 'flex', gap: tokens.spacingHorizontalXS, flexWrap: 'wrap' },
-        map: { width: '100%', height: 'auto', maxHeight: '22rem' },
+        map: {
+            width: '100%', height: 'auto', maxHeight: '22rem', cursor: 'grab', touchAction: 'none', userSelect: 'none',
+            ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px' },
+        },
         mapBase: { fill: tokens.colorNeutralBackground3 },
         mapText: { fill: tokens.colorNeutralForegroundOnBrand, fontWeight: 700, fontSize: '12px' },
         territoryGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))', gap: tokens.spacingHorizontalM },
@@ -1266,6 +1312,8 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     const [draft, setDraft] = useState<{ workOrderId: string; body: string } | null>(null);
     const [view, setView] = useState<BoardView>('queue');
     const [simOutId, setSimOutId] = useState('');
+    const [mapCamera, setMapCamera] = useState<MapView | null>(null);
+    const mapDrag = useRef<{ x: number; y: number } | null>(null);
     const [reviewed, setReviewed] = useState(false);
     const [copied, setCopied] = useState('');
     const [dark, setDark] = useState<boolean>(() => readStoredTheme());
@@ -1351,7 +1399,30 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         return sort ? sortQueueRows(filtered, sort.key, sort.direction) : filtered;
     }, [queue, filter, sort]);
     const territoryGroups = useMemo(() => snapshot ? groupByTerritory(queue, snapshot.territories?.rows ?? [], snapshot.resourceTerritories.rows) : [], [snapshot, queue]);
-    const mapView = useMemo(() => mapDots(queue, 600, 300), [queue]);
+    const mapView = useMemo(() => mapScene(queue, 600, 300, mapCamera, MAP_SOURCE, AZURE_MAPS_KEY), [queue, mapCamera]);
+    const moveMap = (moveX: number, moveY: number) => { if (mapView.view) setMapCamera(panView(mapView.view, moveX, moveY)); };
+    const zoomMap = (delta: number) => { if (mapView.view) setMapCamera(zoomView(mapView.view, delta)); };
+    const mapPointerDown = (event: { clientX: number; clientY: number; pointerId: number; currentTarget: SVGSVGElement }) => {
+        mapDrag.current = { x: event.clientX, y: event.clientY };
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+    };
+    const mapPointerMove = (event: { clientX: number; clientY: number; currentTarget: SVGSVGElement }) => {
+        const start = mapDrag.current;
+        if (!start) return;
+        const width = event.currentTarget.getBoundingClientRect().width;
+        const ratio = width > 0 ? 600 / width : 1;
+        moveMap(-(event.clientX - start.x) * ratio, -(event.clientY - start.y) * ratio);
+        mapDrag.current = { x: event.clientX, y: event.clientY };
+    };
+    const mapPointerEnd = () => { mapDrag.current = null; };
+    const mapKeyDown = (event: { key: string; preventDefault: () => void }) => {
+        const step = 60;
+        const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+        if (moves[event.key]) { event.preventDefault(); moveMap(moves[event.key][0], moves[event.key][1]); }
+        else if (event.key === '+' || event.key === '=') { event.preventDefault(); zoomMap(1); }
+        else if (event.key === '-') { event.preventDefault(); zoomMap(-1); }
+        else if (event.key === '0') { event.preventDefault(); setMapCamera(null); }
+    };
     const selected = useMemo(() => queue.find((row) => row.id === selectedId) ?? null, [queue, selectedId]);
     const queueById = useMemo(() => new Map(queue.map((row) => [row.id, row] as const)), [queue]);
     const requiredState = selected ? skillInfo[selected.id] : undefined;
@@ -1710,8 +1781,14 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                         {view === 'territory' && <section aria-label="Territories" className={styles.main}>
                             <div className={`${styles.card} ${styles.panel}`}>
                                 <Text as="h2" size={400} weight="semibold">Where the work is</Text>
+                                {mapView.dots.length > 0 && <div className={styles.actionRow} role="group" aria-label="Map controls">
+                                    <Button size="small" aria-label="Zoom in" onClick={() => zoomMap(1)}>+</Button>
+                                    <Button size="small" aria-label="Zoom out" onClick={() => zoomMap(-1)}>−</Button>
+                                    <Button size="small" appearance="secondary" onClick={() => setMapCamera(null)}>Fit all jobs</Button>
+                                    <Text className={styles.small}>Drag to pan. Click the map and use the arrow keys, + and −.</Text>
+                                </div>}
                                 {mapView.dots.length === 0 ? <Text className={styles.small}>No job locations are recorded.</Text>
-                                    : <svg viewBox="0 0 600 300" className={styles.map} role="img" aria-label={`Map of ${queue.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
+                                    : <svg viewBox="0 0 600 300" className={styles.map} role="img" tabIndex={0} onKeyDown={mapKeyDown} onPointerDown={mapPointerDown} onPointerMove={mapPointerMove} onPointerUp={mapPointerEnd} onPointerCancel={mapPointerEnd} onDoubleClick={() => zoomMap(1)} aria-label={`Map of ${queue.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
                                         <rect x="0" y="0" width="600" height="300" rx="8" className={styles.mapBase} />
                                         {mapView.tiles.map((tile) => <image key={tile.key} href={tile.url} x={tile.x} y={tile.y} width="256" height="256" />)}
                                         {mapView.dots.map((dot) => {
@@ -1724,7 +1801,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                         })}
                                     </svg>}
                                 <Text className={styles.small}>Data check: {queue.length} jobs loaded, {queue.length - mapView.missing} with coordinates, {snapshot.territories?.rows.length ?? 0} territories loaded.</Text>
-                                <Text className={styles.small}>Map tiles © OpenStreetMap contributors. Dot size is the number of jobs at the same address; colour is the highest priority there.{mapView.missing > 0 ? ` ${mapView.missing} jobs have no coordinates and are not drawn.` : ''}</Text>
+                                <Text className={styles.small}>Map tiles {MAP_CREDIT}. Dot size is the number of jobs at the same address; colour is the highest priority there.{mapView.missing > 0 ? ` ${mapView.missing} jobs have no coordinates and are not drawn.` : ''}</Text>
                             </div>
                             <div className={styles.territoryGrid}>
                                 {territoryGroups.map((group) => <div key={group.id || 'none'} className={styles.territoryCard}>
