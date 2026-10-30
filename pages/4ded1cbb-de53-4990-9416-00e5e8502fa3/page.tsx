@@ -1398,8 +1398,8 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         const filtered = queue.filter(keep);
         return sort ? sortQueueRows(filtered, sort.key, sort.direction) : filtered;
     }, [queue, filter, sort]);
-    const territoryGroups = useMemo(() => snapshot ? groupByTerritory(queue, snapshot.territories?.rows ?? [], snapshot.resourceTerritories.rows) : [], [snapshot, queue]);
-    const mapView = useMemo(() => mapScene(queue, 600, 300, mapCamera, MAP_SOURCE, AZURE_MAPS_KEY), [queue, mapCamera]);
+    const territoryGroups = useMemo(() => snapshot ? groupByTerritory(visibleRows, snapshot.territories?.rows ?? [], snapshot.resourceTerritories.rows) : [], [snapshot, visibleRows]);
+    const mapView = useMemo(() => mapScene(visibleRows, 600, 300, mapCamera, MAP_SOURCE, AZURE_MAPS_KEY), [visibleRows, mapCamera]);
     const moveMap = (moveX: number, moveY: number) => { if (mapView.view) setMapCamera(panView(mapView.view, moveX, moveY)); };
     const zoomMap = (delta: number) => { if (mapView.view) setMapCamera(zoomView(mapView.view, delta)); };
     const mapPointerDown = (event: { clientX: number; clientY: number; pointerId: number; currentTarget: SVGSVGElement }) => {
@@ -1678,7 +1678,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                 { key: 'high', label: 'High priority', note: 'handle first', value: counts.high },
                                 { key: 'attention', label: 'Needs attention', note: 'parts pending or past due', value: counts.attention },
                             ] as const).map((item) => <button type="button" key={item.key} aria-pressed={filter === item.key}
-                                className={`${styles.kpi} ${filter === item.key ? styles.kpiActive : ''}`} onClick={() => { setFilter(item.key); setView('queue'); }}>
+                                className={`${styles.kpi} ${filter === item.key ? styles.kpiActive : ''}`} onClick={() => { setFilter(item.key); setMapCamera(null); if (view === 'whatif') setView('queue'); }}>
                                 <span className={styles.kpiValue}>{item.value}</span>
                                 <span className={styles.kpiLabel}>{item.label}</span>
                                 <span className={styles.small}>{item.note}</span>
@@ -1781,14 +1781,15 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                         {view === 'territory' && <section aria-label="Territories" className={styles.main}>
                             <div className={`${styles.card} ${styles.panel}`}>
                                 <Text as="h2" size={400} weight="semibold">Where the work is</Text>
+                                {filter !== 'all' && <Text className={styles.small} role="status">Showing {visibleRows.length} of {queue.length} jobs for the selected tile. Select Unscheduled to see all jobs.</Text>}
                                 {mapView.dots.length > 0 && <div className={styles.actionRow} role="group" aria-label="Map controls">
                                     <Button size="small" aria-label="Zoom in" onClick={() => zoomMap(1)}>+</Button>
                                     <Button size="small" aria-label="Zoom out" onClick={() => zoomMap(-1)}>−</Button>
                                     <Button size="small" appearance="secondary" onClick={() => setMapCamera(null)}>Fit all jobs</Button>
                                     <Text className={styles.small}>Drag to pan. Click the map and use the arrow keys, + and −.</Text>
                                 </div>}
-                                {mapView.dots.length === 0 ? <Text className={styles.small}>No job locations are recorded.</Text>
-                                    : <svg viewBox="0 0 600 300" className={styles.map} role="img" tabIndex={0} onKeyDown={mapKeyDown} onPointerDown={mapPointerDown} onPointerMove={mapPointerMove} onPointerUp={mapPointerEnd} onPointerCancel={mapPointerEnd} onDoubleClick={() => zoomMap(1)} aria-label={`Map of ${queue.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
+                                {mapView.dots.length === 0 ? <Text className={styles.small}>{visibleRows.length === 0 ? 'No work orders match this filter.' : 'No job locations are recorded.'}</Text>
+                                    : <svg viewBox="0 0 600 300" className={styles.map} role="img" tabIndex={0} onKeyDown={mapKeyDown} onPointerDown={mapPointerDown} onPointerMove={mapPointerMove} onPointerUp={mapPointerEnd} onPointerCancel={mapPointerEnd} onDoubleClick={() => zoomMap(1)} aria-label={`Map of ${visibleRows.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
                                         <rect x="0" y="0" width="600" height="300" rx="8" className={styles.mapBase} />
                                         {mapView.tiles.map((tile) => <image key={tile.key} href={tile.url} x={tile.x} y={tile.y} width="256" height="256" />)}
                                         {mapView.dots.map((dot) => {
@@ -1800,14 +1801,13 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                             </g>;
                                         })}
                                     </svg>}
-                                <Text className={styles.small}>Data check: {queue.length} jobs loaded, {queue.length - mapView.missing} with coordinates, {snapshot.territories?.rows.length ?? 0} territories loaded.</Text>
                                 <Text className={styles.small}>Map tiles {MAP_CREDIT}. Dot size is the number of jobs at the same address; colour is the highest priority there.{mapView.missing > 0 ? ` ${mapView.missing} jobs have no coordinates and are not drawn.` : ''}</Text>
                             </div>
                             <div className={styles.territoryGrid}>
                                 {territoryGroups.map((group) => <div key={group.id || 'none'} className={styles.territoryCard}>
                                     <Text as="h3" weight="semibold">{group.name}</Text>
                                     <Text className={styles.small}>{group.jobs} {group.jobs === 1 ? 'job' : 'jobs'} · {group.urgent} urgent · {group.attention} need attention · {group.technicians} technicians</Text>
-                                    {queue.filter((row) => lookupId(row.order._msdyn_serviceterritory_value) === group.id).slice(0, 5).map((row) => <div key={row.id} className={styles.actionRow}>
+                                    {visibleRows.filter((row) => lookupId(row.order._msdyn_serviceterritory_value) === group.id).slice(0, 5).map((row) => <div key={row.id} className={styles.actionRow}>
                                         <button type="button" className={styles.woButton} onClick={() => openRow(row.id)}>WO {row.label}</button>
                                         <span className={styles.pill} style={priorityStyle(row.priorityColor)}>{row.priority}</span>
                                     </div>)}

@@ -480,6 +480,13 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     await click(boardTab('Territories'));
     assert.match(flat(view.toJSON()), /Where the work is/);
     assert.match(flat(view.toJSON()), /OpenStreetMap contributors|Azure Maps|No job locations are recorded/);
+    await click(byText(kpi('High priority')));
+    assert.match(flat(view.toJSON()), /Showing 4 of 12 jobs for the selected tile/, 'Territories follows the selected tile');
+    const cardJobs = () => view.root.findAll(node => node.props && node.props.className === 'territoryCard').map(node => Number((flat(node).match(/(\d+) jobs? ·/) || [0, 0])[1]));
+    assert.equal(cardJobs().reduce((sum, count) => sum + count, 0), 4, 'Territory cards count only the filtered jobs');
+    await click(byText(kpi('Unscheduled')));
+    assert.doesNotMatch(flat(view.toJSON()), /for the selected tile/);
+    assert.equal(cardJobs().reduce((sum, count) => sum + count, 0), 12, 'All jobs again');
     await click(boardTab('Queue'));
     assert.equal(rowLabels().length, 12);
 
@@ -809,7 +816,6 @@ test('wow features are wired into the page', () => {
   assert.match(source, /'msdyn_latitude', 'msdyn_longitude'/);
   assert.match(source, /aria-label="Customer timeline"/);
   assert.match(source, /Nothing is saved or changed/);
-  assert.match(source, /Data check: \{queue\.length\} jobs loaded/);
   assert.match(source, /QueueCacheV4/);
 });
 

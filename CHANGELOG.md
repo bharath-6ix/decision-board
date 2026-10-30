@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Fixed
+- The Territories map and cards now follow the selected tile (Emergency, High priority, Needs attention) instead of always showing every job; clicking a tile on Territories keeps you there.
 - Territories map and cards were empty on the live page: the host translates the page to older JavaScript, where spreading a Map or Set gives an empty list. Page code now uses Array.from, with a test that translates the page the same way.
 
 ### Added
