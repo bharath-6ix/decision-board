@@ -307,8 +307,8 @@ const WO_CANCELED = 690970005;
 const BOOKING_CANCELED = 3;
 const BOOKING_COMPLETED_STATUS = 690970004;
 const BOOKING_CANCELED_STATUS = 690970005;
-const PAGE_CACHE = '__ppCommandCenterQueueCacheV3';
-const PAGE_INFLIGHT = '__ppCommandCenterQueueInflightV3';
+const PAGE_CACHE = '__ppCommandCenterQueueCacheV4';
+const PAGE_INFLIGHT = '__ppCommandCenterQueueInflightV4';
 const windowStore = window as unknown as Record<string, unknown>;
 
 function toMillis(value: unknown): number | null {
@@ -1336,7 +1336,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         const filtered = queue.filter(keep);
         return sort ? sortQueueRows(filtered, sort.key, sort.direction) : filtered;
     }, [queue, filter, sort, thinIds]);
-    const territoryGroups = useMemo(() => snapshot ? groupByTerritory(queue, snapshot.territories.rows, snapshot.resourceTerritories.rows) : [], [snapshot, queue]);
+    const territoryGroups = useMemo(() => snapshot ? groupByTerritory(queue, snapshot.territories?.rows ?? [], snapshot.resourceTerritories.rows) : [], [snapshot, queue]);
     const mapView = useMemo(() => mapDots(queue, 600, 300), [queue]);
     const selected = useMemo(() => queue.find((row) => row.id === selectedId) ?? null, [queue, selectedId]);
     const queueById = useMemo(() => new Map(queue.map((row) => [row.id, row] as const)), [queue]);
@@ -1709,6 +1709,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                             </g>;
                                         })}
                                     </svg>}
+                                <Text className={styles.small}>Data check: {queue.length} jobs loaded, {queue.length - mapView.missing} with coordinates, {snapshot.territories?.rows.length ?? 0} territories loaded.</Text>
                                 <Text className={styles.small}>Schematic only, no street map. Dot size is the number of jobs at the same address; colour is the highest priority there.{mapView.missing > 0 ? ` ${mapView.missing} jobs have no coordinates and are not drawn.` : ''}</Text>
                             </div>
                             <div className={styles.territoryGrid}>

@@ -804,4 +804,6 @@ test('wow features are wired into the page', () => {
   assert.match(source, /'msdyn_latitude', 'msdyn_longitude'/);
   assert.match(source, /aria-label="Customer timeline"/);
   assert.match(source, /Nothing is saved or changed/);
+  assert.match(source, /Data check: \{queue\.length\} jobs loaded/);
+  assert.match(source, /QueueCacheV4/);
 });
