@@ -365,6 +365,7 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
       Button: wrap('button'), Input: wrap('input'), Text: wrap('span'),
       FluentProvider: wrap('div'), webLightTheme: {}, webDarkTheme: {},
       Textarea: wrap('textarea'), Spinner: wrap('progress'),
+      Checkbox: function Checkbox({ label, checked, onChange }) { return React.createElement('input', { type: 'checkbox', 'aria-label': label, checked, onChange: event => onChange(event, { checked: !checked }) }); },
       tokens: new Proxy({}, { get: () => '#000' }),
       makeStyles: styles => () => Object.fromEntries(Object.keys(styles).map(key => [key, key]))
     };
@@ -403,7 +404,7 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
   }
   assert.equal(view.root.findAll(node => node.props && node.props.as === 'h1').map(flat)[0], 'Decision Board');
   assert.equal(view.root.findAllByType('iframe').length, 0);
-  assert.equal(buttons().filter(node => node.props.role === 'tab').length, 0, 'No tabs before a work order is selected');
+  assert.deepEqual(buttons().filter(node => node.props.role === 'tab').map(flat), ['Queue', 'What if', 'Territories'], 'Only the board view tabs show before a work order is selected');
   const copilot = view.root.findAllByType('a').find(node => flat(node.props.children) === 'Ask Dispatcher Copilot ↗');
   assert.ok(copilot);
   assert.match(copilot.props.href, /f910a8b9-f974-4977-aae0-955647662aa0\/preview$/);
@@ -465,6 +466,30 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     await click(byText(kpi('Unscheduled')));
     assert.equal(rowLabels().length, 12);
 
+    assert.match(kpi('Emergency'), /^\d+ /);
+    assert.equal(buttons().some(node => node.props['aria-pressed'] !== undefined && flat(node).includes('Thin coverage')), false, 'Thin coverage tile is gone');
+    const boardTab = label => view.root.findAll(node => node.type === 'button' && node.props.role === 'tab').find(node => flat(node) === label);
+    await click(boardTab('What if'));
+    const outSelect = view.root.findAllByType('select').find(node => node.props['aria-label'] === 'Technician who is out');
+    const mikeId = view.root.findAllByType('option').find(node => flat(node) === 'Mike Smith').props.value;
+    await renderer.act(async () => { outSelect.props.onChange({ target: { value: mikeId } }); });
+    assert.match(flat(view.toJSON()), /Simulation on: Mike Smith is out\. Nothing is saved or changed\./);
+    assert.match(flat(view.toJSON()), /can take \d+ of 12 jobs/);
+    await click(buttons().find(node => flat(node) === 'Reset' && node.props.size !== 'small'));
+    assert.doesNotMatch(flat(view.toJSON()), /Simulation on/);
+    await click(boardTab('Territories'));
+    assert.match(flat(view.toJSON()), /Where the work is/);
+    assert.match(flat(view.toJSON()), /OpenStreetMap contributors|Azure Maps|No job locations are recorded/);
+    await click(byText(kpi('High priority')));
+    assert.match(flat(view.toJSON()), /Showing 4 of 12 jobs for the selected tile/, 'Territories follows the selected tile');
+    const cardJobs = () => view.root.findAll(node => node.props && node.props.className === 'territoryCard').map(node => Number((flat(node).match(/(\d+) jobs? ·/) || [0, 0])[1]));
+    assert.equal(cardJobs().reduce((sum, count) => sum + count, 0), 4, 'Territory cards count only the filtered jobs');
+    await click(byText(kpi('Unscheduled')));
+    assert.doesNotMatch(flat(view.toJSON()), /for the selected tile/);
+    assert.equal(cardJobs().reduce((sum, count) => sum + count, 0), 12, 'All jobs again');
+    await click(boardTab('Queue'));
+    assert.equal(rowLabels().length, 12);
+
     assert.equal(sortState('Customer'), 'none');
     await click(byLabel('Sort by Customer'));
     assert.equal(sortState('Customer'), 'ascending');
@@ -512,6 +537,18 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     assert.ok(rules.draftRows('x'.repeat(840)) >= 20 && rules.draftRows('') === 6 && rules.draftRows('x'.repeat(5000)) === 60);
     assert.doesNotMatch(draft.props.value, /\(date\)/, 'Expected dates read cleanly');
     assert.match(drawerText(), /not AI-generated/);
+    const box = view.root.findAllByType('input').find(node => node.props['aria-label'] === 'I have reviewed this update');
+    const copyButton = () => view.root.findAllByType('button').find(node => flat(node.props.children) === 'Copy update');
+    const outlook = () => view.root.findAllByType('a').find(node => flat(node.props.children) === 'Open in Outlook ↗');
+    assert.equal(copyButton().props.disabled, true, 'Copy waits for review');
+    assert.equal(outlook().props.href, undefined, 'Outlook link waits for review');
+    await renderer.act(async () => { box.props.onChange({}, { checked: true }); });
+    assert.equal(copyButton().props.disabled, false);
+    assert.ok(rules.emailFormLink('https://x/main.aspx?appid=a', 'id', '00007', 's', draft.props.value), 'The real WO 00007 draft fits in the email link');
+  assert.match(outlook().props.href, /^mailto:\?subject=Update%20on%20WO%2000007&body=/);
+    assert.equal(decodeURIComponent(outlook().props.href.split('&body=')[1]), draft.props.value);
+    await renderer.act(async () => { draft.props.onChange({}, { value: draft.props.value + ' edited' }); });
+    assert.equal(copyButton().props.disabled, true, 'Editing the text requires a new review');
     const link = view.root.findAllByType('a').find(node => flat(node.props.children) === 'Open in Field Service ↗');
     assert.match(link.props.href, /etn=msdyn_workorder&id=[0-9a-f-]{36}$/);
     assert.equal(link.props.className, 'linkFieldService');
@@ -655,4 +692,173 @@ test('app shell theme packages the correct logo and accessible header states', (
     const values = [luminance(header[`background${state}`]), luminance(header[`foreground${state}`])].sort((a, b) => a - b);
     assert.ok((values[1] + 0.05) / (values[0] + 0.05) >= 4.5, `Header ${state || 'rest'} contrast`);
   }
+});
+
+test('accessibility polish: skip link, live count, keyboard rows, reduced motion, forced colors, empty-state action', () => {
+  assert.match(source, /Skip to work queue/);
+  assert.match(source, /aria-live="polite"[^>]*>\{visibleRows\.length\} of \{queue\.length\} work orders shown/);
+  assert.match(source, /ArrowDown/);
+  assert.match(source, /ArrowUp/);
+  assert.match(source, /tabIndex=\{0\} onClick=\{\(\) => openRow/);
+  assert.match(source, /prefers-reduced-motion: reduce/);
+  assert.match(source, /forced-colors: active/);
+  assert.match(source, /Show all work orders/);
+  assert.match(source, /not AI-generated\. Based on: appointment, parts, latest call and risks/);
+});
+
+test('mailto link is built for short drafts and skipped for long ones', () => {
+  assert.equal(rules.mailtoLink('A b', 'x & y'), 'mailto:?subject=A%20b&body=x%20%26%20y');
+  assert.equal(rules.mailtoLink('s', 'x'.repeat(rules.MAILTO_BODY_LIMIT + 1)), null);
+});
+
+test('email form link pre-fills subject, body and regarding work order, and is skipped when too long', () => {
+  const base = 'https://org.crm.dynamics.com/main.aspx?appid=abc';
+  const link = rules.emailFormLink(base, '923218e5-3e7d-4db6-9dfb-9fb599914f62', '00007', 'Update on WO 00007', 'Line 1\nLine 2');
+  assert.ok(link.startsWith(base + '&pagetype=entityrecord&etn=email&extraqs='));
+  const params = new URLSearchParams(decodeURIComponent(link.split('extraqs=')[1]));
+  assert.equal(params.get('subject'), 'Update on WO 00007');
+  assert.equal(params.get('description'), 'Line 1<br>Line 2');
+  assert.equal(params.get('regardingobjectid'), '923218e5-3e7d-4db6-9dfb-9fb599914f62');
+  assert.equal(params.get('regardingobjecttype'), 'msdyn_workorder');
+  assert.equal(rules.emailFormLink(base, 'id', '1', 's', 'x'.repeat(8000)), null);
+});
+
+const wowSnapshot = () => {
+  const dataset = rows => ({ rows, partial: false, error: null });
+  const person = (id, name) => ({ bookableresourceid: id, name, statecode: 0, resourcetype: 2 });
+  const skill = (resource, characteristic) => ({ statecode: 0, _resource_value: resource, _characteristic_value: characteristic });
+  const link = (resource) => ({ statecode: 0, _msdyn_resource_value: resource, _msdyn_territory_value: 't1' });
+  return {
+    resources: dataset([person('r1', 'Mike Smith'), person('r2', 'Jamal Ahmed'), person('r3', 'Noah Tremblay'), person('r4', 'Sofia Petrov')]),
+    resourceSkills: dataset([skill('r1', 'c1'), skill('r2', 'c1'), skill('r3', 'c1'), skill('r4', 'c2')]),
+    characteristics: dataset([{ characteristicid: 'c1', name: 'Electrical', statecode: 0 }, { characteristicid: 'c2', name: 'Assembly', statecode: 0 }]),
+    timeOff: dataset([]), resourceTerritories: dataset(['r1', 'r2', 'r3', 'r4'].map(link)),
+  };
+};
+const wowOrder = (id, skillName) => ({ msdyn_workorderid: id, msdyn_name: id, cr5c8_requiredskill: skillName, _msdyn_serviceterritory_value: 't1' });
+
+test('what-if outage removes one technician and reports jobs that lose cover', () => {
+  const snapshot = wowSnapshot();
+  const orders = [wowOrder('w1', 'Electrical'), wowOrder('w2', 'Assembly'), wowOrder('w3', 'Electrical')];
+  const mike = rules.simulateOutage(orders, snapshot, 'r1');
+  assert.equal(mike.eligibleFor, 2, 'Mike is eligible only for the two Electrical jobs');
+  assert.equal(mike.thin, 2);
+  assert.equal(mike.none, 0);
+  assert.deepEqual(mike.rows.map(row => [row.id, row.before, row.after, row.level]), [['w1', 3, 2, 'thin'], ['w3', 3, 2, 'thin']]);
+  assert.deepEqual(mike.rows[0].people, ['Jamal Ahmed', 'Noah Tremblay']);
+  const sofia = rules.simulateOutage(orders, snapshot, 'r4');
+  assert.deepEqual(sofia.rows.map(row => [row.id, row.after, row.level, row.people.length]), [['w2', 0, 'none', 0]]);
+  assert.equal(sofia.none, 1);
+  const nobody = rules.simulateOutage(orders, snapshot, 'r-missing');
+  assert.equal(nobody.rows.length, 0);
+});
+
+test('cover map marks jobs without a recorded skill as unknown and never counts them as thin', () => {
+  const map = rules.coverMap([wowOrder('w1', 'Electrical'), wowOrder('w9', '')], wowSnapshot(), '');
+  assert.deepEqual([map.get('w1').known, map.get('w1').count], [true, 3]);
+  assert.deepEqual([map.get('w9').known, map.get('w9').count], [false, 0]);
+});
+
+test('territory groups count jobs, urgent work and technicians and keep empty territories', () => {
+  const rows = [
+    { order: wowOrder('w1', 'Electrical'), priorityRank: 0, attention: ['Past due'] },
+    { order: wowOrder('w2', 'Assembly'), priorityRank: 3, attention: [] },
+    { order: { ...wowOrder('w3', 'Assembly'), _msdyn_serviceterritory_value: '' }, priorityRank: 2, attention: [] },
+  ];
+  const groups = rules.groupByTerritory(rows, [{ territoryid: 't1', name: 'Toronto Central' }, { territoryid: 't2', name: 'Toronto East' }],
+    wowSnapshot().resourceTerritories.rows);
+  assert.deepEqual(groups.map(group => [group.name, group.jobs, group.urgent, group.attention, group.technicians]),
+    [['Toronto Central', 2, 1, 1, 4], ['No territory', 1, 0, 0, 0], ['Toronto East', 0, 0, 0, 0]]);
+});
+
+test('map dots merge same-address jobs, use the top priority colour and skip jobs without coordinates', () => {
+  const job = (label, lat, lon, rank, color) => ({ order: { msdyn_latitude: lat, msdyn_longitude: lon }, label, priorityColor: color, priorityRank: rank });
+  const result = rules.mapDots([
+    job('1', 43.65, -79.40, 3, '69797E'), job('2', 43.65, -79.40, 0, 'A4262C'),
+    job('3', 43.66, -79.33, 2, '0078D4'), job('4', undefined, undefined, 1, 'EAA300'),
+  ], 600, 300);
+  assert.equal(result.missing, 1);
+  assert.equal(result.dots.length, 2);
+  const merged = result.dots.find(dot => dot.count === 2);
+  assert.equal(merged.color, 'A4262C');
+  assert.deepEqual(merged.labels, ['WO 1', 'WO 2']);
+  for (const dot of result.dots) assert.ok(dot.x >= 0 && dot.x <= 600 && dot.y >= 0 && dot.y <= 300, 'Dots stay inside the map');
+  const single = rules.mapDots([job('1', 43.65, -79.40, 0, 'A4262C')], 600, 300);
+  assert.deepEqual([single.dots[0].x, single.dots[0].y], [300, 150], 'A lone job is centred');
+  assert.ok(result.zoom >= 1 && result.zoom <= 13, 'Zoom is a valid street-map level');
+  assert.ok(result.tiles.length > 0, 'Street-map tiles are laid out behind the jobs');
+  for (const tile of result.tiles) assert.match(tile.url, /^https:\/\/tile\.openstreetmap\.org\/\d+\/\d+\/\d+\.png$/);
+  for (const dot of result.dots) {
+    assert.ok(result.tiles.some(tile => dot.x >= tile.x && dot.x < tile.x + 256 && dot.y >= tile.y && dot.y < tile.y + 256), 'Every job sits on a map tile');
+  }
+});
+
+test('customer timeline orders calls, parts and the promise, with undated parts last', () => {
+  const events = rules.buildCustomerTimeline({
+    calls: [{ subject: 'Opening Day Readiness Check', actualstart: '2026-10-07T18:04:47Z' }],
+    parts: [
+      { cr5c8_partordernumber: 'PO-1002', cr5c8_partname: 'Chairs', cr5c8_status: 500340001 },
+      { cr5c8_partordernumber: 'PO-1001', cr5c8_partname: 'Frames', cr5c8_status: 500340000, cr5c8_expecteddate: '2026-10-28' },
+    ],
+    deadline: Date.parse('2026-10-29T20:00:00Z'),
+  });
+  assert.deepEqual(events.map(event => event.kind), ['call', 'parts', 'due', 'parts']);
+  assert.equal(events[1].whenLabel, 'Oct 28');
+  assert.match(events[1].title, /PO-1001 Frames/);
+  assert.match(events[1].detail, /On Truck/);
+  assert.equal(events[3].whenLabel, 'Date not recorded');
+  assert.match(events[0].title, /Readiness Check/);
+});
+
+test('wow features are wired into the page', () => {
+  for (const name of ['simulateOutage', 'coverMap', 'groupByTerritory', 'mapDots', 'buildCustomerTimeline']) assert.equal(typeof rules[name], 'function', name);
+  assert.match(source, /queryTable\('territory'/);
+  assert.match(source, /'msdyn_latitude', 'msdyn_longitude'/);
+  assert.match(source, /aria-label="Customer timeline"/);
+  assert.match(source, /Nothing is saved or changed/);
+  assert.match(source, /QueueCacheV4/);
+});
+
+test('map dots, territory groups and customer ids still work when the page is translated to older JavaScript (ES5)', () => {
+  const hadWindow = 'window' in globalThis;
+  if (!hadWindow) globalThis.window = {};
+  try {
+    const out = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES5, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } });
+    const legacy = new Module('legacy');
+    legacy.paths = module.paths;
+    const originalRequire = legacy.require.bind(legacy);
+    legacy.require = name => name === '@fluentui/react-components'
+      ? new Proxy({}, { get: (target, key) => key === 'tokens' ? new Proxy({}, { get: () => '#000' }) : (key === 'makeStyles' ? () => () => ({}) : () => null) })
+      : originalRequire(name);
+    legacy._compile(out.outputText, 'legacy.js');
+    const dots = legacy.exports.mapDots([{ order: { msdyn_latitude: 43.65, msdyn_longitude: -79.4 }, label: '1', priorityColor: 'EAA300', priorityRank: 1 }], 600, 300);
+    assert.equal(dots.dots.length, 1, 'Map draws a dot in ES5 output');
+    const groups = legacy.exports.groupByTerritory([{ order: { _msdyn_serviceterritory_value: 't1' }, priorityRank: 1, attention: [] }], [{ territoryid: 't1', name: 'A' }], []);
+    assert.equal(groups.length, 1, 'Territory card is built in ES5 output');
+    const skills = legacy.exports.resolveRequiredSkills({ order: { msdyn_workorderid: 'w' }, requirements: [], characteristics: [{ characteristicid: 'c', name: 'Assembly' }],
+      skills: [{ _msdyn_workorder_value: 'w', _msdyn_characteristic_value: 'c' }], source: 'test' });
+    assert.deepEqual(skills.labels, ['Assembly'], 'Required skills survive ES5 output');
+  } finally {
+    if (!hadWindow) delete globalThis.window;
+  }
+});
+
+test('map camera: pan and zoom keep pins on the right spots, Azure tiles are built with the key, OpenStreetMap is the fallback', () => {
+  const job = (label, lat, lon) => ({ order: { msdyn_latitude: lat, msdyn_longitude: lon }, label, priorityColor: 'EAA300', priorityRank: 1 });
+  const rows = [job('1', 43.65, -79.40), job('2', 43.66, -79.33)];
+  const fit = rules.mapScene(rows, 600, 300, null, 'osm', '');
+  assert.deepEqual(fit.view, fit.fit, 'Without a camera the map fits all jobs');
+  const zoomed = rules.mapScene(rows, 600, 300, rules.zoomView(fit.view, 1), 'osm', '');
+  assert.equal(zoomed.zoom, fit.zoom + 1);
+  const gap = scene => Math.abs(scene.dots[0].x - scene.dots[1].x);
+  assert.ok(Math.abs(gap(zoomed) - 2 * gap(fit)) < 1, 'One zoom level doubles the distance between pins');
+  const panned = rules.mapScene(rows, 600, 300, rules.panView(fit.view, 100, 0), 'osm', '');
+  assert.ok(Math.abs(panned.dots[0].x - (fit.dots[0].x - 100)) < 1, 'Moving the view right moves pins left by the same distance');
+  assert.ok(Math.abs(panned.dots[0].y - fit.dots[0].y) < 1);
+  assert.equal(rules.zoomView({ zoom: 17, lat: 0, lon: 0 }, 1).zoom, 17, 'Zoom stops at the maximum');
+  assert.equal(rules.zoomView({ zoom: 1, lat: 0, lon: 0 }, -1).zoom, 1, 'Zoom stops at the minimum');
+  for (const tile of panned.tiles) assert.match(tile.url, /^https:\/\/tile\.openstreetmap\.org\//);
+  const azure = rules.mapScene(rows, 600, 300, null, 'azure', 'abc 123');
+  assert.match(azure.tiles[0].url, /^https:\/\/atlas\.microsoft\.com\/map\/tile\?api-version=2024-04-01&tilesetId=microsoft\.base\.road&zoom=\d+&x=\d+&y=\d+&tileSize=256&subscription-key=abc%20123$/);
+  assert.match(source, /AZURE_MAPS_KEY: string = '__AZURE_MAPS_KEY__'/, 'The repository copy holds only a placeholder, never a key');
 });

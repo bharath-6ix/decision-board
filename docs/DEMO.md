@@ -12,7 +12,9 @@ The page informs; the dispatcher decides. It is read-only: it never changes sche
 |----|------|------------|-------------|
 | 1 | Frame | Open **Decision Board**. Point at the three counts (20 Unscheduled, 7 High priority, 3 Needs attention). | A dispatcher starts the day with 20 jobs that have no booking yet. |
 | 3 | What needs attention | Read the ranking. Click **High priority**, then **Needs attention**, then **Unscheduled** to reset. Point out the Past due and Parts pending flags. | Ranked by priority, then due time, using the priority colors from Field Service. |
-| 4 | VIP customer call | Open **WO 00007** (Toronto Design House, 24-workstation showroom install). Show **Customer status**: Appointment, Parts, Latest readiness call, Risks, Next step. | The draft is built from Dataverse facts. The dispatcher reviews it and communicates it; nothing is sent from the page. |
+| 4 | VIP customer call | Open **WO 00007** (Toronto Design House, 24-workstation showroom install). Show **Customer status**: Appointment, Parts, Latest readiness call, the **Timeline**, Risks, Next step. | The draft is built from Dataverse facts. The dispatcher reviews it and communicates it; nothing is sent from the page. |
+| 3 | What if (centerpiece) | Open the **What if** tab, choose **Mike Smith**. Point at the banner and the table of jobs that drop to 2 eligible. Click **Reset**. | Cover is simulated from skills and territory. Nothing is saved or changed. |
+| 3 | Where the work is | Open **Territories**: the schematic map and territory cards. | Jobs by location and territory; no street map. |
 | 3 | Cover a technician | Switch the panel to **Recover**. Show the skill match, the eligible count and the verdict pills. | Eligibility combines skill, territory and approved time off. Every work order has at least 3 eligible technicians. |
 | 1 | Hand-offs | Show **Ask Dispatcher Copilot**, **Open Schedule Board** and **Open in Field Service**. | The decision is made in Field Service; this page gets you there with context. |
 | 0 | Optional finish | Flip the **Dark mode** switch, then switch back. | Whole-app dark mode, remembered per browser. |

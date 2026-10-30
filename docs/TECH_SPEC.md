@@ -150,3 +150,7 @@ node <plugin>\scripts\check-griffel-styles.js --file .\pages\4ded1cbb-de53-4990-
 - The customer-update draft is offered only for the showroom job (WO 00007).
 - `cr5c8_requiredskill` is a copy kept in sync by script, not by a flow.
 - Automated tests use stand-in components; the live layout was reviewed manually and in the local preview.
+
+### Compatibility rule
+
+The Dynamics host can translate the page to older JavaScript (ES5), where spreading or looping over a Map, Set or iterator silently gives nothing. Use `Array.from(...)` for those. The test suite translates the page to ES5 and checks the map, territory and skill code.
