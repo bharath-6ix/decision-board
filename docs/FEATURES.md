@@ -89,3 +89,25 @@ Two groups in the left pane: **Decision Board** (the page) and **Dispatch Data**
 ## Not included
 
 Embedded agent chat, invoking the Scheduling Operations Agent, live ERP, outbound messages, automatic scheduling, calendar or travel optimization, and AI-generated text.
+
+## What if a technician is out
+
+The **What if** tab lets the dispatcher pick a technician and see, for all unscheduled jobs, which ones lose cover without them: how many eligible technicians each job has before and after, which jobs fall below 3 eligible or have nobody qualified, and who could cover. It is a simulation in the browser only: nothing is saved or changed. It uses skills and territory only, like Recover.
+
+![What if](screenshots/08-what-if.png)
+
+## Today at a glance
+
+Five tiles filter the queue: Unscheduled, Emergency, High priority, Needs attention and Thin coverage (fewer than 3 eligible technicians). With a simulation running, Thin coverage shows the effect of the technician being out.
+
+## Territories
+
+The **Territories** tab shows a schematic map of job locations (from the work order latitude and longitude; no street map) and a card per territory with jobs, urgent jobs, jobs needing attention and technicians.
+
+![Territories](screenshots/09-territories.png)
+
+## VIP customer timeline
+
+For the Toronto Design House showroom job, Customer status adds a timeline of the readiness call, each parts order with its expected date and status, and the promise to the customer.
+
+![VIP timeline](screenshots/10-vip-timeline.png)

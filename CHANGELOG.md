@@ -3,6 +3,15 @@
 All notable changes to Decision Board are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/): patch for fixes, minor for features, major for breaking changes.
 
+## [Unreleased]
+
+### Added
+- What if simulator: remove a technician and see which jobs lose cover.
+- Today at a glance: Emergency and Thin coverage tiles.
+- Territories tab with a schematic job map and territory cards.
+- VIP customer timeline in Customer status.
+- Keyboard and screen reader support, forced-colors support, draft actions and email form link (from earlier experiments on branches).
+
 ## [2.3.2] - 2026-10-21
 
 ### Fixed

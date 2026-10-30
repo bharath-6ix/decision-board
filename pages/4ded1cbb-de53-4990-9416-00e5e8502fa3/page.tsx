@@ -182,7 +182,8 @@ type SkillState = { status: 'loading' } | { status: 'ready'; skills: RequiredSki
 export type QueueSortKey = 'wo' | 'customer' | 'priority' | 'due' | 'status';
 export type SortDirection = 'asc' | 'desc';
 type DrawerTab = 'status' | 'recover';
-type KpiFilter = 'all' | 'high' | 'attention';
+type KpiFilter = 'all' | 'emergency' | 'high' | 'attention' | 'thin';
+type BoardView = 'queue' | 'whatif' | 'territory';
 type AccountRow = { accountid?: string; name?: string; statecode?: number };
 type WorkOrderRow = {
     msdyn_workorderid?: string; msdyn_name?: string; msdyn_autonumbering?: string;
@@ -191,7 +192,9 @@ type WorkOrderRow = {
     msdyn_timewindowstart?: unknown; msdyn_timewindowend?: unknown; msdyn_timefrompromised?: unknown;
     msdyn_timetopromised?: unknown; msdyn_totalestimatedduration?: number;
     _msdyn_priority_value?: string; msdyn_workordersummary?: string; cr5c8_requiredskill?: string;
+    msdyn_latitude?: number; msdyn_longitude?: number;
 };
+type TerritoryRow = { territoryid?: string; name?: string };
 type PriorityRow = { msdyn_priorityid?: string; msdyn_name?: string; msdyn_prioritycolor?: string; statecode?: number };
 type BookingRow = {
     bookableresourcebookingid?: string; statecode?: number; _bookingstatus_value?: string;
@@ -259,6 +262,7 @@ type DashboardData = {
     contacts: Dataset<ContactRow>;
     phoneCalls: Dataset<PhoneCallRow>;
     priorities: Dataset<PriorityRow>;
+    territories: Dataset<TerritoryRow>;
     loadedAt: string;
 };
 export type CandidateEvidence = {
@@ -793,10 +797,10 @@ async function fetchDashboard(dataApi: GeneratedComponentProps['dataApi']): Prom
     const [
         accounts, workOrders, bookings, bookingStatuses, requirements, partsOrders, resources,
         requirementSkills, resourceSkills, characteristics, timeOff, resourceTerritories,
-        contacts, phoneCalls, priorities,
+        contacts, phoneCalls, priorities, territories,
     ] = await Promise.all([
         readRows<AccountRow>(dataApi.queryTable('account', { select: ['accountid', 'name', 'statecode'], pageSize: 100 })),
-        readRows<WorkOrderRow>(dataApi.queryTable('msdyn_workorder', { select: ['msdyn_workorderid', 'msdyn_name', 'msdyn_autonumbering', 'msdyn_systemstatus', 'statecode', '_msdyn_priority_value', 'msdyn_workordersummary', 'cr5c8_requiredskill', '_msdyn_serviceaccount_value', '_msdyn_serviceterritory_value', 'msdyn_datewindowstart', 'msdyn_datewindowend', 'msdyn_timewindowstart', 'msdyn_timewindowend', 'msdyn_timefrompromised', 'msdyn_timetopromised', 'msdyn_totalestimatedduration'], pageSize: 100 })),
+        readRows<WorkOrderRow>(dataApi.queryTable('msdyn_workorder', { select: ['msdyn_workorderid', 'msdyn_name', 'msdyn_autonumbering', 'msdyn_systemstatus', 'statecode', '_msdyn_priority_value', 'msdyn_workordersummary', 'cr5c8_requiredskill', '_msdyn_serviceaccount_value', '_msdyn_serviceterritory_value', 'msdyn_datewindowstart', 'msdyn_datewindowend', 'msdyn_timewindowstart', 'msdyn_timewindowend', 'msdyn_timefrompromised', 'msdyn_timetopromised', 'msdyn_totalestimatedduration', 'msdyn_latitude', 'msdyn_longitude'], pageSize: 100 })),
         readRows<BookingRow>(dataApi.queryTable('bookableresourcebooking', { select: ['bookableresourcebookingid', 'statecode', '_bookingstatus_value', '_msdyn_workorder_value', '_resource_value', 'starttime', 'endtime'], pageSize: 100 })),
         readRows<BookingStatusRow>(dataApi.queryTable('bookingstatus', { select: ['bookingstatusid', 'name', 'status', 'msdyn_fieldservicestatus', 'statecode'], pageSize: 100 })),
         readRows<RequirementRow>(dataApi.queryTable('msdyn_resourcerequirement', { select: ['msdyn_resourcerequirementid', 'statecode', '_msdyn_workorder_value', '_msdyn_territory_value'], pageSize: 100 })),
@@ -810,12 +814,138 @@ async function fetchDashboard(dataApi: GeneratedComponentProps['dataApi']): Prom
         readRows<ContactRow>(dataApi.queryTable('contact', { select: ['contactid', 'fullname', 'statecode', '_accountid_value', '_parentcustomerid_value'], pageSize: 100 })),
         readRows<PhoneCallRow>(dataApi.queryTable('phonecall', { select: ['activityid', 'subject', 'description', 'statecode', 'scheduledstart', 'actualstart', 'actualend', 'createdon', '_regardingobjectid_value'], pageSize: 100 })),
         readRows<PriorityRow>(dataApi.queryTable('msdyn_priority', { select: ['msdyn_priorityid', 'msdyn_name', 'msdyn_prioritycolor', 'statecode'], pageSize: 100 })),
+        readRows<TerritoryRow>(dataApi.queryTable('territory', { select: ['territoryid', 'name'], pageSize: 100 })),
     ]);
     return {
         accounts, workOrders, bookings, bookingStatuses, requirements, partsOrders, resources,
         requirementSkills, resourceSkills, characteristics, timeOff, resourceTerritories,
-        contacts, phoneCalls, priorities, loadedAt: new Date().toISOString(),
+        contacts, phoneCalls, priorities, territories, loadedAt: new Date().toISOString(),
     };
+}
+
+export type JobCover = { count: number; known: boolean; people: Array<{ id: string; name: string }> };
+
+// Who could take each job from skills and territory only, optionally with one technician removed.
+export function coverMap(orders: WorkOrderRow[], snapshot: CoverageSnapshot, absentResourceId: string): Map<string, JobCover> {
+    const result = new Map<string, JobCover>();
+    for (const order of orders) {
+        const id = lookupId(order.msdyn_workorderid);
+        const required = requiredSkillsFromField(order);
+        if (!required) { result.set(id, { count: 0, known: false, people: [] }); continue; }
+        const people = coverageFor({ order, absentResourceId, snapshot, required }).candidates
+            .filter((candidate) => candidate.classification !== 'excluded')
+            .map((candidate) => ({ id: lookupId(candidate.resource.bookableresourceid), name: text(candidate.resource.name, 'Unnamed resource') }));
+        result.set(id, { count: people.length, known: true, people });
+    }
+    return result;
+}
+
+export type OutageRow = { id: string; before: number; after: number; level: 'none' | 'thin' | 'ok'; people: string[] };
+
+// Re-runs cover for every job without one technician. Nothing is saved; it only reads the loaded data.
+export function simulateOutage(orders: WorkOrderRow[], snapshot: CoverageSnapshot, outId: string): { rows: OutageRow[]; eligibleFor: number; thin: number; none: number } {
+    const before = coverMap(orders, snapshot, '');
+    const after = coverMap(orders, snapshot, outId);
+    const rows: OutageRow[] = [];
+    for (const order of orders) {
+        const id = lookupId(order.msdyn_workorderid);
+        const was = before.get(id);
+        const now = after.get(id);
+        if (!was || !now || !was.known || !was.people.some((person) => person.id === outId)) continue;
+        rows.push({ id, before: was.count, after: now.count, level: now.count === 0 ? 'none' : now.count < MIN_ELIGIBLE ? 'thin' : 'ok', people: now.people.map((person) => person.name) });
+    }
+    const weight = { none: 0, thin: 1, ok: 2 } as const;
+    const ordered = rows.map((row, index) => ({ row, index }))
+        .sort((a, b) => weight[a.row.level] - weight[b.row.level] || a.row.after - b.row.after || a.index - b.index).map((entry) => entry.row);
+    return { rows: ordered, eligibleFor: rows.length, thin: rows.filter((row) => row.level === 'thin').length, none: rows.filter((row) => row.level === 'none').length };
+}
+
+export type TerritoryGroup = { id: string; name: string; jobs: number; urgent: number; attention: number; technicians: number };
+
+export function groupByTerritory(
+    rows: Array<{ order: WorkOrderRow; priorityRank: number; attention: string[] }>, territories: TerritoryRow[], links: ResourceTerritoryRow[],
+): TerritoryGroup[] {
+    const names = new Map(territories.map((row) => [lookupId(row.territoryid), text(row.name, 'Unnamed territory')] as const));
+    const ids = new Set<string>([...names.keys(), ...rows.map((row) => lookupId(row.order._msdyn_serviceterritory_value))]);
+    const groups = [...ids].map((id): TerritoryGroup => {
+        const mine = rows.filter((row) => lookupId(row.order._msdyn_serviceterritory_value) === id);
+        const people = new Set(links.filter((link) => isActiveOrUnstated(link) && lookupId(link._msdyn_territory_value) === id).map((link) => lookupId(link._msdyn_resource_value)));
+        return {
+            id, name: id ? names.get(id) ?? 'Territory' : 'No territory', jobs: mine.length,
+            urgent: mine.filter((row) => row.priorityRank <= 1).length, attention: mine.filter((row) => row.attention.length > 0).length, technicians: people.size,
+        };
+    });
+    return groups.filter((group) => group.jobs > 0 || group.id).sort((a, b) => b.jobs - a.jobs || a.name.localeCompare(b.name));
+}
+
+export type MapDot = { key: string; x: number; y: number; count: number; color: string; labels: string[] };
+
+// Schematic map: places jobs by latitude and longitude on a flat canvas, with no street map behind it.
+export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priorityColor: string; priorityRank: number }>, width: number, height: number): { dots: MapDot[]; missing: number } {
+    const points = new Map<string, { lat: number; lon: number; rows: typeof rows }>();
+    let missing = 0;
+    for (const row of rows) {
+        const lat = Number(row.order.msdyn_latitude);
+        const lon = Number(row.order.msdyn_longitude);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) { missing += 1; continue; }
+        const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+        const entry = points.get(key) ?? { lat, lon, rows: [] };
+        entry.rows.push(row);
+        points.set(key, entry);
+    }
+    const list = [...points.entries()];
+    if (list.length === 0) return { dots: [], missing };
+    const pad = 40;
+    const lats = list.map(([, entry]) => entry.lat);
+    const lons = list.map(([, entry]) => entry.lon);
+    const meanLat = lats.reduce((sum, value) => sum + value, 0) / lats.length;
+    const flatten = Math.cos((meanLat * Math.PI) / 180);
+    const spanX = (Math.max(...lons) - Math.min(...lons)) * flatten;
+    const spanY = Math.max(...lats) - Math.min(...lats);
+    const scale = Math.min(spanX > 0 ? (width - 2 * pad) / spanX : Infinity, spanY > 0 ? (height - 2 * pad) / spanY : Infinity);
+    const unit = Number.isFinite(scale) ? scale : 0;
+    const offsetX = (width - spanX * unit) / 2;
+    const offsetY = (height - spanY * unit) / 2;
+    const dots = list.map(([key, entry]): MapDot => {
+        const top = [...entry.rows].sort((a, b) => a.priorityRank - b.priorityRank)[0];
+        return {
+            key, count: entry.rows.length, color: top.priorityColor, labels: entry.rows.map((row) => `WO ${row.label}`),
+            x: offsetX + (entry.lon - Math.min(...lons)) * flatten * unit,
+            y: offsetY + (Math.max(...lats) - entry.lat) * unit,
+        };
+    });
+    return { dots, missing };
+}
+
+export type TimelineEvent = { when: number | null; whenLabel: string; kind: 'call' | 'parts' | 'due'; title: string; detail: string };
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function shortDate(value: unknown): string {
+    if (typeof value === 'string') {
+        const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (match) return `${MONTHS[Number(match[2]) - 1]} ${Number(match[3])}`;
+    }
+    const time = toMillis(value);
+    return time === null ? 'Date not recorded' : dueLabel(time);
+}
+
+// One ordered list of what has happened and what is promised for a customer, from data already loaded.
+export function buildCustomerTimeline(input: { calls: PhoneCallRow[]; parts: PartOrderRow[]; deadline: number | null }): TimelineEvent[] {
+    const events: TimelineEvent[] = [];
+    for (const call of input.calls) {
+        const when = toMillis(call.actualstart) ?? toMillis(call.actualend) ?? toMillis(call.scheduledstart) ?? toMillis(call.createdon);
+        events.push({ when, whenLabel: when === null ? 'Date not recorded' : dueLabel(when), kind: 'call', title: `Call: ${text(call.subject, 'Phone call')}`, detail: 'Recorded phone call' });
+    }
+    for (const part of input.parts) {
+        const when = toMillis(part.cr5c8_expecteddate);
+        events.push({
+            when, whenLabel: when === null ? 'Date not recorded' : shortDate(part.cr5c8_expecteddate), kind: 'parts',
+            title: `${text(part.cr5c8_partordernumber, 'Parts order')} ${text(part.cr5c8_partname)}`.trim(),
+            detail: `${statusLabel(part.cr5c8_status)}${when === null ? '' : ' · expected'}`,
+        });
+    }
+    if (input.deadline !== null) events.push({ when: input.deadline, whenLabel: dueLabel(input.deadline), kind: 'due', title: 'Promised to the customer', detail: 'End of the promise window' });
+    return events.sort((a, b) => (a.when === null ? 1 : 0) - (b.when === null ? 1 : 0) || (a.when ?? 0) - (b.when ?? 0));
 }
 
 function summarizeDashboard(value: DashboardData | null): { errors: string[]; partial: string[] } {
@@ -850,6 +980,27 @@ function stylesForPage() {
         divider: { color: tokens.colorNeutralStroke1 },
         heading: { margin: 0, color: tokens.colorNeutralForeground1 },
         spacer: { flexGrow: 1 },
+        panel: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalS, padding: tokens.spacingHorizontalL },
+        viewTabs: { display: 'flex', gap: tokens.spacingHorizontalXS, flexWrap: 'wrap' },
+        map: { width: '100%', height: 'auto', maxHeight: '22rem' },
+        mapBase: { fill: tokens.colorNeutralBackground3 },
+        mapText: { fill: tokens.colorNeutralForegroundOnBrand, fontWeight: 700, fontSize: '12px' },
+        territoryGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))', gap: tokens.spacingHorizontalM },
+        territoryCard: {
+            display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXS, padding: tokens.spacingHorizontalM,
+            backgroundColor: tokens.colorNeutralBackground1, border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge,
+        },
+        simBanner: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
+        timeline: {
+            listStyleType: 'none', margin: 0, paddingLeft: tokens.spacingHorizontalL, display: 'flex', flexDirection: 'column',
+            gap: tokens.spacingVerticalS, borderLeft: `2px solid ${tokens.colorNeutralStroke2}`,
+        },
+        timelineItem: { display: 'flex', alignItems: 'flex-start', gap: tokens.spacingHorizontalS },
+        timelineDot: { width: '0.6rem', height: '0.6rem', borderRadius: tokens.borderRadiusCircular, marginTop: '0.35rem', marginLeft: '-1.4rem', flexShrink: 0 },
+        dotCall: { backgroundColor: tokens.colorBrandBackground },
+        dotParts: { backgroundColor: tokens.colorStatusWarningForeground1 },
+        dotDue: { backgroundColor: tokens.colorStatusDangerForeground1 },
+        timelineWhen: { fontWeight: 600, fontSize: '0.8rem', color: tokens.colorNeutralForeground2 },
         actionRow: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: tokens.spacingHorizontalS },
         linkDisabled: { opacity: 0.5, cursor: 'not-allowed', pointerEvents: 'none' },
         srOnly: { position: 'absolute', width: '1px', height: '1px', overflowX: 'hidden', overflowY: 'hidden', whiteSpace: 'nowrap', clip: 'rect(0, 0, 0, 0)' },
@@ -934,7 +1085,7 @@ function stylesForPage() {
         main: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalM, flexGrow: 1, minWidth: 0, width: '100%' },
         kpis: { display: 'flex', gap: tokens.spacingHorizontalM, flexWrap: 'wrap' },
         kpi: {
-            flexGrow: 1, flexBasis: '10rem', textAlign: 'left', cursor: 'pointer',
+            flexGrow: 1, flexBasis: '8rem', textAlign: 'left', cursor: 'pointer',
             backgroundColor: tokens.colorNeutralBackground1, color: tokens.colorNeutralForeground1,
             border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge,
             padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`, fontFamily: 'inherit',
@@ -1093,6 +1244,8 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     const [drawerTab, setDrawerTab] = useState<DrawerTab>('status');
     const [absentId, setAbsentId] = useState('');
     const [draft, setDraft] = useState<{ workOrderId: string; body: string } | null>(null);
+    const [view, setView] = useState<BoardView>('queue');
+    const [simOutId, setSimOutId] = useState('');
     const [reviewed, setReviewed] = useState(false);
     const [copied, setCopied] = useState('');
     const [dark, setDark] = useState<boolean>(() => readStoredTheme());
@@ -1163,16 +1316,30 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
         });
     }, [snapshot, accountNames]);
 
+    const queueOrders = useMemo(() => queue.map((row) => row.order), [queue]);
+    const coverShown = useMemo(() => snapshot ? coverMap(queueOrders, snapshot, simOutId) : new Map<string, JobCover>(), [snapshot, queueOrders, simOutId]);
+    const thinIds = useMemo(() => new Set(queue.filter((row) => {
+        const cover = coverShown.get(row.id);
+        return !!cover && cover.known && cover.count < MIN_ELIGIBLE;
+    }).map((row) => row.id)), [queue, coverShown]);
+    const outage = useMemo(() => snapshot && simOutId ? simulateOutage(queueOrders, snapshot, simOutId) : null, [snapshot, queueOrders, simOutId]);
     const counts = useMemo(() => ({
         all: queue.length,
+        emergency: queue.filter((row) => row.priorityRank === 0).length,
         high: queue.filter((row) => row.priorityRank <= 1).length,
         attention: queue.filter((row) => row.attention.length > 0).length,
-    }), [queue]);
+        thin: thinIds.size,
+    }), [queue, thinIds]);
     const visibleRows = useMemo(() => {
-        const filtered = queue.filter((row) => filter === 'all' || (filter === 'high' ? row.priorityRank <= 1 : row.attention.length > 0));
+        const keep = (row: (typeof queue)[number]) => filter === 'all' || (filter === 'emergency' ? row.priorityRank === 0
+            : filter === 'high' ? row.priorityRank <= 1 : filter === 'thin' ? thinIds.has(row.id) : row.attention.length > 0);
+        const filtered = queue.filter(keep);
         return sort ? sortQueueRows(filtered, sort.key, sort.direction) : filtered;
-    }, [queue, filter, sort]);
+    }, [queue, filter, sort, thinIds]);
+    const territoryGroups = useMemo(() => snapshot ? groupByTerritory(queue, snapshot.territories.rows, snapshot.resourceTerritories.rows) : [], [snapshot, queue]);
+    const mapView = useMemo(() => mapDots(queue, 600, 300), [queue]);
     const selected = useMemo(() => queue.find((row) => row.id === selectedId) ?? null, [queue, selectedId]);
+    const queueById = useMemo(() => new Map(queue.map((row) => [row.id, row] as const)), [queue]);
     const requiredState = selected ? skillInfo[selected.id] : undefined;
 
     useEffect(() => {
@@ -1305,6 +1472,27 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                     <strong>{selected.attention.join(' · ')}.</strong>{partsPending && ' Not all parts are recorded Delivered; “On Truck” is not “Delivered”.'}{selected.attention.includes('Past due') && ' The promised time has passed.'}
                 </div>
                 : <div className={`${styles.callout} ${styles.calloutOk}`} role="status">No blockers recorded in the loaded data.</div>}
+            {isProtectedWorkOrder(selected.order) && (() => {
+                const events = buildCustomerTimeline({
+                    calls: snapshot.phoneCalls.rows.filter((row) => (row.statecode === 0 || row.statecode === 1) && relatedIds.has(lookupId(row._regardingobjectid_value))),
+                    parts: customerParts, deadline: selected.deadline,
+                });
+                if (events.length === 0) return null;
+                const dotFor = { call: styles.dotCall, parts: styles.dotParts, due: styles.dotDue } as const;
+                return <>
+                    <Text weight="semibold">Timeline</Text>
+                    <ol className={styles.timeline} aria-label="Customer timeline">
+                        {events.map((event, index) => <li key={`${event.kind}-${index}`} className={styles.timelineItem}>
+                            <span className={`${styles.timelineDot} ${dotFor[event.kind]}`} aria-hidden="true" />
+                            <div>
+                                <div className={styles.timelineWhen}>{event.whenLabel}</div>
+                                <div>{event.title}</div>
+                                <div className={styles.small}>{event.detail}</div>
+                            </div>
+                        </li>)}
+                    </ol>
+                </>;
+            })()}
             {isProtectedWorkOrder(selected.order) && <>
                 <div><Button appearance="primary" onClick={generateDraft}>Draft customer update</Button></div>
                 {draft?.workOrderId === selected.id && <>
@@ -1401,15 +1589,27 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                         <div className={styles.kpis} role="group" aria-label="Filter work">
                             {([
                                 { key: 'all', label: 'Unscheduled', note: 'all open work', value: counts.all },
+                                { key: 'emergency', label: 'Emergency', note: 'handle now', value: counts.emergency },
                                 { key: 'high', label: 'High priority', note: 'handle first', value: counts.high },
                                 { key: 'attention', label: 'Needs attention', note: 'parts pending or past due', value: counts.attention },
+                                { key: 'thin', label: 'Thin coverage', note: simOutId ? `if ${text(activeResources.find((row) => lookupId(row.bookableresourceid) === simOutId)?.name, 'the technician')} is out` : `fewer than ${MIN_ELIGIBLE} eligible`, value: counts.thin },
                             ] as const).map((item) => <button type="button" key={item.key} aria-pressed={filter === item.key}
-                                className={`${styles.kpi} ${filter === item.key ? styles.kpiActive : ''}`} onClick={() => setFilter(item.key)}>
+                                className={`${styles.kpi} ${filter === item.key ? styles.kpiActive : ''}`} onClick={() => { setFilter(item.key); setView('queue'); }}>
                                 <span className={styles.kpiValue}>{item.value}</span>
                                 <span className={styles.kpiLabel}>{item.label}</span>
                                 <span className={styles.small}>{item.note}</span>
                             </button>)}
                         </div>
+                        {simOutId && <div role="status" className={`${styles.callout} ${styles.calloutWarn} ${styles.simBanner}`}>
+                            <span>Simulation on: {text(activeResources.find((row) => lookupId(row.bookableresourceid) === simOutId)?.name, 'A technician')} is out. Nothing is saved or changed.</span>
+                            <Button appearance="secondary" size="small" onClick={() => setSimOutId('')}>Reset</Button>
+                        </div>}
+                        <div className={styles.tabs} role="tablist" aria-label="Board views">
+                            {([{ key: 'queue', label: 'Queue' }, { key: 'whatif', label: 'What if' }, { key: 'territory', label: 'Territories' }] as const).map((item) =>
+                                <button type="button" role="tab" key={item.key} aria-selected={view === item.key}
+                                    className={`${styles.tab} ${view === item.key ? styles.tabOn : ''}`} onClick={() => setView(item.key)}>{item.label}</button>)}
+                        </div>
+                        {view === 'queue' && <>
                         <div className={styles.sectionHeading}>
                             <Text as="h2" size={400} weight="semibold">Work to handle next</Text>
                             <Text className={styles.small}>{visibleRows.length} of {queue.length} · {sort ? `sorted by ${SORT_COLUMNS.find((column) => column.key === sort.key)?.label} (${sort.direction === 'asc' ? 'ascending' : 'descending'})` : 'ranked by priority, then due time'}</Text>
@@ -1451,6 +1651,77 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                             {visibleRows.length === 0 && <div className={styles.empty}>{queue.length === 0 ? 'No unscheduled work orders were found.' : 'No work orders match this filter.'}{queue.length > 0 && <div><Button appearance="secondary" onClick={() => setFilter('all')}>Show all work orders</Button></div>}</div>}
                         </div>
                         <Text className={styles.small}>Select a work order for customer status and cover options. Press Esc to close.</Text>
+                        </>}
+                        {view === 'whatif' && <section aria-label="What if a technician is out" className={`${styles.card} ${styles.panel}`}>
+                            <Text as="h2" size={400} weight="semibold">What if a technician is out?</Text>
+                            <Text className={styles.small}>Pick a technician to see which jobs lose cover. This is a simulation: nothing is saved or changed.</Text>
+                            <div className={styles.actionRow}>
+                                <select className={styles.select} value={simOutId} onChange={(event) => setSimOutId(event.target.value)} aria-label="Technician who is out">
+                                    <option value="">Choose a technician…</option>
+                                    {activeResources.map((resource) => <option key={resource.bookableresourceid} value={lookupId(resource.bookableresourceid)}>{text(resource.name, 'Unnamed resource')}</option>)}
+                                </select>
+                                {simOutId && <Button appearance="secondary" onClick={() => setSimOutId('')}>Reset</Button>}
+                            </div>
+                            {outage && (() => {
+                                const outName = text(activeResources.find((row) => lookupId(row.bookableresourceid) === simOutId)?.name, 'This technician');
+                                return <>
+                                    <div role="status" className={`${styles.callout} ${outage.none + outage.thin > 0 ? styles.calloutWarn : styles.calloutOk}`}>
+                                        <strong>{outName}</strong> can take {outage.eligibleFor} of {queue.length} jobs. Without them, {outage.none} {outage.none === 1 ? 'job has' : 'jobs have'} nobody qualified and {outage.thin} {outage.thin === 1 ? 'job has' : 'jobs have'} fewer than {MIN_ELIGIBLE} eligible technicians.
+                                    </div>
+                                    {outage.rows.length === 0 ? <Text className={styles.small}>None of the loaded jobs depend on {outName}.</Text>
+                                        : <div className={styles.card}><table className={styles.table}>
+                                            <thead><tr>
+                                                {['Work order', 'Customer', 'Skill', 'Eligible', 'Could cover'].map((label) => <th scope="col" key={label} className={`${styles.th} ${styles.thStatic}`}>{label}</th>)}
+                                            </tr></thead>
+                                            <tbody>
+                                                {outage.rows.map((row) => {
+                                                    const job = queueById.get(row.id);
+                                                    if (!job) return null;
+                                                    return <tr key={row.id} className={styles.tr} onClick={() => openRow(row.id)}>
+                                                        <td className={styles.td}>
+                                                            <button type="button" className={styles.woButton} onClick={(event) => { event.stopPropagation(); openRow(row.id); }}>WO {job.label}</button>
+                                                            <div className={styles.small}>{job.summary}</div>
+                                                        </td>
+                                                        <td className={styles.td}>{job.customer}</td>
+                                                        <td className={styles.td}>{requiredSkillsFromField(job.order)?.labels.join(', ') || '—'}</td>
+                                                        <td className={styles.td}><span className={`${styles.pill} ${row.level === 'none' ? styles.pillHigh : row.level === 'thin' ? styles.pillMedium : styles.pillOk}`}>{row.before} → {row.after}</span></td>
+                                                        <td className={styles.td}>{row.people.length === 0 ? 'Nobody qualified' : `${row.people.slice(0, 3).join(', ')}${row.people.length > 3 ? ` +${row.people.length - 3}` : ''}`}</td>
+                                                    </tr>;
+                                                })}
+                                            </tbody>
+                                        </table></div>}
+                                </>;
+                            })()}
+                            <Text className={styles.small}>Skills and territory only. Availability and travel are not checked; validate in Schedule Assistant.</Text>
+                        </section>}
+                        {view === 'territory' && <section aria-label="Territories" className={styles.main}>
+                            <div className={`${styles.card} ${styles.panel}`}>
+                                <Text as="h2" size={400} weight="semibold">Where the work is</Text>
+                                {mapView.dots.length === 0 ? <Text className={styles.small}>No job locations are recorded.</Text>
+                                    : <svg viewBox="0 0 600 300" className={styles.map} role="img" aria-label={`Schematic map of ${queue.length - mapView.missing} jobs at ${mapView.dots.length} locations`}>
+                                        <rect x="0" y="0" width="600" height="300" rx="8" className={styles.mapBase} />
+                                        {mapView.dots.map((dot) => {
+                                            const color = /^[0-9a-f]{6}$/i.test(dot.color) ? `#${dot.color}` : 'gray';
+                                            return <g key={dot.key}>
+                                                <title>{`${dot.count} ${dot.count === 1 ? 'job' : 'jobs'}: ${dot.labels.join(', ')}`}</title>
+                                                <circle cx={dot.x} cy={dot.y} r={Math.min(26, 10 + dot.count * 3)} style={{ fill: color, stroke: 'white', strokeWidth: 2 }} />
+                                                <text x={dot.x} y={dot.y + 4} textAnchor="middle" className={styles.mapText}>{dot.count}</text>
+                                            </g>;
+                                        })}
+                                    </svg>}
+                                <Text className={styles.small}>Schematic only, no street map. Dot size is the number of jobs at the same address; colour is the highest priority there.{mapView.missing > 0 ? ` ${mapView.missing} jobs have no coordinates and are not drawn.` : ''}</Text>
+                            </div>
+                            <div className={styles.territoryGrid}>
+                                {territoryGroups.map((group) => <div key={group.id || 'none'} className={styles.territoryCard}>
+                                    <Text as="h3" weight="semibold">{group.name}</Text>
+                                    <Text className={styles.small}>{group.jobs} {group.jobs === 1 ? 'job' : 'jobs'} · {group.urgent} urgent · {group.attention} need attention · {group.technicians} technicians</Text>
+                                    {queue.filter((row) => lookupId(row.order._msdyn_serviceterritory_value) === group.id).slice(0, 5).map((row) => <div key={row.id} className={styles.actionRow}>
+                                        <button type="button" className={styles.woButton} onClick={() => openRow(row.id)}>WO {row.label}</button>
+                                        <span className={styles.pill} style={priorityStyle(row.priorityColor)}>{row.priority}</span>
+                                    </div>)}
+                                </div>)}
+                            </div>
+                        </section>}
                     </>}
                     <footer className={styles.footer}>The dispatcher reviews and decides. This page does not change schedules or records.</footer>
                 </div>

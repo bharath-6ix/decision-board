@@ -30,7 +30,9 @@
         "msdyn_timewindowend",
         "msdyn_timefrompromised",
         "msdyn_timetopromised",
-        "msdyn_totalestimatedduration"
+        "msdyn_totalestimatedduration",
+        "msdyn_latitude",
+        "msdyn_longitude"
       ],
       "pageSize": 100
     }
@@ -211,6 +213,16 @@
         "msdyn_name",
         "msdyn_prioritycolor",
         "statecode"
+      ],
+      "pageSize": 100
+    }
+  },
+  {
+    "table": "territory",
+    "query": {
+      "select": [
+        "territoryid",
+        "name"
       ],
       "pageSize": 100
     }

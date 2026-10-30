@@ -404,7 +404,7 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
   }
   assert.equal(view.root.findAll(node => node.props && node.props.as === 'h1').map(flat)[0], 'Decision Board');
   assert.equal(view.root.findAllByType('iframe').length, 0);
-  assert.equal(buttons().filter(node => node.props.role === 'tab').length, 0, 'No tabs before a work order is selected');
+  assert.deepEqual(buttons().filter(node => node.props.role === 'tab').map(flat), ['Queue', 'What if', 'Territories'], 'Only the board view tabs show before a work order is selected');
   const copilot = view.root.findAllByType('a').find(node => flat(node.props.children) === 'Ask Dispatcher Copilot ↗');
   assert.ok(copilot);
   assert.match(copilot.props.href, /f910a8b9-f974-4977-aae0-955647662aa0\/preview$/);
@@ -464,6 +464,24 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     await click(byText(kpi('High priority')));
     assert.equal(rowLabels().length, 4);
     await click(byText(kpi('Unscheduled')));
+    assert.equal(rowLabels().length, 12);
+
+    assert.match(kpi('Emergency'), /^\d+ /);
+    assert.match(kpi('Thin coverage'), /^\d+ /);
+    const boardTab = label => view.root.findAll(node => node.type === 'button' && node.props.role === 'tab').find(node => flat(node) === label);
+    await click(boardTab('What if'));
+    const outSelect = view.root.findAllByType('select').find(node => node.props['aria-label'] === 'Technician who is out');
+    const mikeId = view.root.findAllByType('option').find(node => flat(node) === 'Mike Smith').props.value;
+    await renderer.act(async () => { outSelect.props.onChange({ target: { value: mikeId } }); });
+    assert.match(flat(view.toJSON()), /Simulation on: Mike Smith is out\. Nothing is saved or changed\./);
+    assert.match(flat(view.toJSON()), /can take \d+ of 12 jobs/);
+    assert.match(kpi('Thin coverage'), /if Mike Smith is out/);
+    await click(buttons().find(node => flat(node) === 'Reset' && node.props.size !== 'small'));
+    assert.doesNotMatch(flat(view.toJSON()), /Simulation on/);
+    await click(boardTab('Territories'));
+    assert.match(flat(view.toJSON()), /Where the work is/);
+    assert.match(flat(view.toJSON()), /Schematic only, no street map|No job locations are recorded/);
+    await click(boardTab('Queue'));
     assert.equal(rowLabels().length, 12);
 
     assert.equal(sortState('Customer'), 'none');
@@ -697,4 +715,93 @@ test('email form link pre-fills subject, body and regarding work order, and is s
   assert.equal(params.get('regardingobjectid'), '923218e5-3e7d-4db6-9dfb-9fb599914f62');
   assert.equal(params.get('regardingobjecttype'), 'msdyn_workorder');
   assert.equal(rules.emailFormLink(base, 'id', '1', 's', 'x'.repeat(8000)), null);
+});
+
+const wowSnapshot = () => {
+  const dataset = rows => ({ rows, partial: false, error: null });
+  const person = (id, name) => ({ bookableresourceid: id, name, statecode: 0, resourcetype: 2 });
+  const skill = (resource, characteristic) => ({ statecode: 0, _resource_value: resource, _characteristic_value: characteristic });
+  const link = (resource) => ({ statecode: 0, _msdyn_resource_value: resource, _msdyn_territory_value: 't1' });
+  return {
+    resources: dataset([person('r1', 'Mike Smith'), person('r2', 'Jamal Ahmed'), person('r3', 'Noah Tremblay'), person('r4', 'Sofia Petrov')]),
+    resourceSkills: dataset([skill('r1', 'c1'), skill('r2', 'c1'), skill('r3', 'c1'), skill('r4', 'c2')]),
+    characteristics: dataset([{ characteristicid: 'c1', name: 'Electrical', statecode: 0 }, { characteristicid: 'c2', name: 'Assembly', statecode: 0 }]),
+    timeOff: dataset([]), resourceTerritories: dataset(['r1', 'r2', 'r3', 'r4'].map(link)),
+  };
+};
+const wowOrder = (id, skillName) => ({ msdyn_workorderid: id, msdyn_name: id, cr5c8_requiredskill: skillName, _msdyn_serviceterritory_value: 't1' });
+
+test('what-if outage removes one technician and reports jobs that lose cover', () => {
+  const snapshot = wowSnapshot();
+  const orders = [wowOrder('w1', 'Electrical'), wowOrder('w2', 'Assembly'), wowOrder('w3', 'Electrical')];
+  const mike = rules.simulateOutage(orders, snapshot, 'r1');
+  assert.equal(mike.eligibleFor, 2, 'Mike is eligible only for the two Electrical jobs');
+  assert.equal(mike.thin, 2);
+  assert.equal(mike.none, 0);
+  assert.deepEqual(mike.rows.map(row => [row.id, row.before, row.after, row.level]), [['w1', 3, 2, 'thin'], ['w3', 3, 2, 'thin']]);
+  assert.deepEqual(mike.rows[0].people, ['Jamal Ahmed', 'Noah Tremblay']);
+  const sofia = rules.simulateOutage(orders, snapshot, 'r4');
+  assert.deepEqual(sofia.rows.map(row => [row.id, row.after, row.level, row.people.length]), [['w2', 0, 'none', 0]]);
+  assert.equal(sofia.none, 1);
+  const nobody = rules.simulateOutage(orders, snapshot, 'r-missing');
+  assert.equal(nobody.rows.length, 0);
+});
+
+test('cover map marks jobs without a recorded skill as unknown and never counts them as thin', () => {
+  const map = rules.coverMap([wowOrder('w1', 'Electrical'), wowOrder('w9', '')], wowSnapshot(), '');
+  assert.deepEqual([map.get('w1').known, map.get('w1').count], [true, 3]);
+  assert.deepEqual([map.get('w9').known, map.get('w9').count], [false, 0]);
+});
+
+test('territory groups count jobs, urgent work and technicians and keep empty territories', () => {
+  const rows = [
+    { order: wowOrder('w1', 'Electrical'), priorityRank: 0, attention: ['Past due'] },
+    { order: wowOrder('w2', 'Assembly'), priorityRank: 3, attention: [] },
+    { order: { ...wowOrder('w3', 'Assembly'), _msdyn_serviceterritory_value: '' }, priorityRank: 2, attention: [] },
+  ];
+  const groups = rules.groupByTerritory(rows, [{ territoryid: 't1', name: 'Toronto Central' }, { territoryid: 't2', name: 'Toronto East' }],
+    wowSnapshot().resourceTerritories.rows);
+  assert.deepEqual(groups.map(group => [group.name, group.jobs, group.urgent, group.attention, group.technicians]),
+    [['Toronto Central', 2, 1, 1, 4], ['No territory', 1, 0, 0, 0], ['Toronto East', 0, 0, 0, 0]]);
+});
+
+test('map dots merge same-address jobs, use the top priority colour and skip jobs without coordinates', () => {
+  const job = (label, lat, lon, rank, color) => ({ order: { msdyn_latitude: lat, msdyn_longitude: lon }, label, priorityColor: color, priorityRank: rank });
+  const result = rules.mapDots([
+    job('1', 43.65, -79.40, 3, '69797E'), job('2', 43.65, -79.40, 0, 'A4262C'),
+    job('3', 43.66, -79.33, 2, '0078D4'), job('4', undefined, undefined, 1, 'EAA300'),
+  ], 600, 300);
+  assert.equal(result.missing, 1);
+  assert.equal(result.dots.length, 2);
+  const merged = result.dots.find(dot => dot.count === 2);
+  assert.equal(merged.color, 'A4262C');
+  assert.deepEqual(merged.labels, ['WO 1', 'WO 2']);
+  for (const dot of result.dots) assert.ok(dot.x >= 0 && dot.x <= 600 && dot.y >= 0 && dot.y <= 300, 'Dots stay inside the map');
+  const single = rules.mapDots([job('1', 43.65, -79.40, 0, 'A4262C')], 600, 300);
+  assert.deepEqual([single.dots[0].x, single.dots[0].y], [300, 150], 'A lone job is centred');
+});
+
+test('customer timeline orders calls, parts and the promise, with undated parts last', () => {
+  const events = rules.buildCustomerTimeline({
+    calls: [{ subject: 'Opening Day Readiness Check', actualstart: '2026-10-07T18:04:47Z' }],
+    parts: [
+      { cr5c8_partordernumber: 'PO-1002', cr5c8_partname: 'Chairs', cr5c8_status: 500340001 },
+      { cr5c8_partordernumber: 'PO-1001', cr5c8_partname: 'Frames', cr5c8_status: 500340000, cr5c8_expecteddate: '2026-10-28' },
+    ],
+    deadline: Date.parse('2026-10-29T20:00:00Z'),
+  });
+  assert.deepEqual(events.map(event => event.kind), ['call', 'parts', 'due', 'parts']);
+  assert.equal(events[1].whenLabel, 'Oct 28');
+  assert.match(events[1].title, /PO-1001 Frames/);
+  assert.match(events[1].detail, /On Truck/);
+  assert.equal(events[3].whenLabel, 'Date not recorded');
+  assert.match(events[0].title, /Readiness Check/);
+});
+
+test('wow features are wired into the page', () => {
+  for (const name of ['simulateOutage', 'coverMap', 'groupByTerritory', 'mapDots', 'buildCustomerTimeline']) assert.equal(typeof rules[name], 'function', name);
+  assert.match(source, /queryTable\('territory'/);
+  assert.match(source, /'msdyn_latitude', 'msdyn_longitude'/);
+  assert.match(source, /aria-label="Customer timeline"/);
+  assert.match(source, /Nothing is saved or changed/);
 });
