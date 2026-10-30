@@ -182,7 +182,7 @@ type SkillState = { status: 'loading' } | { status: 'ready'; skills: RequiredSki
 export type QueueSortKey = 'wo' | 'customer' | 'priority' | 'due' | 'status';
 export type SortDirection = 'asc' | 'desc';
 type DrawerTab = 'status' | 'recover';
-type KpiFilter = 'all' | 'emergency' | 'high' | 'attention' | 'thin';
+type KpiFilter = 'all' | 'emergency' | 'high' | 'attention';
 type BoardView = 'queue' | 'whatif' | 'territory';
 type AccountRow = { accountid?: string; name?: string; statecode?: number };
 type WorkOrderRow = {
@@ -588,7 +588,7 @@ export function buildCustomerStatus(input: {
         section('Latest readiness call', callLines),
         section('Risks', risks),
         section('Next step', ['Bharath reviews and communicates.'])].join('\n\n');
-    return { body, sources: [...new Set(sources)] };
+    return { body, sources: Array.from(new Set(sources)) };
 }
 
 export function intervalsOverlap(
@@ -675,7 +675,7 @@ export function resolveRequiredSkills(input: {
         ? `value=${JSON.stringify(first._msdyn_characteristic_value) ?? 'missing'} (${typeOf(first._msdyn_characteristic_value)}); msdyn_name=${JSON.stringify(first.msdyn_name) ?? 'missing'} (${typeOf(first.msdyn_name)})`
         : '';
     return {
-        keys: [...unique.keys()], labels: [...unique.values()],
+        keys: Array.from(unique.keys()), labels: Array.from(unique.values()),
         ratingRequired: skills.some(row => !!lookupFrom(row, 'msdyn_ratingvalue')),
         territoryId: lookupId(reqs.find(row => !!lookupFrom(row, 'msdyn_territory'))?._msdyn_territory_value),
         requirementRows: reqs.length, skillRows: skills.length, sample,
@@ -866,8 +866,8 @@ export function groupByTerritory(
     rows: Array<{ order: WorkOrderRow; priorityRank: number; attention: string[] }>, territories: TerritoryRow[], links: ResourceTerritoryRow[],
 ): TerritoryGroup[] {
     const names = new Map(territories.map((row) => [lookupId(row.territoryid), text(row.name, 'Unnamed territory')] as const));
-    const ids = new Set<string>([...names.keys(), ...rows.map((row) => lookupId(row.order._msdyn_serviceterritory_value))]);
-    const groups = [...ids].map((id): TerritoryGroup => {
+    const ids = new Set<string>(Array.from(names.keys()).concat(rows.map((row) => lookupId(row.order._msdyn_serviceterritory_value))));
+    const groups = Array.from(ids).map((id): TerritoryGroup => {
         const mine = rows.filter((row) => lookupId(row.order._msdyn_serviceterritory_value) === id);
         const people = new Set(links.filter((link) => isActiveOrUnstated(link) && lookupId(link._msdyn_territory_value) === id).map((link) => lookupId(link._msdyn_resource_value)));
         return {
@@ -893,7 +893,7 @@ export function mapDots(rows: Array<{ order: WorkOrderRow; label: string; priori
         entry.rows.push(row);
         points.set(key, entry);
     }
-    const list = [...points.entries()];
+    const list = Array.from(points.entries());
     if (list.length === 0) return { dots: [], missing };
     const pad = 40;
     const lats = list.map(([, entry]) => entry.lat);
@@ -1317,25 +1317,19 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
     }, [snapshot, accountNames]);
 
     const queueOrders = useMemo(() => queue.map((row) => row.order), [queue]);
-    const coverShown = useMemo(() => snapshot ? coverMap(queueOrders, snapshot, simOutId) : new Map<string, JobCover>(), [snapshot, queueOrders, simOutId]);
-    const thinIds = useMemo(() => new Set(queue.filter((row) => {
-        const cover = coverShown.get(row.id);
-        return !!cover && cover.known && cover.count < MIN_ELIGIBLE;
-    }).map((row) => row.id)), [queue, coverShown]);
     const outage = useMemo(() => snapshot && simOutId ? simulateOutage(queueOrders, snapshot, simOutId) : null, [snapshot, queueOrders, simOutId]);
     const counts = useMemo(() => ({
         all: queue.length,
         emergency: queue.filter((row) => row.priorityRank === 0).length,
         high: queue.filter((row) => row.priorityRank <= 1).length,
         attention: queue.filter((row) => row.attention.length > 0).length,
-        thin: thinIds.size,
-    }), [queue, thinIds]);
+    }), [queue]);
     const visibleRows = useMemo(() => {
         const keep = (row: (typeof queue)[number]) => filter === 'all' || (filter === 'emergency' ? row.priorityRank === 0
-            : filter === 'high' ? row.priorityRank <= 1 : filter === 'thin' ? thinIds.has(row.id) : row.attention.length > 0);
+            : filter === 'high' ? row.priorityRank <= 1 : row.attention.length > 0);
         const filtered = queue.filter(keep);
         return sort ? sortQueueRows(filtered, sort.key, sort.direction) : filtered;
-    }, [queue, filter, sort, thinIds]);
+    }, [queue, filter, sort]);
     const territoryGroups = useMemo(() => snapshot ? groupByTerritory(queue, snapshot.territories?.rows ?? [], snapshot.resourceTerritories.rows) : [], [snapshot, queue]);
     const mapView = useMemo(() => mapDots(queue, 600, 300), [queue]);
     const selected = useMemo(() => queue.find((row) => row.id === selectedId) ?? null, [queue, selectedId]);
@@ -1423,7 +1417,7 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
             && (lookupId(row._parentcustomerid_value) === selected.customerId || lookupId(row._accountid_value) === selected.customerId));
         const customerOrderIds = new Set(snapshot.workOrders.rows.filter((row) => isActive(row) && lookupId(row._msdyn_serviceaccount_value) === selected.customerId)
             .map((row) => lookupId(row.msdyn_workorderid)));
-        const relatedIds = new Set([selected.customerId, ...contacts.map((row) => lookupId(row.contactid)), ...customerOrderIds]);
+        const relatedIds = new Set([selected.customerId].concat(contacts.map((row) => lookupId(row.contactid)), Array.from(customerOrderIds)));
         const callTime = (row: PhoneCallRow) => toMillis(row.actualstart) ?? toMillis(row.actualend) ?? toMillis(row.scheduledstart) ?? toMillis(row.createdon);
         const lastCall = snapshot.phoneCalls.rows.filter((row) => (row.statecode === 0 || row.statecode === 1) && relatedIds.has(lookupId(row._regardingobjectid_value)))
             .sort((a, b) => (callTime(b) ?? -Infinity) - (callTime(a) ?? -Infinity))[0];
@@ -1592,7 +1586,6 @@ const GeneratedComponent = (props: GeneratedComponentProps) => {
                                 { key: 'emergency', label: 'Emergency', note: 'handle now', value: counts.emergency },
                                 { key: 'high', label: 'High priority', note: 'handle first', value: counts.high },
                                 { key: 'attention', label: 'Needs attention', note: 'parts pending or past due', value: counts.attention },
-                                { key: 'thin', label: 'Thin coverage', note: simOutId ? `if ${text(activeResources.find((row) => lookupId(row.bookableresourceid) === simOutId)?.name, 'the technician')} is out` : `fewer than ${MIN_ELIGIBLE} eligible`, value: counts.thin },
                             ] as const).map((item) => <button type="button" key={item.key} aria-pressed={filter === item.key}
                                 className={`${styles.kpi} ${filter === item.key ? styles.kpiActive : ''}`} onClick={() => { setFilter(item.key); setView('queue'); }}>
                                 <span className={styles.kpiValue}>{item.value}</span>

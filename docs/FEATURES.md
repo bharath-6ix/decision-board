@@ -98,7 +98,7 @@ The **What if** tab lets the dispatcher pick a technician and see, for all unsch
 
 ## Today at a glance
 
-Five tiles filter the queue: Unscheduled, Emergency, High priority, Needs attention and Thin coverage (fewer than 3 eligible technicians). With a simulation running, Thin coverage shows the effect of the technician being out.
+Four tiles filter the queue: Unscheduled, Emergency, High priority and Needs attention.
 
 ## Territories
 

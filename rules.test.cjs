@@ -467,7 +467,7 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     assert.equal(rowLabels().length, 12);
 
     assert.match(kpi('Emergency'), /^\d+ /);
-    assert.match(kpi('Thin coverage'), /^\d+ /);
+    assert.equal(buttons().some(node => node.props['aria-pressed'] !== undefined && flat(node).includes('Thin coverage')), false, 'Thin coverage tile is gone');
     const boardTab = label => view.root.findAll(node => node.type === 'button' && node.props.role === 'tab').find(node => flat(node) === label);
     await click(boardTab('What if'));
     const outSelect = view.root.findAllByType('select').find(node => node.props['aria-label'] === 'Technician who is out');
@@ -475,7 +475,6 @@ test(`queue home renders, sorts, filters and opens details against ${fixtureMode
     await renderer.act(async () => { outSelect.props.onChange({ target: { value: mikeId } }); });
     assert.match(flat(view.toJSON()), /Simulation on: Mike Smith is out\. Nothing is saved or changed\./);
     assert.match(flat(view.toJSON()), /can take \d+ of 12 jobs/);
-    assert.match(kpi('Thin coverage'), /if Mike Smith is out/);
     await click(buttons().find(node => flat(node) === 'Reset' && node.props.size !== 'small'));
     assert.doesNotMatch(flat(view.toJSON()), /Simulation on/);
     await click(boardTab('Territories'));
@@ -806,4 +805,28 @@ test('wow features are wired into the page', () => {
   assert.match(source, /Nothing is saved or changed/);
   assert.match(source, /Data check: \{queue\.length\} jobs loaded/);
   assert.match(source, /QueueCacheV4/);
+});
+
+test('map dots, territory groups and customer ids still work when the page is translated to older JavaScript (ES5)', () => {
+  const hadWindow = 'window' in globalThis;
+  if (!hadWindow) globalThis.window = {};
+  try {
+    const out = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES5, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } });
+    const legacy = new Module('legacy');
+    legacy.paths = module.paths;
+    const originalRequire = legacy.require.bind(legacy);
+    legacy.require = name => name === '@fluentui/react-components'
+      ? new Proxy({}, { get: (target, key) => key === 'tokens' ? new Proxy({}, { get: () => '#000' }) : (key === 'makeStyles' ? () => () => ({}) : () => null) })
+      : originalRequire(name);
+    legacy._compile(out.outputText, 'legacy.js');
+    const dots = legacy.exports.mapDots([{ order: { msdyn_latitude: 43.65, msdyn_longitude: -79.4 }, label: '1', priorityColor: 'EAA300', priorityRank: 1 }], 600, 300);
+    assert.equal(dots.dots.length, 1, 'Map draws a dot in ES5 output');
+    const groups = legacy.exports.groupByTerritory([{ order: { _msdyn_serviceterritory_value: 't1' }, priorityRank: 1, attention: [] }], [{ territoryid: 't1', name: 'A' }], []);
+    assert.equal(groups.length, 1, 'Territory card is built in ES5 output');
+    const skills = legacy.exports.resolveRequiredSkills({ order: { msdyn_workorderid: 'w' }, requirements: [], characteristics: [{ characteristicid: 'c', name: 'Assembly' }],
+      skills: [{ _msdyn_workorder_value: 'w', _msdyn_characteristic_value: 'c' }], source: 'test' });
+    assert.deepEqual(skills.labels, ['Assembly'], 'Required skills survive ES5 output');
+  } finally {
+    if (!hadWindow) delete globalThis.window;
+  }
 });

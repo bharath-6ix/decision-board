@@ -5,9 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+- Territories map and cards were empty on the live page: the host translates the page to older JavaScript, where spreading a Map or Set gives an empty list. Page code now uses Array.from, with a test that translates the page the same way.
+
 ### Added
 - What if simulator: remove a technician and see which jobs lose cover.
-- Today at a glance: Emergency and Thin coverage tiles.
+- Emergency tile.
 - Territories tab with a schematic job map and territory cards.
 - VIP customer timeline in Customer status.
 - Keyboard and screen reader support, forced-colors support, draft actions and email form link (from earlier experiments on branches).
