@@ -69,7 +69,7 @@ A technician is **eligible** for a work order when they have its required skill 
 
 ## Other demo facts
 
-- All 20 work orders are **Unscheduled** (system status 690970000) with promise windows between Oct 19 and Oct 31, 2026. WO 00010 (Medium) and WO 00011 (Low) are deliberately past due.
+- All 20 work orders are **Unscheduled** (system status 690970000) with promise windows between Oct 29 and Nov 5, 2026 (refreshed Nov 2 to the current week). WO 00010 (Medium) and WO 00011 (Low) are deliberately past due.
 - Bookings: none at the time of writing. The earlier demo bookings were cancelled and later deleted outside this repository's scripts; `baseline-bookings.json` records the current empty state.
 - Every resource requirement has a duration (60 minutes by default; 120 for WO 00009, 00014 and 00017; 240 for WO 00007) so it counts as an open requirement in Field Service. Remaining duration is calculated by Field Service and cannot be written.
 - Parts orders: two, for Toronto Design House (WO 00007): `PO-1001` Sit-Stand Workstation Frames (On Truck) and `PO-1002` Ergonomic Task Chairs (At Warehouse). "On Truck" is not "Delivered", so the showroom job needs attention.
