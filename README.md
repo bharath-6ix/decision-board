@@ -1,6 +1,6 @@
 # Decision Board
 
-**Version 3.0.0** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
+**Version 3.1.0** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
 
 A dispatcher workspace for a **Dynamics 365 Field Service** demo, built as one generative React page inside a model-driven app. It reads live Field Service data from Dataverse and answers one question quickly: **which unscheduled work do I handle next, and who could cover it?**
 
@@ -30,6 +30,7 @@ Rendered from the real page source against a snapshot of the live demo data (`np
 | ![Ranked queue](docs/screenshots/01-queue.png) **Ranked queue** with filter counts and Field Service priority colors | ![Recover](docs/screenshots/03-recover.png) **Recover**: skill and territory cover for a work order |
 | ![Dark queue](docs/screenshots/06-dark-queue.png) **Dark mode** (AMOLED) across the whole app | ![Dark Recover](docs/screenshots/07-dark-recover.png) **Recover** in dark mode |
 | ![Draft update](docs/screenshots/04-customer-draft.png) **Customer status** with parts pending and a draft update | ![Needs attention](docs/screenshots/05-needs-attention.png) **Needs attention** filter: parts pending and past due |
+| ![Expanded map jobs](docs/screenshots/11-map-expanded.png) **Territories**: jobs at one address fan out into selectable pins and a list card | |
 
 ## Repository layout
 
@@ -81,7 +82,7 @@ The deployment uses the Power Platform skills `model-apps` plugin (`build-model-
 
 ## Releasing
 
-For every change: add an entry under a new version in `CHANGELOG.md`, set the same version in `package.json` and the README, commit, tag `vX.Y.Z` and push with tags (`git push --follow-tags`). Use a patch bump for fixes, minor for features and major for breaking changes.
+For every release: add an entry under a new version in `CHANGELOG.md`, set the same version in `package.json` and the README, commit, tag `vX.Y.Z` and push with tags (`git push --follow-tags`). Use a patch bump for fixes, minor for features and major for breaking changes. When a UI change affects a documented view, update its screenshot in the README gallery.
 
 ## Notes
 
