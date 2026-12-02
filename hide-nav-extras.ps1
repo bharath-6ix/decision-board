@@ -4,7 +4,7 @@ param([switch]$Show)
 # The app builder does not manage these three sitemap flags, so re-run this after any full build that rewrites the sitemap.
 $ErrorActionPreference = 'Stop'
 $plugin = 'C:\Users\bharath.chandar\.copilot\installed-plugins\power-platform-skills\model-apps\scripts\dataverse-request.js'
-$env_ = 'https://decisionboard.crm.dynamics.com'
+$env_ = 'https://bharath-demo-lab.crm.dynamics.com'
 $sitemapId = '19e13b70-d342-4c50-a6b4-823d55d33425'
 $appId = '607bfdb9-fa69-45ac-a0dd-1ab09b581b53'
 $visible = [bool]$Show

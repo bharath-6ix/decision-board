@@ -5,3 +5,14 @@ validated-create-payloads.json
 .maker-workspace/
 *.log
 preview/bundle.js
+.env
+.vscode/settings.json
+.claude/mcp_settings.json
+.token_cache.bin
+.dataverse/
+*.snk
+__pycache__/
+*.pyc
+solutions/*.zip
+plugins/**/bin/
+plugins/**/obj/

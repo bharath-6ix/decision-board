@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [3.1.1] - 2026-12-02
+
+### Fixed
+- Point Field Service, Schedule Board, work-order and email deep links at the Bharath Demo Lab environment and update all demo-maintenance scripts to use the same organization URL.
+- Refresh the checked-in work-order fixtures and baselines for the December 2-9, 2026 demo timeline.
+
 ## [3.1.0] - 2026-11-04
 
 ### Added

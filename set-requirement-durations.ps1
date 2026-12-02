@@ -3,7 +3,7 @@ param([switch]$WhatIf)
 # Gives the resource requirements of work orders 00013-00020 a duration so they count as open requirements.
 $ErrorActionPreference = 'Stop'
 $plugin = 'C:\Users\bharath.chandar\.copilot\installed-plugins\power-platform-skills\model-apps\scripts\dataverse-request.js'
-$env_ = 'https://decisionboard.crm.dynamics.com'
+$env_ = 'https://bharath-demo-lab.crm.dynamics.com'
 $tmp = Join-Path $env:TEMP 'requirement-duration.json'
 
 function Call($method, $path, $body) {

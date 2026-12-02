@@ -3,7 +3,7 @@ param([switch]$WhatIf)
 # Adds three skills, assigns them to technicians, and re-points each work order's requirement skill.
 $ErrorActionPreference = 'Stop'
 $plugin = 'C:\Users\bharath.chandar\.copilot\installed-plugins\power-platform-skills\model-apps\scripts\dataverse-request.js'
-$env_ = 'https://decisionboard.crm.dynamics.com'
+$env_ = 'https://bharath-demo-lab.crm.dynamics.com'
 $tmp = Join-Path $env:TEMP 'diversify-body.json'
 
 function Call($method, $path, $body) {

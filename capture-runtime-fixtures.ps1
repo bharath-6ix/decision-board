@@ -1,4 +1,4 @@
-param([string]$EnvironmentUrl = 'https://decisionboard.crm.dynamics.com')
+param([string]$EnvironmentUrl = 'https://bharath-demo-lab.crm.dynamics.com')
 $ErrorActionPreference = 'Stop'
 $request = 'C:\Users\bharath.chandar\.copilot\installed-plugins\power-platform-skills\model-apps\scripts\dataverse-request.js'
 $env:PATH = 'C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\Program Files (x86)\Microsoft SDKs\Azure\CLI2\wbin;' + $env:PATH

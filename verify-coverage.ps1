@@ -3,7 +3,7 @@ param([int]$Minimum = 3)
 # Lists the eligible technicians (required skill + service territory) for every work order; exits 1 if any has fewer than $Minimum.
 $ErrorActionPreference = 'Stop'
 $plugin = 'C:\Users\bharath.chandar\.copilot\installed-plugins\power-platform-skills\model-apps\scripts\dataverse-request.js'
-$env_ = 'https://decisionboard.crm.dynamics.com'
+$env_ = 'https://bharath-demo-lab.crm.dynamics.com'
 function Get-Rows($path) { (node $plugin $env_ GET $path | ConvertFrom-Json).data.value }
 
 $territory = @{}; Get-Rows 'territories?$select=name,territoryid' | ForEach-Object { $territory[$_.territoryid] = $_.name -replace '^Toronto ', '' }

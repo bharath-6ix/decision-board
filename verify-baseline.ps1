@@ -1,5 +1,5 @@
 param(
-    [string]$EnvironmentUrl = 'https://decisionboard.crm.dynamics.com'
+    [string]$EnvironmentUrl = 'https://bharath-demo-lab.crm.dynamics.com'
 )
 
 $ErrorActionPreference = 'Stop'

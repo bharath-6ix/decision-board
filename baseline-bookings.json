@@ -1,1 +1,1 @@
-{"status":200,"data":{"@odata.context":"https://decisionboard.crm.dynamics.com/api/data/v9.2/$metadata#bookableresourcebookings(bookableresourcebookingid,modifiedon,starttime,endtime,_resource_value,_msdyn_workorder_value,_bookingstatus_value)","value":[]}}
+{"status":200,"data":{"@odata.context":"https://bharath-demo-lab.crm.dynamics.com/api/data/v9.2/$metadata#bookableresourcebookings(bookableresourcebookingid,modifiedon,starttime,endtime,_resource_value,_msdyn_workorder_value,_bookingstatus_value)","value":[]}}

@@ -3,7 +3,7 @@ param([switch]$WhatIf)
 # Closes coverage gaps so every work order has at least 3 eligible technicians (required skill + service territory).
 $ErrorActionPreference = 'Stop'
 $plugin = 'C:\Users\bharath.chandar\.copilot\installed-plugins\power-platform-skills\model-apps\scripts\dataverse-request.js'
-$env_ = 'https://decisionboard.crm.dynamics.com'
+$env_ = 'https://bharath-demo-lab.crm.dynamics.com'
 $tmp = Join-Path $env:TEMP 'ensure-coverage-body.json'
 
 function Call($method, $path, $body) {

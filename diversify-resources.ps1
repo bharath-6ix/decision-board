@@ -3,7 +3,7 @@ param([switch]$WhatIf)
 # Makes the technicians' skill sets distinct (2-3 skills each); Mike, Sarah, Jamal, Daniel and Ethan are not touched.
 $ErrorActionPreference = 'Stop'
 $plugin = 'C:\Users\bharath.chandar\.copilot\installed-plugins\power-platform-skills\model-apps\scripts\dataverse-request.js'
-$env_ = 'https://decisionboard.crm.dynamics.com'
+$env_ = 'https://bharath-demo-lab.crm.dynamics.com'
 $tmp = Join-Path $env:TEMP 'diversify-resources-body.json'
 
 function Call($method, $path, $body) {
