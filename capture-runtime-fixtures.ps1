@@ -1,4 +1,7 @@
-param([string]$EnvironmentUrl = 'https://bharath-demo-lab.crm.dynamics.com')
+param(
+    [string]$EnvironmentUrl = 'https://bharath-demo-lab.crm.dynamics.com',
+    [string]$OutputPath = 'runtime-fixtures.json'
+)
 $ErrorActionPreference = 'Stop'
 $request = 'C:\Users\bharath.chandar\.copilot\installed-plugins\power-platform-skills\model-apps\scripts\dataverse-request.js'
 $env:PATH = 'C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\Program Files (x86)\Microsoft SDKs\Azure\CLI2\wbin;' + $env:PATH
@@ -20,4 +23,5 @@ foreach ($entry in $plan) {
     $fixtures[$table] = @($result.data.value)
     Write-Output "PASS: $table query - $(@($result.data.value).Count) rows."
 }
-$fixtures | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $PSScriptRoot 'runtime-fixtures.json') -Encoding utf8
+$outputFile = if ([IO.Path]::IsPathRooted($OutputPath)) { $OutputPath } else { Join-Path $PSScriptRoot $OutputPath }
+$fixtures | ConvertTo-Json -Depth 20 | Set-Content $outputFile -Encoding utf8

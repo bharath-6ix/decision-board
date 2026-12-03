@@ -1,6 +1,6 @@
 # Decision Board
 
-**Version 3.1.2** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
+**Version 3.1.3** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
 
 A dispatcher workspace for a **Dynamics 365 Field Service** demo, built as one generative React page inside a model-driven app. It reads live Field Service data from Dataverse and answers one question quickly: **which unscheduled work do I handle next, and who could cover it?**
 
@@ -51,7 +51,7 @@ Rendered from the real page source against a snapshot of the live demo data (`np
 | Script | Purpose |
 |---|---|
 | `verify-baseline.ps1`, `baseline-*.json` | Drift check for work orders, bookings and parts orders |
-| `capture-runtime-fixtures.ps1` | Re-captures the read-query fixtures from the environment |
+| `capture-runtime-fixtures.ps1` | Re-captures the test fixtures by default; pass `-OutputPath preview/fixtures-live.json` to refresh screenshot data |
 | `diversify-skills.ps1` | Adds the Delivery & Logistics, Carpentry and Hardware Installation skills and re-points 10 work orders |
 | `diversify-resources.ps1` | Gives the newer technicians distinct skill sets |
 | `ensure-coverage.ps1` | Adds skills so every work order has at least 3 eligible technicians |

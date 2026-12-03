@@ -1,1 +1,1693 @@
-{"characteristic":[{"@odata.etag":"W/\"10188287\"","characteristicid":"93837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Assembly"},{"@odata.etag":"W/\"10188292\"","characteristicid":"9f837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Electrical"},{"@odata.etag":"W/\"10188295\"","characteristicid":"3f0feae3-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Fabric Repair"},{"@odata.etag":"W/\"4311179\"","characteristicid":"bfb2ce9f-d363-4df0-ba9a-40a04bd55134","statecode":0,"name":"HITL"},{"@odata.etag":"W/\"12358284\"","characteristicid":"e37c67e3-65cd-f111-a05a-7ced8d70530d","statecode":0,"name":"Carpentry"},{"@odata.etag":"W/\"12358286\"","characteristicid":"d8f850e2-65cd-f111-a05a-7ced8d705a37","statecode":0,"name":"Hardware Installation"},{"@odata.etag":"W/\"12358282\"","characteristicid":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","statecode":0,"name":"Delivery & Logistics"}],"bookingstatus":[{"@odata.etag":"W/\"7578967\"","status":2,"msdyn_fieldservicestatus":690970002,"statecode":0,"name":"On Break","bookingstatusid":"ef3164b9-0893-4032-9bb2-0f2e58f982af"},{"@odata.etag":"W/\"7578964\"","status":2,"msdyn_fieldservicestatus":690970000,"statecode":0,"name":"Scheduled","bookingstatusid":"f16d80d1-fd07-4237-8b69-187a11eb75f9"},{"@odata.etag":"W/\"7584647\"","status":3,"msdyn_fieldservicestatus":690970005,"statecode":0,"name":"Canceled","bookingstatusid":"0adbf4e6-86cc-4db0-9dbb-51b7d1ed4020"},{"@odata.etag":"W/\"7584646\"","status":2,"msdyn_fieldservicestatus":690970004,"statecode":0,"name":"Completed","bookingstatusid":"c33410b9-1abe-4631-b4e9-6e4a1113af34"},{"@odata.etag":"W/\"7584648\"","status":3,"msdyn_fieldservicestatus":null,"statecode":0,"name":"No Show","bookingstatusid":"f85ea467-1192-46d3-a300-7dd326127e50"},{"@odata.etag":"W/\"7584643\"","status":2,"msdyn_fieldservicestatus":690970003,"statecode":0,"name":"In Progress","bookingstatusid":"53f39908-d08a-4d9c-90e8-907fd7bec07d"},{"@odata.etag":"W/\"7578965\"","status":2,"msdyn_fieldservicestatus":690970001,"statecode":0,"name":"Traveling","bookingstatusid":"976869c4-f187-4680-9a5a-a9dade8e9636"},{"@odata.etag":"W/\"7584645\"","status":2,"msdyn_fieldservicestatus":null,"statecode":0,"name":"Arrived","bookingstatusid":"1fa3fff5-d2f7-4558-acc4-c0eb8d10cbdf"},{"@odata.etag":"W/\"7578938\"","status":2,"msdyn_fieldservicestatus":null,"statecode":0,"name":"Committed","bookingstatusid":"026bdcef-9257-4c10-9e49-c92539b883d6"},{"@odata.etag":"W/\"7584642\"","status":2,"msdyn_fieldservicestatus":null,"statecode":0,"name":"Reserved","bookingstatusid":"8b1707dc-f012-4979-a3cc-cc8317b942d5"},{"@odata.etag":"W/\"7584641\"","status":2,"msdyn_fieldservicestatus":null,"statecode":0,"name":"Pending","bookingstatusid":"10de5842-cf5e-4092-9006-d0aa9f9c1f74"}],"msdyn_workorder":[{"@odata.etag":"W/\"12358332\"","_msdyn_priority_value":"db54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Deliver 6 filing units","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Delivery & Logistics","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"94de2694-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"182c8e83-0307-488d-bd92-2afbd9700bc2","msdyn_autonumbering":"00002","msdyn_name":"00002","msdyn_timetopromised":"2026-11-04T22:00:00Z","msdyn_latitude":43.66569,"msdyn_longitude":-79.46621},{"@odata.etag":"W/\"12358336\"","_msdyn_priority_value":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Assemble cutting tables","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Carpentry","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"caa82ea7-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","msdyn_workorderid":"714b2242-5c4e-4394-a51c-44e662a81ca4","msdyn_autonumbering":"00004","msdyn_name":"00004","msdyn_timetopromised":"2026-11-04T22:00:00Z","msdyn_latitude":43.65421,"msdyn_longitude":-79.40228},{"@odata.etag":"W/\"12358398\"","_msdyn_priority_value":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-10-29T16:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Replace chair mechanisms","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Hardware Installation","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"756b9d81-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"7f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"eb3c273f-8851-4ea9-a05d-57f138ac7978","msdyn_autonumbering":"00010","msdyn_name":"00010","msdyn_timetopromised":"2026-10-30T21:00:00Z","msdyn_latitude":43.6617,"msdyn_longitude":-79.3343},{"@odata.etag":"W/\"12358353\"","_msdyn_priority_value":"db54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Align cubicle panels","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Hardware Installation","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"e42536ed-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"eec943fd-a478-4b98-9e74-5cb668e33853","msdyn_autonumbering":"00012","msdyn_name":"00012","msdyn_timetopromised":"2026-11-05T22:00:00Z","msdyn_latitude":43.63838,"msdyn_longitude":-79.42125},{"@odata.etag":"W/\"12358357\"","_msdyn_priority_value":"d854a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-02T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Repair 3 chair frames","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Carpentry","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"756b9d81-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"7f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"c9a4f90d-d5cc-f111-a05a-7ced8d705562","msdyn_autonumbering":"00013","msdyn_name":"00013","msdyn_timetopromised":"2026-11-02T18:00:00Z","msdyn_latitude":43.6617,"msdyn_longitude":-79.3343},{"@odata.etag":"W/\"12358361\"","_msdyn_priority_value":"db54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-05T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Mount wall-hung cabinets","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Hardware Installation","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"bf1737fa-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"d998376d-d5cc-f111-a05a-7ced8d705562","msdyn_autonumbering":"00019","msdyn_name":"00019","msdyn_timetopromised":"2026-11-05T22:00:00Z","msdyn_latitude":43.65069,"msdyn_longitude":-79.47942},{"@odata.etag":"W/\"12227550\"","_msdyn_priority_value":"d954a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Reupholster 6 bar stools","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Fabric Repair","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"caa82ea7-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","msdyn_workorderid":"5082ea45-d5cc-f111-a05b-7ced8d7059c4","msdyn_autonumbering":"00015","msdyn_name":"00015","msdyn_timetopromised":"2026-11-03T16:00:00Z","msdyn_latitude":43.65421,"msdyn_longitude":-79.40228},{"@odata.etag":"W/\"12227553\"","_msdyn_priority_value":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-04T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Assemble 10 meeting-room tables","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Assembly","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"94de2694-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"62f5ad58-d5cc-f111-a05a-7ced8d705a37","msdyn_autonumbering":"00017","msdyn_name":"00017","msdyn_timetopromised":"2026-11-04T22:00:00Z","msdyn_latitude":43.66569,"msdyn_longitude":-79.46621},{"@odata.etag":"W/\"12227555\"","_msdyn_priority_value":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-04T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Reupholster 8 dining chairs","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Fabric Repair","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"caa82ea7-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","msdyn_workorderid":"e6936965-d5cc-f111-a05a-7ced8d705a37","msdyn_autonumbering":"00018","msdyn_name":"00018","msdyn_timetopromised":"2026-11-04T21:00:00Z","msdyn_latitude":43.65421,"msdyn_longitude":-79.40228},{"@odata.etag":"W/\"12358365\"","_msdyn_priority_value":"db54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-05T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Deliver and place 5 bookcases","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Delivery & Logistics","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"94de2694-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"e6d51272-d5cc-f111-a05a-7ced8d705a37","msdyn_autonumbering":"00020","msdyn_name":"00020","msdyn_timetopromised":"2026-11-05T20:00:00Z","msdyn_latitude":43.66569,"msdyn_longitude":-79.46621},{"@odata.etag":"W/\"12227549\"","_msdyn_priority_value":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-02T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Install 12 reception chairs","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Assembly","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"756b9d81-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"7f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"ce626b3b-d5cc-f111-a05a-7ced8d705b8d","msdyn_autonumbering":"00014","msdyn_name":"00014","msdyn_timetopromised":"2026-11-02T22:00:00Z","msdyn_latitude":43.6617,"msdyn_longitude":-79.3343},{"@odata.etag":"W/\"12227552\"","_msdyn_priority_value":"d954a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Wire under-desk power strips","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Electrical","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"e42536ed-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"6d99d352-d5cc-f111-a05a-7ced8d705b8d","msdyn_autonumbering":"00016","msdyn_name":"00016","msdyn_timetopromised":"2026-11-03T20:00:00Z","msdyn_latitude":43.63838,"msdyn_longitude":-79.42125},{"@odata.etag":"W/\"12358403\"","_msdyn_priority_value":"db54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-10-30T14:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Deliver ottomans","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Delivery & Logistics","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"756b9d81-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"7f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"b135879d-1c4c-4336-994f-86f8976cf4a5","msdyn_autonumbering":"00011","msdyn_name":"00011","msdyn_timetopromised":"2026-10-30T21:00:00Z","msdyn_latitude":43.6617,"msdyn_longitude":-79.3343},{"@odata.etag":"W/\"12227536\"","_msdyn_priority_value":"d954a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"24-workstation showroom install","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Assembly","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"553a1195-48c2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","msdyn_workorderid":"923218e5-3e7d-4db6-9dfb-9fb599914f62","msdyn_autonumbering":"00007","msdyn_name":"00007","msdyn_timetopromised":"2026-11-03T21:00:00Z","msdyn_latitude":43.64534,"msdyn_longitude":-79.39689},{"@odata.etag":"W/\"12227531\"","_msdyn_priority_value":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Storage wall assembly","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Assembly","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"bf1737fa-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"3479d0d1-509e-43f1-b988-a9fd94a2ebe1","msdyn_autonumbering":"00005","msdyn_name":"00005","msdyn_timetopromised":"2026-11-04T22:00:00Z","msdyn_latitude":43.65069,"msdyn_longitude":-79.47942},{"@odata.etag":"W/\"12227522\"","_msdyn_priority_value":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Assemble display shelving","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Assembly","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"caa82ea7-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","msdyn_workorderid":"564aa292-9389-42b0-a85d-afc2aafd3925","msdyn_autonumbering":"00001","msdyn_name":"00001","msdyn_timetopromised":"2026-11-03T17:00:00Z","msdyn_latitude":43.65421,"msdyn_longitude":-79.40228},{"@odata.etag":"W/\"12227527\"","_msdyn_priority_value":"d954a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Sit-stand desk power hookup","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Electrical","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"e42536ed-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"659013a9-276e-4928-8f54-ca59a79cc219","msdyn_autonumbering":"00003","msdyn_name":"00003","msdyn_timetopromised":"2026-11-04T22:00:00Z","msdyn_latitude":43.63838,"msdyn_longitude":-79.42125},{"@odata.etag":"W/\"12358342\"","_msdyn_priority_value":"d954a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Punch list: missing drawer pulls","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Hardware Installation","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"bf1737fa-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"8f4b2d10-6049-43a4-b5c4-e2eef186b6b6","msdyn_autonumbering":"00008","msdyn_name":"00008","msdyn_timetopromised":"2026-11-03T17:30:00Z","msdyn_latitude":43.65069,"msdyn_longitude":-79.47942},{"@odata.etag":"W/\"12358339\"","_msdyn_priority_value":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Reception desk assembly","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Carpentry","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"94de2694-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"8f487d26-41c2-f111-aaad-00224805c62d","msdyn_workorderid":"5282be84-22fd-42c9-8ff6-eadf4e8e86c7","msdyn_autonumbering":"00006","msdyn_name":"00006","msdyn_timetopromised":"2026-11-04T22:00:00Z","msdyn_latitude":43.66569,"msdyn_longitude":-79.46621},{"@odata.etag":"W/\"12227541\"","_msdyn_priority_value":"d954a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_timefrompromised":"2026-11-03T13:00:00Z","msdyn_totalestimatedduration":30,"msdyn_workordersummary":"Reupholster 4 lounge chairs","msdyn_datewindowstart":null,"msdyn_timewindowstart":null,"msdyn_timewindowend":null,"cr5c8_requiredskill":"Fabric Repair","msdyn_datewindowend":null,"statecode":0,"msdyn_systemstatus":690970000,"_msdyn_serviceaccount_value":"caa82ea7-5dc2-f111-aaad-00224805c62d","_msdyn_serviceterritory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","msdyn_workorderid":"55e044be-1b89-48dc-a13d-f9c952af6d60","msdyn_autonumbering":"00009","msdyn_name":"00009","msdyn_timetopromised":"2026-11-03T18:00:00Z","msdyn_latitude":43.65421,"msdyn_longitude":-79.40228}],"bookableresource":[{"@odata.etag":"W/\"10188399\"","statecode":0,"name":"Mike Smith","resourcetype":2,"_userid_value":null,"_contactid_value":"caf5af26-42c2-f111-aaad-00224805c62d","bookableresourceid":"800e183f-42c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188457\"","statecode":0,"name":"Sarah Jones","resourcetype":2,"_userid_value":null,"_contactid_value":"7ada982e-42c2-f111-aaad-00224805c62d","bookableresourceid":"7a80ca34-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188491\"","statecode":0,"name":"Jamal Ahmed","resourcetype":2,"_userid_value":null,"_contactid_value":"70b23538-42c2-f111-aaad-00224805c62d","bookableresourceid":"ca7b3549-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"12226174\"","statecode":0,"name":"Daniel Okafor","resourcetype":2,"_userid_value":null,"_contactid_value":"5904c31e-d3cc-f111-a05b-7ced8d7059c4","bookableresourceid":"24f12648-d3cc-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12226290\"","statecode":0,"name":"Sofia Petrov","resourcetype":2,"_userid_value":null,"_contactid_value":"38c5289b-d3cc-f111-a05a-7ced8d705562","bookableresourceid":"3ec5289b-d3cc-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12226271\"","statecode":0,"name":"Ethan Brooks","resourcetype":2,"_userid_value":null,"_contactid_value":"4dbe908a-d3cc-f111-a05a-7ced8d705a37","bookableresourceid":"02b51c92-d3cc-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12226318\"","statecode":0,"name":"Noah Tremblay","resourcetype":2,"_userid_value":null,"_contactid_value":"f523b6aa-d3cc-f111-a05b-7ced8d7059c4","bookableresourceid":"ec24b6aa-d3cc-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12226225\"","statecode":0,"name":"Carlos Mendes","resourcetype":2,"_userid_value":null,"_contactid_value":"e9591e71-d3cc-f111-a05a-7ced8d705a37","bookableresourceid":"ef851b77-d3cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12226247\"","statecode":0,"name":"Aisha Rahman","resourcetype":2,"_userid_value":null,"_contactid_value":"a5b89382-d3cc-f111-a05a-7ced8d705562","bookableresourceid":"f9b55084-d3cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12226200\"","statecode":0,"name":"Mei Lin Chen","resourcetype":2,"_userid_value":null,"_contactid_value":"d9cd5a62-d3cc-f111-a05a-7ced8d705562","bookableresourceid":"a30d1466-d3cc-f111-a05a-7ced8d705b8d"}],"contact":[{"@odata.etag":"W/\"10189154\"","fullname":"Mike Smith","contactid":"caf5af26-42c2-f111-aaad-00224805c62d","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"10189181\"","fullname":"Sarah Jones","contactid":"7ada982e-42c2-f111-aaad-00224805c62d","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"10189222\"","fullname":"Jamal Ahmed","contactid":"70b23538-42c2-f111-aaad-00224805c62d","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"10189001\"","fullname":"Rebecca Lee","contactid":"9083ecd7-5ec2-f111-aaad-7ced8d3bb8e9","_parentcustomerid_value":"553a1195-48c2-f111-aaad-00224805c62d","_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"12226190\"","fullname":"Mei Lin Chen","contactid":"d9cd5a62-d3cc-f111-a05a-7ced8d705562","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"12226237\"","fullname":"Aisha Rahman","contactid":"a5b89382-d3cc-f111-a05a-7ced8d705562","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"12226281\"","fullname":"Sofia Petrov","contactid":"38c5289b-d3cc-f111-a05a-7ced8d705562","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"12226178\"","fullname":"Daniel Okafor","contactid":"5904c31e-d3cc-f111-a05b-7ced8d7059c4","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"12226308\"","fullname":"Noah Tremblay","contactid":"f523b6aa-d3cc-f111-a05b-7ced8d7059c4","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"12226215\"","fullname":"Carlos Mendes","contactid":"e9591e71-d3cc-f111-a05a-7ced8d705a37","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0},{"@odata.etag":"W/\"12226262\"","fullname":"Ethan Brooks","contactid":"4dbe908a-d3cc-f111-a05a-7ced8d705a37","_parentcustomerid_value":null,"_accountid_value":null,"statecode":0}],"msdyn_timeoffrequest":[{"@odata.etag":"W/\"10463439\"","_msdyn_resource_value":"800e183f-42c2-f111-aaad-00224805c62d","msdyn_timeoffrequestid":"37d53787-7ec2-f111-aaad-7ced8d3bb8e9","msdyn_endtime":"2026-10-08T21:00:00Z","_msdyn_approvedby_value":null,"statecode":1,"msdyn_starttime":"2026-10-08T12:00:00Z","statuscode":2}],"cr5c8_partsorder":[{"@odata.etag":"W/\"10344934\"","cr5c8_partname":"Sit-Stand Workstation Frames","statecode":0,"cr5c8_expecteddate":"2026-10-08T04:00:00Z","cr5c8_partsorderid":"108805d3-78c2-f111-aaad-002248081bd6","_cr5c8_account_value":"553a1195-48c2-f111-aaad-00224805c62d","cr5c8_status":500340000,"cr5c8_quantity":24,"cr5c8_partordernumber":"PO-1001"},{"@odata.etag":"W/\"10344942\"","cr5c8_partname":"Ergonomic Task Chairs","statecode":0,"cr5c8_expecteddate":"2026-10-09T04:00:00Z","cr5c8_partsorderid":"9449adef-78c2-f111-aaaf-6045bd03f08f","_cr5c8_account_value":"553a1195-48c2-f111-aaad-00224805c62d","cr5c8_status":500340001,"cr5c8_quantity":24,"cr5c8_partordernumber":"PO-1002"}],"account":[{"@odata.etag":"W/\"10344969\"","accountid":"553a1195-48c2-f111-aaad-00224805c62d","name":"Toronto Design House","statecode":0},{"@odata.etag":"W/\"10189432\"","accountid":"756b9d81-5dc2-f111-aaad-00224805c62d","name":"Leslieville Chair Co","statecode":0},{"@odata.etag":"W/\"10189439\"","accountid":"94de2694-5dc2-f111-aaad-00224805c62d","name":"Junction Workspace Interiors","statecode":0},{"@odata.etag":"W/\"10189445\"","accountid":"caa82ea7-5dc2-f111-aaad-00224805c62d","name":"Kensington Upholstery Studio","statecode":0},{"@odata.etag":"W/\"10189449\"","accountid":"e42536ed-5dc2-f111-aaad-00224805c62d","name":"Liberty Village Desk Works","statecode":0},{"@odata.etag":"W/\"10189451\"","accountid":"bf1737fa-5dc2-f111-aaad-00224805c62d","name":"Bloor West Office Furnishings","statecode":0}],"bookableresourcebooking":[],"msdyn_resourceterritory":[{"@odata.etag":"W/\"10188538\"","_msdyn_resource_value":"800e183f-42c2-f111-aaad-00224805c62d","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"b5dee697-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188560\"","_msdyn_resource_value":"7a80ca34-43c2-f111-aaad-00224805c62d","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"1b454eb3-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188573\"","_msdyn_resource_value":"ca7b3549-43c2-f111-aaad-00224805c62d","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"585262cc-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188575\"","_msdyn_resource_value":"ca7b3549-43c2-f111-aaad-00224805c62d","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"645262cc-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10189164\"","_msdyn_resource_value":"800e183f-42c2-f111-aaad-00224805c62d","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourceterritoryid":"61e4ef99-60c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"10189187\"","_msdyn_resource_value":"7a80ca34-43c2-f111-aaad-00224805c62d","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourceterritoryid":"9b4c52be-60c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"10189208\"","_msdyn_resource_value":"ca7b3549-43c2-f111-aaad-00224805c62d","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourceterritoryid":"2d8dcdf4-60c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12226279\"","_msdyn_resource_value":"02b51c92-d3cc-f111-a05b-7ced8d7059c4","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"67390c95-d3cc-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12226328\"","_msdyn_resource_value":"ec24b6aa-d3cc-f111-a05b-7ced8d7059c4","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"2be890b0-d3cc-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12226188\"","_msdyn_resource_value":"24f12648-d3cc-f111-a05a-7ced8d705562","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"3b84e660-d3cc-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12226259\"","_msdyn_resource_value":"f9b55084-d3cc-f111-a05a-7ced8d705a37","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"e71f118c-d3cc-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12358396\"","_msdyn_resource_value":"f9b55084-d3cc-f111-a05a-7ced8d705a37","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"b44d34c9-66cd-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12226233\"","_msdyn_resource_value":"ef851b77-d3cc-f111-a05a-7ced8d705a37","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"eab4287e-d3cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12226260\"","_msdyn_resource_value":"f9b55084-d3cc-f111-a05a-7ced8d705a37","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourceterritoryid":"46be908a-d3cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12226306\"","_msdyn_resource_value":"3ec5289b-d3cc-f111-a05a-7ced8d705562","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourceterritoryid":"bd93f4a4-d3cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12226326\"","_msdyn_resource_value":"ec24b6aa-d3cc-f111-a05b-7ced8d7059c4","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourceterritoryid":"c00309b1-d3cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12226212\"","_msdyn_resource_value":"a30d1466-d3cc-f111-a05a-7ced8d705b8d","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourceterritoryid":"9a4c7a6c-d3cc-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12226214\"","_msdyn_resource_value":"a30d1466-d3cc-f111-a05a-7ced8d705b8d","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"65518872-d3cc-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12226235\"","_msdyn_resource_value":"ef851b77-d3cc-f111-a05a-7ced8d705a37","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourceterritoryid":"71221c80-d3cc-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12226302\"","_msdyn_resource_value":"3ec5289b-d3cc-f111-a05a-7ced8d705562","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"ca5622a5-d3cc-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12226303\"","_msdyn_resource_value":"3ec5289b-d3cc-f111-a05a-7ced8d705562","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourceterritoryid":"cd5622a5-d3cc-f111-a05a-7ced8d705b8d"}],"msdyn_resourcerequirement":[{"@odata.etag":"W/\"12220021\"","_msdyn_workorder_value":"564aa292-9389-42b0-a85d-afc2aafd3925","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourcerequirementid":"7a4a6f2f-62c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220003\"","_msdyn_workorder_value":"182c8e83-0307-488d-bd92-2afbd9700bc2","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"3c551bb1-63c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220024\"","_msdyn_workorder_value":"659013a9-276e-4928-8f54-ca59a79cc219","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"27e9f753-64c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220006\"","_msdyn_workorder_value":"714b2242-5c4e-4394-a51c-44e662a81ca4","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourcerequirementid":"254d52dc-67c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220019\"","_msdyn_workorder_value":"3479d0d1-509e-43f1-b988-a9fd94a2ebe1","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"26426996-68c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220029\"","_msdyn_workorder_value":"5282be84-22fd-42c9-8ff6-eadf4e8e86c7","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"bcb345ba-68c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220016\"","_msdyn_workorder_value":"923218e5-3e7d-4db6-9dfb-9fb599914f62","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourcerequirementid":"ef101838-69c2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220027\"","_msdyn_workorder_value":"8f4b2d10-6049-43a4-b5c4-e2eef186b6b6","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"13eca988-6ac2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220032\"","_msdyn_workorder_value":"55e044be-1b89-48dc-a13d-f9c952af6d60","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourcerequirementid":"f2f3dcdc-6ac2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12358399\"","_msdyn_workorder_value":"eb3c273f-8851-4ea9-a05d-57f138ac7978","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"8cddc006-6bc2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12358404\"","_msdyn_workorder_value":"b135879d-1c4c-4336-994f-86f8976cf4a5","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"5fbe9f30-6bc2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12220011\"","_msdyn_workorder_value":"eec943fd-a478-4b98-9e74-5cb668e33853","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"1dc3fbbb-6bc2-f111-aaad-7ced8d3bb8e9"},{"@odata.etag":"W/\"12359676\"","_msdyn_workorder_value":"c9a4f90d-d5cc-f111-a05a-7ced8d705562","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"39184f14-d5cc-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12359688\"","_msdyn_workorder_value":"d998376d-d5cc-f111-a05a-7ced8d705562","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"e098376d-d5cc-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12359681\"","_msdyn_workorder_value":"5082ea45-d5cc-f111-a05b-7ced8d7059c4","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourcerequirementid":"7082ea45-d5cc-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12359684\"","_msdyn_workorder_value":"62f5ad58-d5cc-f111-a05a-7ced8d705a37","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"67f5ad58-d5cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12359686\"","_msdyn_workorder_value":"e6936965-d5cc-f111-a05a-7ced8d705a37","_msdyn_territory_value":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","statecode":0,"msdyn_resourcerequirementid":"e8936965-d5cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12359690\"","_msdyn_workorder_value":"e6d51272-d5cc-f111-a05a-7ced8d705a37","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"ebd51272-d5cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12359678\"","_msdyn_workorder_value":"ce626b3b-d5cc-f111-a05a-7ced8d705b8d","_msdyn_territory_value":"7f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"d0626b3b-d5cc-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12359683\"","_msdyn_workorder_value":"6d99d352-d5cc-f111-a05a-7ced8d705b8d","_msdyn_territory_value":"8f487d26-41c2-f111-aaad-00224805c62d","statecode":0,"msdyn_resourcerequirementid":"6f99d352-d5cc-f111-a05a-7ced8d705b8d"}],"bookableresourcecharacteristic":[{"@odata.etag":"W/\"10188522\"","_ratingvalue_value":"144b5d8f-8014-ed11-b83d-000d3a3bb008","_resource_value":"800e183f-42c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Assembly","bookableresourcecharacteristicid":"659b676e-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188527\"","_ratingvalue_value":"0b08f97b-8014-ed11-b83d-000d3a3bb008","_resource_value":"800e183f-42c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"9f837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Electrical","bookableresourcecharacteristicid":"56c1a274-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188550\"","_ratingvalue_value":"0b08f97b-8014-ed11-b83d-000d3a3bb008","_resource_value":"7a80ca34-43c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Assembly","bookableresourcecharacteristicid":"1fc724a6-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188555\"","_ratingvalue_value":"144b5d8f-8014-ed11-b83d-000d3a3bb008","_resource_value":"7a80ca34-43c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"3f0feae3-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Fabric Repair","bookableresourcecharacteristicid":"2bc724a6-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"10188568\"","_ratingvalue_value":"de83b186-8014-ed11-b83d-000d3a3bb008","_resource_value":"ca7b3549-43c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Assembly","bookableresourcecharacteristicid":"cbb81cc0-43c2-f111-aaad-00224805c62d"},{"@odata.etag":"W/\"12358314\"","_ratingvalue_value":null,"_resource_value":"800e183f-42c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","statecode":0,"name":"Hardware Installation","bookableresourcecharacteristicid":"509e8df1-65cd-f111-a05a-7ced8d70530d"},{"@odata.etag":"W/\"12226208\"","_ratingvalue_value":"0b08f97b-8014-ed11-b83d-000d3a3bb008","_resource_value":"a30d1466-d3cc-f111-a05a-7ced8d705b8d","msdyn_expirationdate":null,"_characteristic_value":"3f0feae3-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Fabric Repair","bookableresourcecharacteristicid":"33f1676f-d3cc-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12358292\"","_ratingvalue_value":null,"_resource_value":"ec24b6aa-d3cc-f111-a05b-7ced8d7059c4","msdyn_expirationdate":null,"_characteristic_value":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","statecode":0,"name":"Delivery & Logistics","bookableresourcecharacteristicid":"096b91e8-65cd-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12358296\"","_ratingvalue_value":null,"_resource_value":"02b51c92-d3cc-f111-a05b-7ced8d7059c4","msdyn_expirationdate":null,"_characteristic_value":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","statecode":0,"name":"Delivery & Logistics","bookableresourcecharacteristicid":"cd298cee-65cd-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12358326\"","_ratingvalue_value":null,"_resource_value":"ef851b77-d3cc-f111-a05a-7ced8d705a37","msdyn_expirationdate":null,"_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","statecode":0,"name":"Hardware Installation","bookableresourcecharacteristicid":"9fa064f5-65cd-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12358372\"","_ratingvalue_value":null,"_resource_value":"f9b55084-d3cc-f111-a05a-7ced8d705a37","msdyn_expirationdate":null,"_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","statecode":0,"name":"Carpentry","bookableresourcecharacteristicid":"791c0681-66cd-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12358528\"","_ratingvalue_value":null,"_resource_value":"3ec5289b-d3cc-f111-a05a-7ced8d705562","msdyn_expirationdate":null,"_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Assembly","bookableresourcecharacteristicid":"123142b0-69cd-f111-a05a-7ced8d705562"},{"@odata.etag":"W/\"12226255\"","_ratingvalue_value":"de83b186-8014-ed11-b83d-000d3a3bb008","_resource_value":"f9b55084-d3cc-f111-a05a-7ced8d705a37","msdyn_expirationdate":null,"_characteristic_value":"3f0feae3-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Fabric Repair","bookableresourcecharacteristicid":"9dbf0c86-d3cc-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12358318\"","_ratingvalue_value":null,"_resource_value":"02b51c92-d3cc-f111-a05b-7ced8d7059c4","msdyn_expirationdate":null,"_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","statecode":0,"name":"Hardware Installation","bookableresourcecharacteristicid":"aeecc9f5-65cd-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12358386\"","_ratingvalue_value":null,"_resource_value":"ec24b6aa-d3cc-f111-a05b-7ced8d7059c4","msdyn_expirationdate":null,"_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","statecode":0,"name":"Hardware Installation","bookableresourcecharacteristicid":"243d0185-66cd-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12358514\"","_ratingvalue_value":null,"_resource_value":"ec24b6aa-d3cc-f111-a05b-7ced8d7059c4","msdyn_expirationdate":null,"_characteristic_value":"9f837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Electrical","bookableresourcecharacteristicid":"309c60b1-69cd-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12358518\"","_ratingvalue_value":null,"_resource_value":"24f12648-d3cc-f111-a05a-7ced8d705562","msdyn_expirationdate":null,"_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","statecode":0,"name":"Hardware Installation","bookableresourcecharacteristicid":"329c60b1-69cd-f111-a05b-7ced8d7059c4"},{"@odata.etag":"W/\"12226275\"","_ratingvalue_value":"a125346f-8014-ed11-b83d-000d3a3bb008","_resource_value":"02b51c92-d3cc-f111-a05b-7ced8d7059c4","msdyn_expirationdate":null,"_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Assembly","bookableresourcecharacteristicid":"c5eeec91-d3cc-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12358288\"","_ratingvalue_value":null,"_resource_value":"ef851b77-d3cc-f111-a05a-7ced8d705a37","msdyn_expirationdate":null,"_characteristic_value":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","statecode":0,"name":"Delivery & Logistics","bookableresourcecharacteristicid":"9da9a0e9-65cd-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12358306\"","_ratingvalue_value":null,"_resource_value":"7a80ca34-43c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","statecode":0,"name":"Carpentry","bookableresourcecharacteristicid":"b75f57f0-65cd-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12358392\"","_ratingvalue_value":null,"_resource_value":"3ec5289b-d3cc-f111-a05a-7ced8d705562","msdyn_expirationdate":null,"_characteristic_value":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","statecode":0,"name":"Delivery & Logistics","bookableresourcecharacteristicid":"157eda85-66cd-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12358521\"","_ratingvalue_value":null,"_resource_value":"ef851b77-d3cc-f111-a05a-7ced8d705a37","msdyn_expirationdate":null,"_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","statecode":0,"name":"Carpentry","bookableresourcecharacteristicid":"c0896ab0-69cd-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12358525\"","_ratingvalue_value":null,"_resource_value":"a30d1466-d3cc-f111-a05a-7ced8d705b8d","msdyn_expirationdate":null,"_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","statecode":0,"name":"Carpentry","bookableresourcecharacteristicid":"c2896ab0-69cd-f111-a05a-7ced8d705a37"},{"@odata.etag":"W/\"12226181\"","_ratingvalue_value":"0b08f97b-8014-ed11-b83d-000d3a3bb008","_resource_value":"24f12648-d3cc-f111-a05a-7ced8d705562","msdyn_expirationdate":null,"_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Assembly","bookableresourcecharacteristicid":"4b55b85b-d3cc-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12226298\"","_ratingvalue_value":"144b5d8f-8014-ed11-b83d-000d3a3bb008","_resource_value":"3ec5289b-d3cc-f111-a05a-7ced8d705562","msdyn_expirationdate":null,"_characteristic_value":"3f0feae3-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Fabric Repair","bookableresourcecharacteristicid":"c85622a5-d3cc-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12358299\"","_ratingvalue_value":null,"_resource_value":"ca7b3549-43c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","statecode":0,"name":"Delivery & Logistics","bookableresourcecharacteristicid":"d14f86ea-65cd-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12358303\"","_ratingvalue_value":null,"_resource_value":"24f12648-d3cc-f111-a05a-7ced8d705562","msdyn_expirationdate":null,"_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","statecode":0,"name":"Carpentry","bookableresourcecharacteristicid":"7285c1f0-65cd-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12358310\"","_ratingvalue_value":null,"_resource_value":"800e183f-42c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","statecode":0,"name":"Carpentry","bookableresourcecharacteristicid":"7585c1f0-65cd-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12358322\"","_ratingvalue_value":null,"_resource_value":"a30d1466-d3cc-f111-a05a-7ced8d705b8d","msdyn_expirationdate":null,"_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","statecode":0,"name":"Hardware Installation","bookableresourcecharacteristicid":"6e7ec3f6-65cd-f111-a05a-7ced8d705b8d"},{"@odata.etag":"W/\"12358510\"","_ratingvalue_value":null,"_resource_value":"ca7b3549-43c2-f111-aaad-00224805c62d","msdyn_expirationdate":null,"_characteristic_value":"9f837add-41c2-f111-aaad-00224805c62d","statecode":0,"name":"Electrical","bookableresourcecharacteristicid":"a61b25ac-69cd-f111-a05a-7ced8d705b8d"}],"phonecall":[{"@odata.etag":"W/\"10458763\"","scheduledstart":null,"actualstart":null,"activityid":"cbdf8a94-79c2-f111-aaad-7ced8d3bb8e9","_regardingobjectid_value":"553a1195-48c2-f111-aaad-00224805c62d","actualend":"2026-10-07T18:15:23Z","statecode":1,"subject":"Opening Day Readiness Check","createdon":"2026-10-07T18:04:47Z","description":"Rebecca Lee, Showroom Manager, called to confirm that the remaining furniture shipments will arrive before the showroom opening."}],"msdyn_requirementcharacteristic":[{"@odata.etag":"W/\"10189284\"","_msdyn_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"14116953-62c2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"564aa292-9389-42b0-a85d-afc2aafd3925","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"7a4a6f2f-62c2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12358330\"","_msdyn_characteristic_value":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","msdyn_requirementcharacteristicid":"e3e600c9-63c2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"182c8e83-0307-488d-bd92-2afbd9700bc2","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"3c551bb1-63c2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"10189467\"","_msdyn_characteristic_value":"9f837add-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"d6f40e66-64c2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"659013a9-276e-4928-8f54-ca59a79cc219","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"27e9f753-64c2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Electrical"},{"@odata.etag":"W/\"12358334\"","_msdyn_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","msdyn_requirementcharacteristicid":"d9f94ae2-67c2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"714b2242-5c4e-4394-a51c-44e662a81ca4","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"254d52dc-67c2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"10189602\"","_msdyn_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"6ede619c-68c2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"3479d0d1-509e-43f1-b988-a9fd94a2ebe1","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"26426996-68c2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12358337\"","_msdyn_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","msdyn_requirementcharacteristicid":"a6813bc6-68c2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"5282be84-22fd-42c9-8ff6-eadf4e8e86c7","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"bcb345ba-68c2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"10189716\"","_msdyn_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"191f7e6a-6ac2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"923218e5-3e7d-4db6-9dfb-9fb599914f62","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"ef101838-69c2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12358340\"","_msdyn_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","msdyn_requirementcharacteristicid":"f4c39a9a-6ac2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"8f4b2d10-6049-43a4-b5c4-e2eef186b6b6","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"13eca988-6ac2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"10189832\"","_msdyn_characteristic_value":"3f0feae3-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"5cf1d0e8-6ac2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"55e044be-1b89-48dc-a13d-f9c952af6d60","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"f2f3dcdc-6ac2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Fabric Repair"},{"@odata.etag":"W/\"12358344\"","_msdyn_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","msdyn_requirementcharacteristicid":"3baabb0c-6bc2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"eb3c273f-8851-4ea9-a05d-57f138ac7978","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"8cddc006-6bc2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12358347\"","_msdyn_characteristic_value":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","msdyn_requirementcharacteristicid":"3b889e42-6bc2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"b135879d-1c4c-4336-994f-86f8976cf4a5","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"5fbe9f30-6bc2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12358351\"","_msdyn_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","msdyn_requirementcharacteristicid":"2caaf8c7-6bc2-f111-aaad-7ced8d3bb8e9","_msdyn_workorder_value":"eec943fd-a478-4b98-9e74-5cb668e33853","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"1dc3fbbb-6bc2-f111-aaad-7ced8d3bb8e9","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12226635\"","_msdyn_characteristic_value":"9f837add-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"58210054-d5cc-f111-a05a-7ced8d70530d","_msdyn_workorder_value":"6d99d352-d5cc-f111-a05a-7ced8d705b8d","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"6f99d352-d5cc-f111-a05a-7ced8d705b8d","msdyn_name":"Electrical"},{"@odata.etag":"W/\"12358355\"","_msdyn_characteristic_value":"e37c67e3-65cd-f111-a05a-7ced8d70530d","msdyn_requirementcharacteristicid":"26b9eb39-d5cc-f111-a05a-7ced8d705562","_msdyn_workorder_value":"c9a4f90d-d5cc-f111-a05a-7ced8d705562","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"39184f14-d5cc-f111-a05a-7ced8d705562","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12226533\"","_msdyn_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"97341541-d5cc-f111-a05a-7ced8d705562","_msdyn_workorder_value":"ce626b3b-d5cc-f111-a05a-7ced8d705b8d","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"d0626b3b-d5cc-f111-a05a-7ced8d705b8d","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12226728\"","_msdyn_characteristic_value":"3f0feae3-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"06946965-d5cc-f111-a05a-7ced8d705a37","_msdyn_workorder_value":"e6936965-d5cc-f111-a05a-7ced8d705a37","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"e8936965-d5cc-f111-a05a-7ced8d705a37","msdyn_name":"Fabric Repair"},{"@odata.etag":"W/\"12358359\"","_msdyn_characteristic_value":"d8f850e2-65cd-f111-a05a-7ced8d705a37","msdyn_requirementcharacteristicid":"bbd51272-d5cc-f111-a05a-7ced8d705a37","_msdyn_workorder_value":"d998376d-d5cc-f111-a05a-7ced8d705562","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"e098376d-d5cc-f111-a05a-7ced8d705562","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12226580\"","_msdyn_characteristic_value":"3f0feae3-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"ffe18949-d5cc-f111-a05a-7ced8d705b8d","_msdyn_workorder_value":"5082ea45-d5cc-f111-a05b-7ced8d7059c4","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"7082ea45-d5cc-f111-a05b-7ced8d7059c4","msdyn_name":"Fabric Repair"},{"@odata.etag":"W/\"12226681\"","_msdyn_characteristic_value":"93837add-41c2-f111-aaad-00224805c62d","msdyn_requirementcharacteristicid":"26811562-d5cc-f111-a05a-7ced8d705b8d","_msdyn_workorder_value":"62f5ad58-d5cc-f111-a05a-7ced8d705a37","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"67f5ad58-d5cc-f111-a05a-7ced8d705a37","msdyn_name":"Assembly"},{"@odata.etag":"W/\"12358363\"","_msdyn_characteristic_value":"0a9611dc-65cd-f111-a05a-7ced8d705b8d","msdyn_requirementcharacteristicid":"5ba5bd7b-d5cc-f111-a05a-7ced8d705b8d","_msdyn_workorder_value":"e6d51272-d5cc-f111-a05a-7ced8d705a37","statecode":0,"_msdyn_ratingvalue_value":null,"_msdyn_resourcerequirement_value":"ebd51272-d5cc-f111-a05a-7ced8d705a37","msdyn_name":"Assembly"}],"msdyn_priority":[{"@odata.etag":"W/\"7578971\"","statecode":0,"msdyn_name":"Emergency","msdyn_priorityid":"d854a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_prioritycolor":"A4262C"},{"@odata.etag":"W/\"7578972\"","statecode":0,"msdyn_name":"High","msdyn_priorityid":"d954a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_prioritycolor":"EAA300"},{"@odata.etag":"W/\"7578973\"","statecode":0,"msdyn_name":"Medium","msdyn_priorityid":"da54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_prioritycolor":"0078D4"},{"@odata.etag":"W/\"7578974\"","statecode":0,"msdyn_name":"Low","msdyn_priorityid":"db54a64a-dff5-ed11-8e4b-002248a6ca1f","msdyn_prioritycolor":"69797E"}],"territory":[{"territoryid":"7f487d26-41c2-f111-aaad-00224805c62d","name":"Toronto East"},{"territoryid":"8f487d26-41c2-f111-aaad-00224805c62d","name":"Toronto West"},{"territoryid":"4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9","name":"Toronto Central"}]}
+﻿{
+    "phonecall":  [
+                      {
+                          "@odata.etag":  "W/\"10458763\"",
+                          "scheduledstart":  null,
+                          "actualstart":  null,
+                          "activityid":  "cbdf8a94-79c2-f111-aaad-7ced8d3bb8e9",
+                          "_regardingobjectid_value":  "553a1195-48c2-f111-aaad-00224805c62d",
+                          "actualend":  "2026-10-07T18:15:23Z",
+                          "statecode":  1,
+                          "subject":  "Opening Day Readiness Check",
+                          "createdon":  "2026-10-07T18:04:47Z",
+                          "description":  "Rebecca Lee, Showroom Manager, called to confirm that the remaining furniture shipments will arrive before the showroom opening."
+                      }
+                  ],
+    "contact":  [
+                    {
+                        "@odata.etag":  "W/\"10189154\"",
+                        "fullname":  "Mike Smith",
+                        "contactid":  "caf5af26-42c2-f111-aaad-00224805c62d",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"10189181\"",
+                        "fullname":  "Sarah Jones",
+                        "contactid":  "7ada982e-42c2-f111-aaad-00224805c62d",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"10189222\"",
+                        "fullname":  "Jamal Ahmed",
+                        "contactid":  "70b23538-42c2-f111-aaad-00224805c62d",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"10189001\"",
+                        "fullname":  "Rebecca Lee",
+                        "contactid":  "9083ecd7-5ec2-f111-aaad-7ced8d3bb8e9",
+                        "_parentcustomerid_value":  "553a1195-48c2-f111-aaad-00224805c62d",
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"12226190\"",
+                        "fullname":  "Mei Lin Chen",
+                        "contactid":  "d9cd5a62-d3cc-f111-a05a-7ced8d705562",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"12226237\"",
+                        "fullname":  "Aisha Rahman",
+                        "contactid":  "a5b89382-d3cc-f111-a05a-7ced8d705562",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"12226281\"",
+                        "fullname":  "Sofia Petrov",
+                        "contactid":  "38c5289b-d3cc-f111-a05a-7ced8d705562",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"12226178\"",
+                        "fullname":  "Daniel Okafor",
+                        "contactid":  "5904c31e-d3cc-f111-a05b-7ced8d7059c4",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"12226308\"",
+                        "fullname":  "Noah Tremblay",
+                        "contactid":  "f523b6aa-d3cc-f111-a05b-7ced8d7059c4",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"12226215\"",
+                        "fullname":  "Carlos Mendes",
+                        "contactid":  "e9591e71-d3cc-f111-a05a-7ced8d705a37",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"12226262\"",
+                        "fullname":  "Ethan Brooks",
+                        "contactid":  "4dbe908a-d3cc-f111-a05a-7ced8d705a37",
+                        "_parentcustomerid_value":  null,
+                        "_accountid_value":  null,
+                        "statecode":  0
+                    }
+                ],
+    "bookableresourcebooking":  [
+
+                                ],
+    "msdyn_resourcerequirement":  [
+                                      {
+                                          "@odata.etag":  "W/\"20381596\"",
+                                          "_msdyn_workorder_value":  "564aa292-9389-42b0-a85d-afc2aafd3925",
+                                          "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "7a4a6f2f-62c2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381608\"",
+                                          "_msdyn_workorder_value":  "182c8e83-0307-488d-bd92-2afbd9700bc2",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "3c551bb1-63c2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381598\"",
+                                          "_msdyn_workorder_value":  "659013a9-276e-4928-8f54-ca59a79cc219",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "27e9f753-64c2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381610\"",
+                                          "_msdyn_workorder_value":  "714b2242-5c4e-4394-a51c-44e662a81ca4",
+                                          "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "254d52dc-67c2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381594\"",
+                                          "_msdyn_workorder_value":  "3479d0d1-509e-43f1-b988-a9fd94a2ebe1",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "26426996-68c2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381602\"",
+                                          "_msdyn_workorder_value":  "5282be84-22fd-42c9-8ff6-eadf4e8e86c7",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "bcb345ba-68c2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381592\"",
+                                          "_msdyn_workorder_value":  "923218e5-3e7d-4db6-9dfb-9fb599914f62",
+                                          "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "ef101838-69c2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381600\"",
+                                          "_msdyn_workorder_value":  "8f4b2d10-6049-43a4-b5c4-e2eef186b6b6",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "13eca988-6ac2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381604\"",
+                                          "_msdyn_workorder_value":  "55e044be-1b89-48dc-a13d-f9c952af6d60",
+                                          "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "f2f3dcdc-6ac2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381581\"",
+                                          "_msdyn_workorder_value":  "eb3c273f-8851-4ea9-a05d-57f138ac7978",
+                                          "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "8cddc006-6bc2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381584\"",
+                                          "_msdyn_workorder_value":  "b135879d-1c4c-4336-994f-86f8976cf4a5",
+                                          "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "5fbe9f30-6bc2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381606\"",
+                                          "_msdyn_workorder_value":  "eec943fd-a478-4b98-9e74-5cb668e33853",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "1dc3fbbb-6bc2-f111-aaad-7ced8d3bb8e9"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381586\"",
+                                          "_msdyn_workorder_value":  "c9a4f90d-d5cc-f111-a05a-7ced8d705562",
+                                          "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "39184f14-d5cc-f111-a05a-7ced8d705562"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381620\"",
+                                          "_msdyn_workorder_value":  "d998376d-d5cc-f111-a05a-7ced8d705562",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "e098376d-d5cc-f111-a05a-7ced8d705562"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381612\"",
+                                          "_msdyn_workorder_value":  "5082ea45-d5cc-f111-a05b-7ced8d7059c4",
+                                          "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "7082ea45-d5cc-f111-a05b-7ced8d7059c4"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381614\"",
+                                          "_msdyn_workorder_value":  "62f5ad58-d5cc-f111-a05a-7ced8d705a37",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "67f5ad58-d5cc-f111-a05a-7ced8d705a37"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381616\"",
+                                          "_msdyn_workorder_value":  "e6936965-d5cc-f111-a05a-7ced8d705a37",
+                                          "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "e8936965-d5cc-f111-a05a-7ced8d705a37"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381618\"",
+                                          "_msdyn_workorder_value":  "e6d51272-d5cc-f111-a05a-7ced8d705a37",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "ebd51272-d5cc-f111-a05a-7ced8d705a37"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381588\"",
+                                          "_msdyn_workorder_value":  "ce626b3b-d5cc-f111-a05a-7ced8d705b8d",
+                                          "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "d0626b3b-d5cc-f111-a05a-7ced8d705b8d"
+                                      },
+                                      {
+                                          "@odata.etag":  "W/\"20381590\"",
+                                          "_msdyn_workorder_value":  "6d99d352-d5cc-f111-a05a-7ced8d705b8d",
+                                          "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                          "statecode":  0,
+                                          "msdyn_resourcerequirementid":  "6f99d352-d5cc-f111-a05a-7ced8d705b8d"
+                                      }
+                                  ],
+    "msdyn_requirementcharacteristic":  [
+                                            {
+                                                "@odata.etag":  "W/\"10189284\"",
+                                                "_msdyn_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "14116953-62c2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "564aa292-9389-42b0-a85d-afc2aafd3925",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "7a4a6f2f-62c2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358330\"",
+                                                "_msdyn_characteristic_value":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                                                "msdyn_requirementcharacteristicid":  "e3e600c9-63c2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "182c8e83-0307-488d-bd92-2afbd9700bc2",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "3c551bb1-63c2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"10189467\"",
+                                                "_msdyn_characteristic_value":  "9f837add-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "d6f40e66-64c2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "659013a9-276e-4928-8f54-ca59a79cc219",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "27e9f753-64c2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Electrical"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358334\"",
+                                                "_msdyn_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                                "msdyn_requirementcharacteristicid":  "d9f94ae2-67c2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "714b2242-5c4e-4394-a51c-44e662a81ca4",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "254d52dc-67c2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"10189602\"",
+                                                "_msdyn_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "6ede619c-68c2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "3479d0d1-509e-43f1-b988-a9fd94a2ebe1",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "26426996-68c2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358337\"",
+                                                "_msdyn_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                                "msdyn_requirementcharacteristicid":  "a6813bc6-68c2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "5282be84-22fd-42c9-8ff6-eadf4e8e86c7",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "bcb345ba-68c2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"10189716\"",
+                                                "_msdyn_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "191f7e6a-6ac2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "923218e5-3e7d-4db6-9dfb-9fb599914f62",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "ef101838-69c2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358340\"",
+                                                "_msdyn_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                                "msdyn_requirementcharacteristicid":  "f4c39a9a-6ac2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "8f4b2d10-6049-43a4-b5c4-e2eef186b6b6",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "13eca988-6ac2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"10189832\"",
+                                                "_msdyn_characteristic_value":  "3f0feae3-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "5cf1d0e8-6ac2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "55e044be-1b89-48dc-a13d-f9c952af6d60",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "f2f3dcdc-6ac2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Fabric Repair"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358344\"",
+                                                "_msdyn_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                                "msdyn_requirementcharacteristicid":  "3baabb0c-6bc2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "eb3c273f-8851-4ea9-a05d-57f138ac7978",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "8cddc006-6bc2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358347\"",
+                                                "_msdyn_characteristic_value":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                                                "msdyn_requirementcharacteristicid":  "3b889e42-6bc2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "b135879d-1c4c-4336-994f-86f8976cf4a5",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "5fbe9f30-6bc2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358351\"",
+                                                "_msdyn_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                                "msdyn_requirementcharacteristicid":  "2caaf8c7-6bc2-f111-aaad-7ced8d3bb8e9",
+                                                "_msdyn_workorder_value":  "eec943fd-a478-4b98-9e74-5cb668e33853",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "1dc3fbbb-6bc2-f111-aaad-7ced8d3bb8e9",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12226635\"",
+                                                "_msdyn_characteristic_value":  "9f837add-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "58210054-d5cc-f111-a05a-7ced8d70530d",
+                                                "_msdyn_workorder_value":  "6d99d352-d5cc-f111-a05a-7ced8d705b8d",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "6f99d352-d5cc-f111-a05a-7ced8d705b8d",
+                                                "msdyn_name":  "Electrical"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358355\"",
+                                                "_msdyn_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                                "msdyn_requirementcharacteristicid":  "26b9eb39-d5cc-f111-a05a-7ced8d705562",
+                                                "_msdyn_workorder_value":  "c9a4f90d-d5cc-f111-a05a-7ced8d705562",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "39184f14-d5cc-f111-a05a-7ced8d705562",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12226533\"",
+                                                "_msdyn_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "97341541-d5cc-f111-a05a-7ced8d705562",
+                                                "_msdyn_workorder_value":  "ce626b3b-d5cc-f111-a05a-7ced8d705b8d",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "d0626b3b-d5cc-f111-a05a-7ced8d705b8d",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12226728\"",
+                                                "_msdyn_characteristic_value":  "3f0feae3-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "06946965-d5cc-f111-a05a-7ced8d705a37",
+                                                "_msdyn_workorder_value":  "e6936965-d5cc-f111-a05a-7ced8d705a37",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "e8936965-d5cc-f111-a05a-7ced8d705a37",
+                                                "msdyn_name":  "Fabric Repair"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358359\"",
+                                                "_msdyn_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                                "msdyn_requirementcharacteristicid":  "bbd51272-d5cc-f111-a05a-7ced8d705a37",
+                                                "_msdyn_workorder_value":  "d998376d-d5cc-f111-a05a-7ced8d705562",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "e098376d-d5cc-f111-a05a-7ced8d705562",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12226580\"",
+                                                "_msdyn_characteristic_value":  "3f0feae3-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "ffe18949-d5cc-f111-a05a-7ced8d705b8d",
+                                                "_msdyn_workorder_value":  "5082ea45-d5cc-f111-a05b-7ced8d7059c4",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "7082ea45-d5cc-f111-a05b-7ced8d7059c4",
+                                                "msdyn_name":  "Fabric Repair"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12226681\"",
+                                                "_msdyn_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                                "msdyn_requirementcharacteristicid":  "26811562-d5cc-f111-a05a-7ced8d705b8d",
+                                                "_msdyn_workorder_value":  "62f5ad58-d5cc-f111-a05a-7ced8d705a37",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "67f5ad58-d5cc-f111-a05a-7ced8d705a37",
+                                                "msdyn_name":  "Assembly"
+                                            },
+                                            {
+                                                "@odata.etag":  "W/\"12358363\"",
+                                                "_msdyn_characteristic_value":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                                                "msdyn_requirementcharacteristicid":  "5ba5bd7b-d5cc-f111-a05a-7ced8d705b8d",
+                                                "_msdyn_workorder_value":  "e6d51272-d5cc-f111-a05a-7ced8d705a37",
+                                                "statecode":  0,
+                                                "_msdyn_ratingvalue_value":  null,
+                                                "_msdyn_resourcerequirement_value":  "ebd51272-d5cc-f111-a05a-7ced8d705a37",
+                                                "msdyn_name":  "Assembly"
+                                            }
+                                        ],
+    "characteristic":  [
+                           {
+                               "@odata.etag":  "W/\"10188287\"",
+                               "characteristicid":  "93837add-41c2-f111-aaad-00224805c62d",
+                               "statecode":  0,
+                               "name":  "Assembly"
+                           },
+                           {
+                               "@odata.etag":  "W/\"10188292\"",
+                               "characteristicid":  "9f837add-41c2-f111-aaad-00224805c62d",
+                               "statecode":  0,
+                               "name":  "Electrical"
+                           },
+                           {
+                               "@odata.etag":  "W/\"10188295\"",
+                               "characteristicid":  "3f0feae3-41c2-f111-aaad-00224805c62d",
+                               "statecode":  0,
+                               "name":  "Fabric Repair"
+                           },
+                           {
+                               "@odata.etag":  "W/\"4311179\"",
+                               "characteristicid":  "bfb2ce9f-d363-4df0-ba9a-40a04bd55134",
+                               "statecode":  0,
+                               "name":  "HITL"
+                           },
+                           {
+                               "@odata.etag":  "W/\"12358284\"",
+                               "characteristicid":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                               "statecode":  0,
+                               "name":  "Carpentry"
+                           },
+                           {
+                               "@odata.etag":  "W/\"12358286\"",
+                               "characteristicid":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                               "statecode":  0,
+                               "name":  "Hardware Installation"
+                           },
+                           {
+                               "@odata.etag":  "W/\"12358282\"",
+                               "characteristicid":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                               "statecode":  0,
+                               "name":  "Delivery \u0026 Logistics"
+                           }
+                       ],
+    "territory":  [
+                      {
+                          "@odata.etag":  "W/\"10188217\"",
+                          "territoryid":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                          "name":  "Toronto East"
+                      },
+                      {
+                          "@odata.etag":  "W/\"10188223\"",
+                          "territoryid":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                          "name":  "Toronto West"
+                      },
+                      {
+                          "@odata.etag":  "W/\"10189049\"",
+                          "territoryid":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                          "name":  "Toronto Central"
+                      }
+                  ],
+    "bookableresource":  [
+                             {
+                                 "@odata.etag":  "W/\"10188399\"",
+                                 "statecode":  0,
+                                 "name":  "Mike Smith",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "caf5af26-42c2-f111-aaad-00224805c62d",
+                                 "bookableresourceid":  "800e183f-42c2-f111-aaad-00224805c62d"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"10188457\"",
+                                 "statecode":  0,
+                                 "name":  "Sarah Jones",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "7ada982e-42c2-f111-aaad-00224805c62d",
+                                 "bookableresourceid":  "7a80ca34-43c2-f111-aaad-00224805c62d"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"10188491\"",
+                                 "statecode":  0,
+                                 "name":  "Jamal Ahmed",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "70b23538-42c2-f111-aaad-00224805c62d",
+                                 "bookableresourceid":  "ca7b3549-43c2-f111-aaad-00224805c62d"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"12226174\"",
+                                 "statecode":  0,
+                                 "name":  "Daniel Okafor",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "5904c31e-d3cc-f111-a05b-7ced8d7059c4",
+                                 "bookableresourceid":  "24f12648-d3cc-f111-a05a-7ced8d705562"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"12226290\"",
+                                 "statecode":  0,
+                                 "name":  "Sofia Petrov",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "38c5289b-d3cc-f111-a05a-7ced8d705562",
+                                 "bookableresourceid":  "3ec5289b-d3cc-f111-a05a-7ced8d705562"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"12226271\"",
+                                 "statecode":  0,
+                                 "name":  "Ethan Brooks",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "4dbe908a-d3cc-f111-a05a-7ced8d705a37",
+                                 "bookableresourceid":  "02b51c92-d3cc-f111-a05b-7ced8d7059c4"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"12226318\"",
+                                 "statecode":  0,
+                                 "name":  "Noah Tremblay",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "f523b6aa-d3cc-f111-a05b-7ced8d7059c4",
+                                 "bookableresourceid":  "ec24b6aa-d3cc-f111-a05b-7ced8d7059c4"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"12226225\"",
+                                 "statecode":  0,
+                                 "name":  "Carlos Mendes",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "e9591e71-d3cc-f111-a05a-7ced8d705a37",
+                                 "bookableresourceid":  "ef851b77-d3cc-f111-a05a-7ced8d705a37"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"12226247\"",
+                                 "statecode":  0,
+                                 "name":  "Aisha Rahman",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "a5b89382-d3cc-f111-a05a-7ced8d705562",
+                                 "bookableresourceid":  "f9b55084-d3cc-f111-a05a-7ced8d705a37"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"12226200\"",
+                                 "statecode":  0,
+                                 "name":  "Mei Lin Chen",
+                                 "resourcetype":  2,
+                                 "_userid_value":  null,
+                                 "_contactid_value":  "d9cd5a62-d3cc-f111-a05a-7ced8d705562",
+                                 "bookableresourceid":  "a30d1466-d3cc-f111-a05a-7ced8d705b8d"
+                             }
+                         ],
+    "msdyn_workorder":  [
+                            {
+                                "@odata.etag":  "W/\"20381607\"",
+                                "msdyn_longitude":  -79.46621,
+                                "_msdyn_priority_value":  "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.66569,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Deliver 6 filing units",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Delivery \u0026 Logistics",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "94de2694-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "182c8e83-0307-488d-bd92-2afbd9700bc2",
+                                "msdyn_autonumbering":  "00002",
+                                "msdyn_name":  "00002",
+                                "msdyn_timetopromised":  "2026-12-08T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381609\"",
+                                "msdyn_longitude":  -79.40228,
+                                "_msdyn_priority_value":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.65421,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Assemble cutting tables",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Carpentry",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "caa82ea7-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                "msdyn_workorderid":  "714b2242-5c4e-4394-a51c-44e662a81ca4",
+                                "msdyn_autonumbering":  "00004",
+                                "msdyn_name":  "00004",
+                                "msdyn_timetopromised":  "2026-12-08T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381580\"",
+                                "msdyn_longitude":  -79.3343,
+                                "_msdyn_priority_value":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.6617,
+                                "msdyn_timefrompromised":  "2026-12-02T17:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Replace chair mechanisms",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Hardware Installation",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "756b9d81-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "eb3c273f-8851-4ea9-a05d-57f138ac7978",
+                                "msdyn_autonumbering":  "00010",
+                                "msdyn_name":  "00010",
+                                "msdyn_timetopromised":  "2026-12-03T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381605\"",
+                                "msdyn_longitude":  -79.42125,
+                                "_msdyn_priority_value":  "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.63838,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Align cubicle panels",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Hardware Installation",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "e42536ed-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "eec943fd-a478-4b98-9e74-5cb668e33853",
+                                "msdyn_autonumbering":  "00012",
+                                "msdyn_name":  "00012",
+                                "msdyn_timetopromised":  "2026-12-09T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381585\"",
+                                "msdyn_longitude":  -79.3343,
+                                "_msdyn_priority_value":  "d854a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.6617,
+                                "msdyn_timefrompromised":  "2026-12-06T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Repair 3 chair frames",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Carpentry",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "756b9d81-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "c9a4f90d-d5cc-f111-a05a-7ced8d705562",
+                                "msdyn_autonumbering":  "00013",
+                                "msdyn_name":  "00013",
+                                "msdyn_timetopromised":  "2026-12-06T18:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381619\"",
+                                "msdyn_longitude":  -79.47942,
+                                "_msdyn_priority_value":  "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.65069,
+                                "msdyn_timefrompromised":  "2026-12-09T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Mount wall-hung cabinets",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Hardware Installation",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "bf1737fa-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "d998376d-d5cc-f111-a05a-7ced8d705562",
+                                "msdyn_autonumbering":  "00019",
+                                "msdyn_name":  "00019",
+                                "msdyn_timetopromised":  "2026-12-09T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381611\"",
+                                "msdyn_longitude":  -79.40228,
+                                "_msdyn_priority_value":  "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.65421,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Reupholster 6 bar stools",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Fabric Repair",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "caa82ea7-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                "msdyn_workorderid":  "5082ea45-d5cc-f111-a05b-7ced8d7059c4",
+                                "msdyn_autonumbering":  "00015",
+                                "msdyn_name":  "00015",
+                                "msdyn_timetopromised":  "2026-12-07T16:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381613\"",
+                                "msdyn_longitude":  -79.46621,
+                                "_msdyn_priority_value":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.66569,
+                                "msdyn_timefrompromised":  "2026-12-08T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Assemble 10 meeting-room tables",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Assembly",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "94de2694-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "62f5ad58-d5cc-f111-a05a-7ced8d705a37",
+                                "msdyn_autonumbering":  "00017",
+                                "msdyn_name":  "00017",
+                                "msdyn_timetopromised":  "2026-12-08T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381615\"",
+                                "msdyn_longitude":  -79.40228,
+                                "_msdyn_priority_value":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.65421,
+                                "msdyn_timefrompromised":  "2026-12-08T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Reupholster 8 dining chairs",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Fabric Repair",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "caa82ea7-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                "msdyn_workorderid":  "e6936965-d5cc-f111-a05a-7ced8d705a37",
+                                "msdyn_autonumbering":  "00018",
+                                "msdyn_name":  "00018",
+                                "msdyn_timetopromised":  "2026-12-08T21:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381617\"",
+                                "msdyn_longitude":  -79.46621,
+                                "_msdyn_priority_value":  "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.66569,
+                                "msdyn_timefrompromised":  "2026-12-09T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Deliver and place 5 bookcases",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Delivery \u0026 Logistics",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "94de2694-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "e6d51272-d5cc-f111-a05a-7ced8d705a37",
+                                "msdyn_autonumbering":  "00020",
+                                "msdyn_name":  "00020",
+                                "msdyn_timetopromised":  "2026-12-09T20:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381587\"",
+                                "msdyn_longitude":  -79.3343,
+                                "_msdyn_priority_value":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.6617,
+                                "msdyn_timefrompromised":  "2026-12-06T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Install 12 reception chairs",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Assembly",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "756b9d81-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "ce626b3b-d5cc-f111-a05a-7ced8d705b8d",
+                                "msdyn_autonumbering":  "00014",
+                                "msdyn_name":  "00014",
+                                "msdyn_timetopromised":  "2026-12-06T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381589\"",
+                                "msdyn_longitude":  -79.42125,
+                                "_msdyn_priority_value":  "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.63838,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Wire under-desk power strips",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Electrical",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "e42536ed-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "6d99d352-d5cc-f111-a05a-7ced8d705b8d",
+                                "msdyn_autonumbering":  "00016",
+                                "msdyn_name":  "00016",
+                                "msdyn_timetopromised":  "2026-12-07T20:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381583\"",
+                                "msdyn_longitude":  -79.3343,
+                                "_msdyn_priority_value":  "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.6617,
+                                "msdyn_timefrompromised":  "2026-12-03T15:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Deliver ottomans",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Delivery \u0026 Logistics",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "756b9d81-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "b135879d-1c4c-4336-994f-86f8976cf4a5",
+                                "msdyn_autonumbering":  "00011",
+                                "msdyn_name":  "00011",
+                                "msdyn_timetopromised":  "2026-12-03T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381591\"",
+                                "msdyn_longitude":  -79.39689,
+                                "_msdyn_priority_value":  "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.64534,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "24-workstation showroom install",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Assembly",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "553a1195-48c2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                "msdyn_workorderid":  "923218e5-3e7d-4db6-9dfb-9fb599914f62",
+                                "msdyn_autonumbering":  "00007",
+                                "msdyn_name":  "00007",
+                                "msdyn_timetopromised":  "2026-12-07T21:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381593\"",
+                                "msdyn_longitude":  -79.47942,
+                                "_msdyn_priority_value":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.65069,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Storage wall assembly",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Assembly",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "bf1737fa-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "3479d0d1-509e-43f1-b988-a9fd94a2ebe1",
+                                "msdyn_autonumbering":  "00005",
+                                "msdyn_name":  "00005",
+                                "msdyn_timetopromised":  "2026-12-08T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381595\"",
+                                "msdyn_longitude":  -79.40228,
+                                "_msdyn_priority_value":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.65421,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Assemble display shelving",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Assembly",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "caa82ea7-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                "msdyn_workorderid":  "564aa292-9389-42b0-a85d-afc2aafd3925",
+                                "msdyn_autonumbering":  "00001",
+                                "msdyn_name":  "00001",
+                                "msdyn_timetopromised":  "2026-12-07T17:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381597\"",
+                                "msdyn_longitude":  -79.42125,
+                                "_msdyn_priority_value":  "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.63838,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Sit-stand desk power hookup",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Electrical",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "e42536ed-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "659013a9-276e-4928-8f54-ca59a79cc219",
+                                "msdyn_autonumbering":  "00003",
+                                "msdyn_name":  "00003",
+                                "msdyn_timetopromised":  "2026-12-08T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381599\"",
+                                "msdyn_longitude":  -79.47942,
+                                "_msdyn_priority_value":  "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.65069,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Punch list: missing drawer pulls",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Hardware Installation",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "bf1737fa-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "8f4b2d10-6049-43a4-b5c4-e2eef186b6b6",
+                                "msdyn_autonumbering":  "00008",
+                                "msdyn_name":  "00008",
+                                "msdyn_timetopromised":  "2026-12-07T17:30:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381601\"",
+                                "msdyn_longitude":  -79.46621,
+                                "_msdyn_priority_value":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.66569,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Reception desk assembly",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Carpentry",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "94de2694-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                "msdyn_workorderid":  "5282be84-22fd-42c9-8ff6-eadf4e8e86c7",
+                                "msdyn_autonumbering":  "00006",
+                                "msdyn_name":  "00006",
+                                "msdyn_timetopromised":  "2026-12-08T22:00:00Z"
+                            },
+                            {
+                                "@odata.etag":  "W/\"20381603\"",
+                                "msdyn_longitude":  -79.40228,
+                                "_msdyn_priority_value":  "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+                                "msdyn_latitude":  43.65421,
+                                "msdyn_timefrompromised":  "2026-12-07T13:00:00Z",
+                                "msdyn_totalestimatedduration":  30,
+                                "msdyn_workordersummary":  "Reupholster 4 lounge chairs",
+                                "msdyn_datewindowstart":  null,
+                                "msdyn_timewindowstart":  null,
+                                "msdyn_timewindowend":  null,
+                                "cr5c8_requiredskill":  "Fabric Repair",
+                                "msdyn_datewindowend":  null,
+                                "statecode":  0,
+                                "msdyn_systemstatus":  690970000,
+                                "_msdyn_serviceaccount_value":  "caa82ea7-5dc2-f111-aaad-00224805c62d",
+                                "_msdyn_serviceterritory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                "msdyn_workorderid":  "55e044be-1b89-48dc-a13d-f9c952af6d60",
+                                "msdyn_autonumbering":  "00009",
+                                "msdyn_name":  "00009",
+                                "msdyn_timetopromised":  "2026-12-07T18:00:00Z"
+                            }
+                        ],
+    "bookingstatus":  [
+                          {
+                              "@odata.etag":  "W/\"7578967\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  690970002,
+                              "statecode":  0,
+                              "name":  "On Break",
+                              "bookingstatusid":  "ef3164b9-0893-4032-9bb2-0f2e58f982af"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7578964\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  690970000,
+                              "statecode":  0,
+                              "name":  "Scheduled",
+                              "bookingstatusid":  "f16d80d1-fd07-4237-8b69-187a11eb75f9"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7584647\"",
+                              "status":  3,
+                              "msdyn_fieldservicestatus":  690970005,
+                              "statecode":  0,
+                              "name":  "Canceled",
+                              "bookingstatusid":  "0adbf4e6-86cc-4db0-9dbb-51b7d1ed4020"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7584646\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  690970004,
+                              "statecode":  0,
+                              "name":  "Completed",
+                              "bookingstatusid":  "c33410b9-1abe-4631-b4e9-6e4a1113af34"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7584648\"",
+                              "status":  3,
+                              "msdyn_fieldservicestatus":  null,
+                              "statecode":  0,
+                              "name":  "No Show",
+                              "bookingstatusid":  "f85ea467-1192-46d3-a300-7dd326127e50"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7584643\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  690970003,
+                              "statecode":  0,
+                              "name":  "In Progress",
+                              "bookingstatusid":  "53f39908-d08a-4d9c-90e8-907fd7bec07d"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7578965\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  690970001,
+                              "statecode":  0,
+                              "name":  "Traveling",
+                              "bookingstatusid":  "976869c4-f187-4680-9a5a-a9dade8e9636"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7584645\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  null,
+                              "statecode":  0,
+                              "name":  "Arrived",
+                              "bookingstatusid":  "1fa3fff5-d2f7-4558-acc4-c0eb8d10cbdf"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7578938\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  null,
+                              "statecode":  0,
+                              "name":  "Committed",
+                              "bookingstatusid":  "026bdcef-9257-4c10-9e49-c92539b883d6"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7584642\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  null,
+                              "statecode":  0,
+                              "name":  "Reserved",
+                              "bookingstatusid":  "8b1707dc-f012-4979-a3cc-cc8317b942d5"
+                          },
+                          {
+                              "@odata.etag":  "W/\"7584641\"",
+                              "status":  2,
+                              "msdyn_fieldservicestatus":  null,
+                              "statecode":  0,
+                              "name":  "Pending",
+                              "bookingstatusid":  "10de5842-cf5e-4092-9006-d0aa9f9c1f74"
+                          }
+                      ],
+    "msdyn_timeoffrequest":  [
+                                 {
+                                     "@odata.etag":  "W/\"10463439\"",
+                                     "_msdyn_resource_value":  "800e183f-42c2-f111-aaad-00224805c62d",
+                                     "msdyn_timeoffrequestid":  "37d53787-7ec2-f111-aaad-7ced8d3bb8e9",
+                                     "msdyn_endtime":  "2026-10-08T21:00:00Z",
+                                     "_msdyn_approvedby_value":  null,
+                                     "statecode":  1,
+                                     "msdyn_starttime":  "2026-10-08T12:00:00Z",
+                                     "statuscode":  2
+                                 }
+                             ],
+    "account":  [
+                    {
+                        "@odata.etag":  "W/\"10344969\"",
+                        "accountid":  "553a1195-48c2-f111-aaad-00224805c62d",
+                        "name":  "Toronto Design House",
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"10189432\"",
+                        "accountid":  "756b9d81-5dc2-f111-aaad-00224805c62d",
+                        "name":  "Leslieville Chair Co",
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"10189439\"",
+                        "accountid":  "94de2694-5dc2-f111-aaad-00224805c62d",
+                        "name":  "Junction Workspace Interiors",
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"10189445\"",
+                        "accountid":  "caa82ea7-5dc2-f111-aaad-00224805c62d",
+                        "name":  "Kensington Upholstery Studio",
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"10189449\"",
+                        "accountid":  "e42536ed-5dc2-f111-aaad-00224805c62d",
+                        "name":  "Liberty Village Desk Works",
+                        "statecode":  0
+                    },
+                    {
+                        "@odata.etag":  "W/\"10189451\"",
+                        "accountid":  "bf1737fa-5dc2-f111-aaad-00224805c62d",
+                        "name":  "Bloor West Office Furnishings",
+                        "statecode":  0
+                    }
+                ],
+    "msdyn_priority":  [
+                           {
+                               "@odata.etag":  "W/\"7578971\"",
+                               "statecode":  0,
+                               "msdyn_name":  "Emergency",
+                               "msdyn_priorityid":  "d854a64a-dff5-ed11-8e4b-002248a6ca1f",
+                               "msdyn_prioritycolor":  "A4262C"
+                           },
+                           {
+                               "@odata.etag":  "W/\"7578972\"",
+                               "statecode":  0,
+                               "msdyn_name":  "High",
+                               "msdyn_priorityid":  "d954a64a-dff5-ed11-8e4b-002248a6ca1f",
+                               "msdyn_prioritycolor":  "EAA300"
+                           },
+                           {
+                               "@odata.etag":  "W/\"7578973\"",
+                               "statecode":  0,
+                               "msdyn_name":  "Medium",
+                               "msdyn_priorityid":  "da54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                               "msdyn_prioritycolor":  "0078D4"
+                           },
+                           {
+                               "@odata.etag":  "W/\"7578974\"",
+                               "statecode":  0,
+                               "msdyn_name":  "Low",
+                               "msdyn_priorityid":  "db54a64a-dff5-ed11-8e4b-002248a6ca1f",
+                               "msdyn_prioritycolor":  "69797E"
+                           }
+                       ],
+    "cr5c8_partsorder":  [
+                             {
+                                 "@odata.etag":  "W/\"10344934\"",
+                                 "cr5c8_partname":  "Sit-Stand Workstation Frames",
+                                 "statecode":  0,
+                                 "cr5c8_expecteddate":  "2026-10-08T04:00:00Z",
+                                 "cr5c8_partsorderid":  "108805d3-78c2-f111-aaad-002248081bd6",
+                                 "_cr5c8_account_value":  "553a1195-48c2-f111-aaad-00224805c62d",
+                                 "cr5c8_status":  500340000,
+                                 "cr5c8_quantity":  24,
+                                 "cr5c8_partordernumber":  "PO-1001"
+                             },
+                             {
+                                 "@odata.etag":  "W/\"10344942\"",
+                                 "cr5c8_partname":  "Ergonomic Task Chairs",
+                                 "statecode":  0,
+                                 "cr5c8_expecteddate":  "2026-10-09T04:00:00Z",
+                                 "cr5c8_partsorderid":  "9449adef-78c2-f111-aaaf-6045bd03f08f",
+                                 "_cr5c8_account_value":  "553a1195-48c2-f111-aaad-00224805c62d",
+                                 "cr5c8_status":  500340001,
+                                 "cr5c8_quantity":  24,
+                                 "cr5c8_partordernumber":  "PO-1002"
+                             }
+                         ],
+    "msdyn_resourceterritory":  [
+                                    {
+                                        "@odata.etag":  "W/\"10188538\"",
+                                        "_msdyn_resource_value":  "800e183f-42c2-f111-aaad-00224805c62d",
+                                        "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "b5dee697-43c2-f111-aaad-00224805c62d"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"10188560\"",
+                                        "_msdyn_resource_value":  "7a80ca34-43c2-f111-aaad-00224805c62d",
+                                        "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "1b454eb3-43c2-f111-aaad-00224805c62d"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"10188573\"",
+                                        "_msdyn_resource_value":  "ca7b3549-43c2-f111-aaad-00224805c62d",
+                                        "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "585262cc-43c2-f111-aaad-00224805c62d"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"10188575\"",
+                                        "_msdyn_resource_value":  "ca7b3549-43c2-f111-aaad-00224805c62d",
+                                        "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "645262cc-43c2-f111-aaad-00224805c62d"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"10189164\"",
+                                        "_msdyn_resource_value":  "800e183f-42c2-f111-aaad-00224805c62d",
+                                        "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "61e4ef99-60c2-f111-aaad-7ced8d3bb8e9"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"10189187\"",
+                                        "_msdyn_resource_value":  "7a80ca34-43c2-f111-aaad-00224805c62d",
+                                        "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "9b4c52be-60c2-f111-aaad-7ced8d3bb8e9"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"10189208\"",
+                                        "_msdyn_resource_value":  "ca7b3549-43c2-f111-aaad-00224805c62d",
+                                        "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "2d8dcdf4-60c2-f111-aaad-7ced8d3bb8e9"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226279\"",
+                                        "_msdyn_resource_value":  "02b51c92-d3cc-f111-a05b-7ced8d7059c4",
+                                        "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "67390c95-d3cc-f111-a05a-7ced8d705562"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226328\"",
+                                        "_msdyn_resource_value":  "ec24b6aa-d3cc-f111-a05b-7ced8d7059c4",
+                                        "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "2be890b0-d3cc-f111-a05a-7ced8d705562"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226188\"",
+                                        "_msdyn_resource_value":  "24f12648-d3cc-f111-a05a-7ced8d705562",
+                                        "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "3b84e660-d3cc-f111-a05b-7ced8d7059c4"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226259\"",
+                                        "_msdyn_resource_value":  "f9b55084-d3cc-f111-a05a-7ced8d705a37",
+                                        "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "e71f118c-d3cc-f111-a05b-7ced8d7059c4"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12358396\"",
+                                        "_msdyn_resource_value":  "f9b55084-d3cc-f111-a05a-7ced8d705a37",
+                                        "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "b44d34c9-66cd-f111-a05b-7ced8d7059c4"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226233\"",
+                                        "_msdyn_resource_value":  "ef851b77-d3cc-f111-a05a-7ced8d705a37",
+                                        "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "eab4287e-d3cc-f111-a05a-7ced8d705a37"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226260\"",
+                                        "_msdyn_resource_value":  "f9b55084-d3cc-f111-a05a-7ced8d705a37",
+                                        "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "46be908a-d3cc-f111-a05a-7ced8d705a37"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226306\"",
+                                        "_msdyn_resource_value":  "3ec5289b-d3cc-f111-a05a-7ced8d705562",
+                                        "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "bd93f4a4-d3cc-f111-a05a-7ced8d705a37"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226326\"",
+                                        "_msdyn_resource_value":  "ec24b6aa-d3cc-f111-a05b-7ced8d7059c4",
+                                        "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "c00309b1-d3cc-f111-a05a-7ced8d705a37"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226212\"",
+                                        "_msdyn_resource_value":  "a30d1466-d3cc-f111-a05a-7ced8d705b8d",
+                                        "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "9a4c7a6c-d3cc-f111-a05a-7ced8d705b8d"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226214\"",
+                                        "_msdyn_resource_value":  "a30d1466-d3cc-f111-a05a-7ced8d705b8d",
+                                        "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "65518872-d3cc-f111-a05a-7ced8d705b8d"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226235\"",
+                                        "_msdyn_resource_value":  "ef851b77-d3cc-f111-a05a-7ced8d705a37",
+                                        "_msdyn_territory_value":  "4b43bd99-5fc2-f111-aaad-7ced8d3bb8e9",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "71221c80-d3cc-f111-a05a-7ced8d705b8d"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226302\"",
+                                        "_msdyn_resource_value":  "3ec5289b-d3cc-f111-a05a-7ced8d705562",
+                                        "_msdyn_territory_value":  "8f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "ca5622a5-d3cc-f111-a05a-7ced8d705b8d"
+                                    },
+                                    {
+                                        "@odata.etag":  "W/\"12226303\"",
+                                        "_msdyn_resource_value":  "3ec5289b-d3cc-f111-a05a-7ced8d705562",
+                                        "_msdyn_territory_value":  "7f487d26-41c2-f111-aaad-00224805c62d",
+                                        "statecode":  0,
+                                        "msdyn_resourceterritoryid":  "cd5622a5-d3cc-f111-a05a-7ced8d705b8d"
+                                    }
+                                ],
+    "bookableresourcecharacteristic":  [
+                                           {
+                                               "@odata.etag":  "W/\"10188522\"",
+                                               "_ratingvalue_value":  "144b5d8f-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "800e183f-42c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Assembly",
+                                               "bookableresourcecharacteristicid":  "659b676e-43c2-f111-aaad-00224805c62d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"10188527\"",
+                                               "_ratingvalue_value":  "0b08f97b-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "800e183f-42c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "9f837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Electrical",
+                                               "bookableresourcecharacteristicid":  "56c1a274-43c2-f111-aaad-00224805c62d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"10188550\"",
+                                               "_ratingvalue_value":  "0b08f97b-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "7a80ca34-43c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Assembly",
+                                               "bookableresourcecharacteristicid":  "1fc724a6-43c2-f111-aaad-00224805c62d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"10188555\"",
+                                               "_ratingvalue_value":  "144b5d8f-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "7a80ca34-43c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "3f0feae3-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Fabric Repair",
+                                               "bookableresourcecharacteristicid":  "2bc724a6-43c2-f111-aaad-00224805c62d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"10188568\"",
+                                               "_ratingvalue_value":  "de83b186-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "ca7b3549-43c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Assembly",
+                                               "bookableresourcecharacteristicid":  "cbb81cc0-43c2-f111-aaad-00224805c62d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358314\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "800e183f-42c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                               "statecode":  0,
+                                               "name":  "Hardware Installation",
+                                               "bookableresourcecharacteristicid":  "509e8df1-65cd-f111-a05a-7ced8d70530d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12226208\"",
+                                               "_ratingvalue_value":  "0b08f97b-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "a30d1466-d3cc-f111-a05a-7ced8d705b8d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "3f0feae3-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Fabric Repair",
+                                               "bookableresourcecharacteristicid":  "33f1676f-d3cc-f111-a05a-7ced8d705562"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358292\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "ec24b6aa-d3cc-f111-a05b-7ced8d7059c4",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                                               "statecode":  0,
+                                               "name":  "Delivery \u0026 Logistics",
+                                               "bookableresourcecharacteristicid":  "096b91e8-65cd-f111-a05a-7ced8d705562"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358296\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "02b51c92-d3cc-f111-a05b-7ced8d7059c4",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                                               "statecode":  0,
+                                               "name":  "Delivery \u0026 Logistics",
+                                               "bookableresourcecharacteristicid":  "cd298cee-65cd-f111-a05a-7ced8d705562"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358326\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "ef851b77-d3cc-f111-a05a-7ced8d705a37",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                               "statecode":  0,
+                                               "name":  "Hardware Installation",
+                                               "bookableresourcecharacteristicid":  "9fa064f5-65cd-f111-a05a-7ced8d705562"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358372\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "f9b55084-d3cc-f111-a05a-7ced8d705a37",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                               "statecode":  0,
+                                               "name":  "Carpentry",
+                                               "bookableresourcecharacteristicid":  "791c0681-66cd-f111-a05a-7ced8d705562"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358528\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "3ec5289b-d3cc-f111-a05a-7ced8d705562",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Assembly",
+                                               "bookableresourcecharacteristicid":  "123142b0-69cd-f111-a05a-7ced8d705562"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12226255\"",
+                                               "_ratingvalue_value":  "de83b186-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "f9b55084-d3cc-f111-a05a-7ced8d705a37",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "3f0feae3-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Fabric Repair",
+                                               "bookableresourcecharacteristicid":  "9dbf0c86-d3cc-f111-a05b-7ced8d7059c4"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358318\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "02b51c92-d3cc-f111-a05b-7ced8d7059c4",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                               "statecode":  0,
+                                               "name":  "Hardware Installation",
+                                               "bookableresourcecharacteristicid":  "aeecc9f5-65cd-f111-a05b-7ced8d7059c4"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358386\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "ec24b6aa-d3cc-f111-a05b-7ced8d7059c4",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                               "statecode":  0,
+                                               "name":  "Hardware Installation",
+                                               "bookableresourcecharacteristicid":  "243d0185-66cd-f111-a05b-7ced8d7059c4"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358514\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "ec24b6aa-d3cc-f111-a05b-7ced8d7059c4",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "9f837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Electrical",
+                                               "bookableresourcecharacteristicid":  "309c60b1-69cd-f111-a05b-7ced8d7059c4"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358518\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "24f12648-d3cc-f111-a05a-7ced8d705562",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                               "statecode":  0,
+                                               "name":  "Hardware Installation",
+                                               "bookableresourcecharacteristicid":  "329c60b1-69cd-f111-a05b-7ced8d7059c4"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12226275\"",
+                                               "_ratingvalue_value":  "a125346f-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "02b51c92-d3cc-f111-a05b-7ced8d7059c4",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Assembly",
+                                               "bookableresourcecharacteristicid":  "c5eeec91-d3cc-f111-a05a-7ced8d705a37"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358288\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "ef851b77-d3cc-f111-a05a-7ced8d705a37",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                                               "statecode":  0,
+                                               "name":  "Delivery \u0026 Logistics",
+                                               "bookableresourcecharacteristicid":  "9da9a0e9-65cd-f111-a05a-7ced8d705a37"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358306\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "7a80ca34-43c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                               "statecode":  0,
+                                               "name":  "Carpentry",
+                                               "bookableresourcecharacteristicid":  "b75f57f0-65cd-f111-a05a-7ced8d705a37"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358392\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "3ec5289b-d3cc-f111-a05a-7ced8d705562",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                                               "statecode":  0,
+                                               "name":  "Delivery \u0026 Logistics",
+                                               "bookableresourcecharacteristicid":  "157eda85-66cd-f111-a05a-7ced8d705a37"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358521\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "ef851b77-d3cc-f111-a05a-7ced8d705a37",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                               "statecode":  0,
+                                               "name":  "Carpentry",
+                                               "bookableresourcecharacteristicid":  "c0896ab0-69cd-f111-a05a-7ced8d705a37"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358525\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "a30d1466-d3cc-f111-a05a-7ced8d705b8d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                               "statecode":  0,
+                                               "name":  "Carpentry",
+                                               "bookableresourcecharacteristicid":  "c2896ab0-69cd-f111-a05a-7ced8d705a37"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12226181\"",
+                                               "_ratingvalue_value":  "0b08f97b-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "24f12648-d3cc-f111-a05a-7ced8d705562",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "93837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Assembly",
+                                               "bookableresourcecharacteristicid":  "4b55b85b-d3cc-f111-a05a-7ced8d705b8d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12226298\"",
+                                               "_ratingvalue_value":  "144b5d8f-8014-ed11-b83d-000d3a3bb008",
+                                               "_resource_value":  "3ec5289b-d3cc-f111-a05a-7ced8d705562",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "3f0feae3-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Fabric Repair",
+                                               "bookableresourcecharacteristicid":  "c85622a5-d3cc-f111-a05a-7ced8d705b8d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358299\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "ca7b3549-43c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "0a9611dc-65cd-f111-a05a-7ced8d705b8d",
+                                               "statecode":  0,
+                                               "name":  "Delivery \u0026 Logistics",
+                                               "bookableresourcecharacteristicid":  "d14f86ea-65cd-f111-a05a-7ced8d705b8d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358303\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "24f12648-d3cc-f111-a05a-7ced8d705562",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                               "statecode":  0,
+                                               "name":  "Carpentry",
+                                               "bookableresourcecharacteristicid":  "7285c1f0-65cd-f111-a05a-7ced8d705b8d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358310\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "800e183f-42c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "e37c67e3-65cd-f111-a05a-7ced8d70530d",
+                                               "statecode":  0,
+                                               "name":  "Carpentry",
+                                               "bookableresourcecharacteristicid":  "7585c1f0-65cd-f111-a05a-7ced8d705b8d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358322\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "a30d1466-d3cc-f111-a05a-7ced8d705b8d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "d8f850e2-65cd-f111-a05a-7ced8d705a37",
+                                               "statecode":  0,
+                                               "name":  "Hardware Installation",
+                                               "bookableresourcecharacteristicid":  "6e7ec3f6-65cd-f111-a05a-7ced8d705b8d"
+                                           },
+                                           {
+                                               "@odata.etag":  "W/\"12358510\"",
+                                               "_ratingvalue_value":  null,
+                                               "_resource_value":  "ca7b3549-43c2-f111-aaad-00224805c62d",
+                                               "msdyn_expirationdate":  null,
+                                               "_characteristic_value":  "9f837add-41c2-f111-aaad-00224805c62d",
+                                               "statecode":  0,
+                                               "name":  "Electrical",
+                                               "bookableresourcecharacteristicid":  "a61b25ac-69cd-f111-a05a-7ced8d705b8d"
+                                           }
+                                       ]
+}

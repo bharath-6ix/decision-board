@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [3.1.3] - 2026-12-02
+
+### Fixed
+- Refresh the preview fixture and all documentation screenshots with the current December 2-9, 2026 work-order window; the Needs attention tile now reflects the live single parts-pending job.
+- Add an output-path option to the fixture capture script and document the separate test (`runtime-fixtures.json`) and screenshot (`preview/fixtures-live.json`) fixtures.
+
 ## [3.1.2] - 2026-12-02
 
 ### Changed

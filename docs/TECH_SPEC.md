@@ -118,7 +118,7 @@ The left pane has **Decision Board** (the page) and **Dispatch Data** (Work Orde
 
 `npm test` runs 19 tests: rule helpers (ranking, overlap, promise windows, candidate classification, sorting for every column and direction, attention rules, coverage), the showroom status paragraph, headless rendering against empty and live-shaped fixtures (filter counts, sorting, filters, panel contents, skill and eligible-count display, priority colors, brand buttons, Esc, scroll container, no writes), Fluent token and contrast checks, and packaged theme assets.
 
-The live-shaped fixtures emulate the Dynamics host: lookups as `/table(UPPERCASE-GUID)`, tables with no `statecode`, unreadable skill lookups, bookings cancelled, and dates shifted relative to today. `runtime-fixtures.json` is an earlier capture of 12 work orders; the larger current snapshot used for screenshots is `preview/fixtures-live.json`.
+The live-shaped fixtures emulate the Dynamics host: lookups as `/table(UPPERCASE-GUID)`, tables with no `statecode`, unreadable skill lookups, bookings cancelled, and dates shifted relative to today. `runtime-fixtures.json` is the controlled 12-work-order fixture used by tests; `preview/fixtures-live.json` is the larger 20-work-order snapshot used for screenshots. Refresh the latter with `.\capture-runtime-fixtures.ps1 -OutputPath preview/fixtures-live.json`.
 
 ```powershell
 npm install
