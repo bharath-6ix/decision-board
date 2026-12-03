@@ -1,11 +1,16 @@
 # Demo data model
 
-Everything here is fictional demo data in the Field Service environment the Decision Board reads. Tables below were read from Dataverse when the repository was created. Counts: 20 work orders, 10 active technicians, 6 customer accounts, 2 parts orders, one readiness call, and 7 skill characteristics (6 in use).
+Everything here is fictional demo data in the Field Service environment the Decision Board reads. Q Space is the independent service provider: it employs the dispatcher and technicians and manages service territories across Toronto. The six companies in `Account` are Q Space's customer companies, not branches of Q Space. Counts: 20 work orders, 10 active technicians, 6 customer companies, 2 parts orders, one readiness call, and 7 skill characteristics (6 in use).
 
 ## How the data connects
 
 ```
-Work order ── service account ──► Account (customer) ──► Contact
+Q Space (service provider)
+    ├─ Dispatcher
+    ├─ Bookable resource (technician)
+    └─ Service territory (Central, East, West)
+
+Work order ── service account ──► Account (Customer Company) ──► Contact
     │  ├─ priority ─► msdyn_priority (name, level, color)
     │  ├─ service territory ─► Territory
     │  └─ cr5c8_requiredskill (text; copy of the requirement's skill)
@@ -18,6 +23,8 @@ Customer account ──► Parts order (cr5c8_partsorder)
 ```
 
 A technician is **eligible** for a work order when they have its required skill **and** are linked to its service territory. The page shows the count and the dispatcher-facing list; `verify-coverage.ps1` enforces at least three per work order.
+
+Q Space is an operating role in the demo narrative, not a seventh `Account`. Representing it as an Account would make the provider and its customer companies peers, even though they have different responsibilities. A provider record or relationship can be added when a real multi-provider, contracting or invoicing requirement appears.
 ## Technicians
 
 | Technician | Skills | Territories |
@@ -69,7 +76,7 @@ A technician is **eligible** for a work order when they have its required skill 
 
 ## Other demo facts
 
-- All 20 work orders are **Unscheduled** (system status 690970000) with promise windows between Oct 29 and Nov 5, 2026 (refreshed Nov 2 to the current week). WO 00010 (Medium) and WO 00011 (Low) are deliberately past due.
+- All 20 work orders are **Unscheduled** (system status 690970000) with promise windows between Dec 2 and Dec 9, 2026. WO 00010 (Medium) and WO 00011 (Low) are deliberately earlier in the refreshed window.
 - Bookings: none at the time of writing. The earlier demo bookings were cancelled and later deleted outside this repository's scripts; `baseline-bookings.json` records the current empty state.
 - Every resource requirement has a duration (60 minutes by default; 120 for WO 00009, 00014 and 00017; 240 for WO 00007) so it counts as an open requirement in Field Service. Remaining duration is calculated by Field Service and cannot be written.
 - Parts orders: two, for Toronto Design House (WO 00007): `PO-1001` Sit-Stand Workstation Frames (On Truck) and `PO-1002` Ergonomic Task Chairs (At Warehouse). "On Truck" is not "Delivered", so the showroom job needs attention.

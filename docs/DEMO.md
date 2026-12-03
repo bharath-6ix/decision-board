@@ -1,6 +1,6 @@
 # Demo guide: Convergence 2026 (Miami)
 
-Session frame: a 45 to 60 minute session with a live demo of about 12 minutes. The demo is the Decision Board page as it stands in this repo. The dispatcher in the story is Bharath. All data is fictional.
+Session frame: a 45 to 60 minute session with a live demo of about 12 minutes. The demo is the Decision Board page as it stands in this repo. Q Space is the independent Toronto field-service provider; Bharath is its dispatcher, and the six named companies are Q Space customers. All data is fictional.
 
 ## Message
 
@@ -10,7 +10,7 @@ The page informs; the dispatcher decides. It is read-only: it never changes sche
 
 | Min | Step | What to do | What to say |
 |----|------|------------|-------------|
-| 1 | Frame | Open **Decision Board**. Point at the four tiles (Unscheduled, Emergency, High priority, Needs attention). | A dispatcher starts the day with 20 jobs that have no booking yet. |
+| 1 | Frame | Open **Decision Board**. Point to the **Q Space** logo, then the four tiles (Unscheduled, Emergency, High priority, Needs attention). | Q Space is the independent provider servicing six Toronto customer companies. Its dispatcher starts the day with 20 jobs that have no booking yet. |
 | 3 | What needs attention | Read the ranking. Click **High priority**, then **Needs attention**, then **Unscheduled** to reset. Point out the Past due and Parts pending flags. | Ranked by priority, then due time, using the priority colors from Field Service. |
 | 4 | VIP customer call | Open **WO 00007** (Toronto Design House, 24-workstation showroom install). Show **Customer status**: Appointment, Parts, Latest readiness call, the **Timeline**, Risks, Next step. | The draft is built from Dataverse facts. The dispatcher reviews it and communicates it; nothing is sent from the page. |
 | 3 | What if (centerpiece) | Open the **What if** tab, choose **Mike Smith**. Point at the banner and the table of jobs that drop to 2 eligible. Click **Reset**. | Cover is simulated from skills and territory. Nothing is saved or changed. |
@@ -29,8 +29,8 @@ The page informs; the dispatcher decides. It is read-only: it never changes sche
 
 ## Before showtime (verify, do not assume)
 
-- [ ] Work order promise dates are moved to the demo week. Today they run Oct 19 to 31, so they will look past due in December.
-- [ ] A time-off request falls in the demo week. The only one is Mike Smith on Oct 8. Pick the Recover example you will show and confirm its verdict live.
+- [ ] Work order promise dates cover the demo week. Today they run Dec 2 to Dec 9, 2026.
+- [ ] The time-off example still supports the Recover story. The current Mike Smith request is from Oct 8, so select and confirm the live example before the show.
 - [ ] There are no bookings in the environment (0 today). The flow above does not need them; do not open booking views unless you restore some.
 - [ ] Rehearse the full run in Dynamics and time it.
 - [ ] Record a backup run and keep screenshots from `docs/screenshots/`.

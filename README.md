@@ -1,6 +1,6 @@
 # Decision Board
 
-**Version 3.1.1** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
+**Version 3.1.2** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
 
 A dispatcher workspace for a **Dynamics 365 Field Service** demo, built as one generative React page inside a model-driven app. It reads live Field Service data from Dataverse and answers one question quickly: **which unscheduled work do I handle next, and who could cover it?**
 
@@ -89,4 +89,4 @@ For every release: add an entry under a new version in `CHANGELOG.md`, set the s
 - Internal names keep the original `cr5c8_convergencecommandcenter` / `ConvergenceCommandCenter` identifiers; only display names are "Decision Board".
 - **Ask Dispatcher Copilot** opens the Copilot Studio authoring preview in a new tab and needs author access. It is not embedded chat.
 - All customer, technician and parts data is fictional demo data.
-- The Quisitive logo is Quisitive's trademark and is used here by its owner's employee for their own presentation. Microsoft, Copilot and Dynamics 365 Field Service names and logos belong to Microsoft; use them under Microsoft's trademark guidelines and without implying endorsement.
+- Q Space is fictional branding created for this demo. Microsoft, Copilot and Dynamics 365 Field Service names and logos belong to Microsoft; use them under Microsoft's trademark guidelines and without implying endorsement.

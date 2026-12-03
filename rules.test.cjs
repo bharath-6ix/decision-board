@@ -649,9 +649,9 @@ test('page scrolls itself so long queues stay reachable inside the host', () => 
 test('Microsoft Fluent theme uses semantic colors and accessible action text', () => {
   const { webLightTheme: theme } = require('@fluentui/react-components');
   assert.match(source, /theme=\{dark \? amoledTheme : webLightTheme\}/);
-  assert.match(source, /alt="Quisitive"/);
-  assert.match(source, /quisitiveLogo = 'data:image\/png;base64,/);
-  assert.match(source, /quisitiveLogoDark = 'data:image\/png;base64,/);
+  assert.match(source, /alt="Q Space"/);
+  assert.match(source, /qSpaceLogo = 'data:image\/png;base64,/);
+  assert.match(source, /qSpaceLogoDark = 'data:image\/png;base64,/);
   assert.doesNotMatch(source, /convergence365\.com|convergenceTheme|#2b3990|#16c7d2|#7345bf|#07152d/);
   const styles = source.slice(source.indexOf('function stylesForPage()'), source.indexOf('const useStyles'));
   assert.doesNotMatch(styles, /#[0-9a-f]{3,8}\b/i, 'Use Fluent tokens throughout the page, not fixed brand colors');

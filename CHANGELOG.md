@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [3.1.2] - 2026-12-02
+
+### Changed
+- Rebrand the service provider as Q Space and distinguish it from the six customer companies in the glossary, data model and Convergence demo guide.
+- Replace the masthead Quisitive wordmark with an optimized Q Space logo for light and dark themes, and remove the redundant provider subtitle.
+- Refresh the documentation screenshots for the new masthead and update the logo regression test.
+
 ## [3.1.1] - 2026-12-02
 
 ### Fixed
