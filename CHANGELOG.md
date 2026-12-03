@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [3.1.4] - 2026-12-02
+
+### Changed
+- Expand the 12-minute Convergence demo guide to follow one work order through Decision Board, the Scheduling Operations Agent, Dispatcher Copilot and the Field Service commit point.
+- Add recommendation-only/no-send boundaries, exact agent prompts, and live rehearsal and fallback checks.
+
 ## [3.1.3] - 2026-12-02
 
 ### Fixed
