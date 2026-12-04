@@ -1,6 +1,6 @@
 # Decision Board
 
-**Version 3.1.5** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
+**Version 3.1.6** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
 
 A dispatcher workspace for a **Dynamics 365 Field Service** demo, built as one generative React page inside a model-driven app. It reads live Field Service data from Dataverse and answers one question quickly: **which unscheduled work do I handle next, and who could cover it?**
 

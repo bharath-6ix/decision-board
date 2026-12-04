@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [3.1.6] - 2026-12-03
+
+### Fixed
+- Align the Customer status, Recover and dark-mode documentation captures with the reference queue screenshot so the masthead and KPI area stay consistent across the gallery.
+
 ## [3.1.5] - 2026-12-03
 
 ### Changed
