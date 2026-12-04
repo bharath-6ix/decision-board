@@ -83,8 +83,8 @@ Two groups in the left pane: **Decision Board** (the page) and **Dispatch Data**
 ## Demo data rules
 
 - Every work order has at least **3 eligible technicians** (`verify-coverage.ps1`).
-- Six skills are spread across the 20 work orders so the queue and Recover are varied.
-- Two Medium/Low work orders are past due so **Needs attention** has examples.
+- Six skills are spread across 40 work orders so the queue and Recover are varied.
+- Three Toronto Design House requirements show **Parts pending** because customer-level parts are not recorded Delivered.
 
 ## Not included
 

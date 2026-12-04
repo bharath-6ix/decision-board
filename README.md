@@ -1,6 +1,6 @@
 # Decision Board
 
-**Version 3.1.4** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
+**Version 3.1.5** · see the [changelog](CHANGELOG.md) · [demo guide](docs/DEMO.md)
 
 A dispatcher workspace for a **Dynamics 365 Field Service** demo, built as one generative React page inside a model-driven app. It reads live Field Service data from Dataverse and answers one question quickly: **which unscheduled work do I handle next, and who could cover it?**
 
@@ -20,6 +20,12 @@ The app **informs**; the dispatcher stays in control. It is read-only: it never 
 | **Hand-offs** | **Open Schedule Board** and **Open in Field Service** (Field Service icon), and **Ask Dispatcher Copilot** (Copilot Studio preview) |
 
 See the [feature list](docs/FEATURES.md), the [technical specification](docs/TECH_SPEC.md) and the [demo data model](docs/DATA_MODEL.md).
+
+## Architecture
+
+![Decision Board architecture](docs/architecture/decision-board-architecture-4k.png)
+
+Editable vector source: [`docs/architecture/decision-board-architecture.svg`](docs/architecture/decision-board-architecture.svg)
 
 ## Screenshots
 
@@ -44,6 +50,7 @@ Rendered from the real page source against a snapshot of the live demo data (`np
 | `rules.test.cjs` | 31 headless regression tests |
 | `runtime-fixtures.json`, `runtime-query-plan.json` | Current demo-data fixtures and the page's read-query plan used by tests |
 | `preview/` | Local preview harness that renders the page against `fixtures-live.json` (used for the screenshots) |
+| `docs/architecture/` | One-page 4K PNG and editable SVG architecture diagram |
 | `microsoft-fluent-theme.xml`, `microsoft-header-logo.png` | Optional app-shell theme and header logo |
 
 ### Demo-data scripts (PowerShell, authenticated Azure CLI)

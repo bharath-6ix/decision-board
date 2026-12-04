@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [3.1.5] - 2026-12-03
+
+### Changed
+- Expand the Dec 11 Convergence baseline to 40 work orders, 17 committed bookings and 23 open requirements across all 10 technicians.
+- Document the coherent same-day demo: Mike Smith's processed time off, WO 00001 as an open soft-planned requirement, Sarah Jones's review-only SOA proposal, and WO 00007 as the customer-risk handoff.
+- Add a one-page Apple-style architecture diagram in editable SVG and 4K PNG, and refresh all screenshots and demo fixtures.
+
 ## [3.1.4] - 2026-12-02
 
 ### Changed
